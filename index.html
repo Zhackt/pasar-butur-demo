@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Pasar Butur — Contoh Pasar Online Buton Utara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7f2; --surface:#ffffff; --surface2:#eef5ec; --ink:#14231b; --muted:#5a6d60;
+  --green:#0b7a4b; --green-d:#075c38; --green-soft:#dff2e4; --amber:#f5a623; --amber-soft:#fff1d6;
+  --coral:#e4572e; --coral-soft:#ffe7de; --line:#dce7dc; --shadow:0 10px 28px rgba(11,60,38,.12);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1712; --surface:#16241b; --surface2:#1c2f22; --ink:#eef6ef; --muted:#a7bca9;
+    --green:#2fbf7f; --green-d:#25a56c; --green-soft:#173a28; --amber:#ffb63d; --amber-soft:#3a2c10;
+    --coral:#ff7a4d; --coral-soft:#3d2115; --line:#29402f; --shadow:0 10px 28px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--green-d)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15;margin:0}
+section{scroll-margin-top:128px}
+
+/* ---------- top bar ala aplikasi ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--green-d);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:12px 16px 14px}
+.loc-row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.loc{display:flex;align-items:center;gap:9px;min-height:44px}
+.loc .pin{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:20px}
+.loc small{display:block;font-size:12.5px;opacity:.85;line-height:1.2}
+.loc strong{font-size:17px;line-height:1.2}
+.demo-pill{background:var(--amber);color:#3a2703;font-weight:800;font-size:12.5px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.searchbar{margin-top:10px;display:flex;gap:8px}
+.searchbar .box{flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:#fff;border-radius:14px;padding:0 14px;min-height:50px;color:#42564a}
+.searchbar input{border:0;outline:0;flex:1;font-size:16.5px;background:transparent;color:#14231b;min-height:48px;min-width:0;width:100%}
+.cart-btn{position:relative;flex:none;white-space:nowrap;border:0;border-radius:14px;background:#fff;color:var(--green-d);font-weight:800;padding:0 15px;min-height:50px;font-size:16px}
+.cart-count{position:absolute;top:-7px;right:2px;background:var(--coral);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+
+/* ---------- hero ---------- */
+.hero{margin-top:16px;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#075c38,#0b7a4b 55%,#12995f);color:#fff;box-shadow:var(--shadow)}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:8px;align-items:center;padding:26px 26px 10px}
+.hero h1{font-size:clamp(27px,4.6vw,42px);font-weight:800;letter-spacing:-.02em}
+.hero h1 .hl{color:#ffd166}
+.hero p{margin:12px 0 0;font-size:17.5px;opacity:.95;max-width:34em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 20px;font-weight:800;font-size:16.5px;min-height:50px;text-decoration:none}
+.btn-amber{background:var(--amber);color:#3a2703}
+.btn-ghost{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn-green{background:var(--green);color:#fff}
+.btn-soft{background:var(--green-soft);color:var(--green-d)}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-bottom:18px}
+.hero-badges span{background:rgba(255,255,255,.15);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700}
+.hero-art{align-self:end;line-height:0}
+.hero-art svg{width:100%;height:auto;display:block}
+.demo-note{margin-top:12px;background:var(--amber-soft);border:1.5px dashed var(--amber);border-radius:16px;padding:13px 16px;font-size:15.5px}
+.demo-note b{color:var(--coral)}
+
+/* ---------- kategori ---------- */
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}
+.sec-head h2{font-size:clamp(22px,3.4vw,29px);font-weight:800;letter-spacing:-.01em}
+.sec-head p{margin:4px 0 0;color:var(--muted);font-size:15.5px}
+.cats{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.cat{border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:14px 6px 11px;text-align:center;color:var(--ink);min-height:96px;transition:border-color .15s,background .15s}
+.cat .ic{font-size:31px;line-height:1.15;display:block}
+.cat .nm{display:block;font-weight:800;font-size:15px;margin-top:5px}
+.cat .ct{display:block;font-size:12.5px;color:var(--muted)}
+.cat.active{border-color:var(--green);background:var(--green-soft)}
+.cat:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* ---------- feed ready hari ini ---------- */
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.post{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 4px 14px rgba(11,60,38,.06)}
+.post-top{display:flex;gap:11px;align-items:center}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:23px;flex:none}
+.post-top b{display:block;font-size:16px;line-height:1.25}
+.post-top small{color:var(--muted);font-size:13.5px}
+.post p{margin:11px 0 0;font-size:16px}
+.post .hand{font-family:Caveat,cursive;font-size:21px;color:var(--coral)}
+.ready-tag{display:inline-block;margin-top:11px;background:var(--green-soft);color:var(--green-d);font-weight:800;font-size:13.5px;padding:6px 11px;border-radius:999px}
+.promo-tag{background:var(--coral-soft);color:var(--coral)}
+
+/* ---------- kartu lapak ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 18px rgba(11,60,38,.07);display:flex;flex-direction:column}
+.card-art{position:relative;line-height:0}
+.card-art svg{width:100%;height:auto;display:block}
+.badge-contoh{position:absolute;top:10px;left:10px;background:rgba(20,35,27,.82);color:#ffd166;font-size:12px;font-weight:800;letter-spacing:.04em;padding:5px 10px;border-radius:999px;line-height:1.3}
+.badge-promo{position:absolute;top:10px;right:10px;background:var(--coral);color:#fff;font-size:13px;font-weight:800;padding:6px 11px;border-radius:999px;line-height:1.3}
+.card-body{padding:15px 16px 16px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:19.5px;font-weight:800}
+.meta{color:var(--muted);font-size:14.5px;margin-top:3px}
+.status{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-weight:800;font-size:14.5px;color:var(--green-d)}
+.status .dot{width:10px;height:10px;border-radius:50%;background:#22b573;box-shadow:0 0 0 4px var(--green-soft)}
+.status.soon{color:#b97a08}.status.soon .dot{background:var(--amber);box-shadow:0 0 0 4px var(--amber-soft)}
+.desc{margin:8px 0 0;font-size:15.5px;color:var(--muted)}
+.price-row{display:flex;align-items:baseline;gap:9px;margin-top:12px}
+.price{font-size:21px;font-weight:800;color:var(--green-d)}
+.price small{font-size:13.5px;color:var(--muted);font-weight:600}
+.price-old{text-decoration:line-through;color:var(--muted);font-size:15px}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;padding-top:2px;margin-top:auto}
+.card-actions .btn{padding:12px 8px;font-size:15.5px}
+.btn-wa{background:#22b573;color:#fff}
+.empty{display:none;text-align:center;padding:38px 16px;color:var(--muted);background:var(--surface);border:1.5px dashed var(--line);border-radius:20px;font-size:16.5px}
+
+/* ---------- ojek ---------- */
+.ojek{background:linear-gradient(135deg,#0a3d2c,#075c38);color:#fff;border-radius:26px;padding:26px;margin-top:34px;box-shadow:var(--shadow)}
+.ojek h2{font-size:clamp(23px,3.6vw,31px);font-weight:800}
+.ojek .sub{opacity:.92;margin:8px 0 0;max-width:40em}
+.ojek-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.ojek-card{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);border-radius:18px;padding:17px}
+.ojek-card .ic{font-size:32px}
+.ojek-card h3{font-size:18px;margin-top:7px}
+.ojek-card p{margin:6px 0 0;font-size:15px;opacity:.92}
+.ojek-card .tarif{margin-top:11px;font-weight:800;color:#ffd166;font-size:16.5px}
+.ojek-form{margin-top:16px;background:var(--surface);color:var(--ink);border-radius:20px;padding:19px}
+.ojek-form h3{font-size:19px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:13px}
+label.f{display:block;font-weight:700;font-size:15px}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;min-height:50px;background:var(--surface);color:var(--ink);font-size:16.5px;font-weight:600}
+.estimate{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;background:var(--green-soft);border-radius:15px;padding:14px 16px}
+.estimate .big{font-size:23px;font-weight:800;color:var(--green-d)}
+.estimate small{display:block;color:var(--muted);font-size:13.5px;font-weight:600}
+
+/* ---------- harga & daftar ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px}
+.step .no{width:40px;height:40px;border-radius:13px;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
+.step h3{font-size:18px;margin-top:11px}
+.step p{margin:6px 0 0;color:var(--muted);font-size:15.5px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.plan{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:21px;position:relative}
+.plan.best{border-color:var(--green);box-shadow:var(--shadow)}
+.plan .tag{position:absolute;top:-14px;right:16px;background:var(--amber);color:#3a2703;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+.plan h3{font-size:18px}
+.plan .amt{font-size:31px;font-weight:800;color:var(--green-d);margin-top:8px;line-height:1.1}
+.plan .amt small{font-size:15px;color:var(--muted);font-weight:700}
+.plan ul{margin:13px 0 0;padding:0;list-style:none}
+.plan li{padding:6px 0 6px 29px;position:relative;font-size:15.5px}
+.plan li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:800}
+.plan .btn{width:100%;margin-top:16px}
+.daftar-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:21px;box-shadow:0 6px 18px rgba(11,60,38,.06)}
+.panel h3{font-size:20px}
+.panel .hint{color:var(--muted);font-size:15px;margin:6px 0 0}
+.panel .form-grid{grid-template-columns:1fr 1fr}
+.preview-label{font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+#previewCard .card{box-shadow:var(--shadow)}
+
+/* ---------- polling & faq ---------- */
+.poll{background:var(--amber-soft);border:2px dashed var(--amber);border-radius:24px;padding:24px;margin-top:34px;text-align:center}
+.poll h2{font-size:clamp(22px,3.6vw,29px);font-weight:800}
+.poll p{margin:9px auto 0;max-width:38em;color:var(--muted)}
+.poll-btns{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:18px}
+.poll-btn{border:2px solid var(--green);background:var(--surface);color:var(--ink);border-radius:16px;padding:14px 19px;font-weight:800;font-size:16.5px;min-height:54px}
+.poll-btn .n{background:var(--green-soft);color:var(--green-d);border-radius:999px;padding:2px 10px;margin-left:7px;font-size:14.5px}
+.poll-btn.picked{background:var(--green);color:#fff}
+.poll-btn.picked .n{background:rgba(255,255,255,.25);color:#fff}
+#pollThanks{display:none;margin-top:15px;font-weight:800;color:var(--green-d);font-size:17px}
+details{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:4px 18px;margin-top:10px}
+summary{font-weight:800;font-size:16.5px;padding:14px 0;cursor:pointer;min-height:44px}
+details p{margin:0 0 16px;color:var(--muted)}
+footer{margin:38px 0 8px;text-align:center;color:var(--muted);font-size:14.5px;padding:0 16px}
+
+/* ---------- navigasi bawah ala aplikasi ---------- */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1.5px solid var(--line);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));box-shadow:0 -6px 22px rgba(11,60,38,.1)}
+.bottomnav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.bn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;text-decoration:none;color:var(--muted);font-weight:800;font-size:13px;min-height:60px;position:relative;background:none;border:0}
+.bn .ic{font-size:23px;line-height:1.15}
+.bn.active{color:var(--green-d)}
+.bn .cart-count{top:3px;right:calc(50% - 26px)}
+
+/* ---------- modal & toast ---------- */
+.overlay{display:none;position:fixed;inset:0;z-index:70;background:rgba(8,25,16,.55);padding:16px;overflow:auto}
+.overlay.open{display:grid;place-items:end center}
+.sheet{background:var(--surface);color:var(--ink);border-radius:24px;width:100%;max-width:560px;padding:22px;max-height:88vh;overflow:auto}
+.sheet h3{font-size:21px}
+.sheet .close{float:right;border:0;background:var(--surface2);width:44px;height:44px;border-radius:13px;font-size:19px;color:var(--ink)}
+.cart-line{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.cart-line .grow{flex:1 1 150px;min-width:140px}
+.cart-line b{display:block;font-size:16px}
+.cart-line small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);font-size:19px;font-weight:800;color:var(--ink)}
+.qty b{min-width:22px;text-align:center}
+.totals{margin-top:14px;font-size:16px}
+.totals .row{display:flex;justify-content:space-between;padding:5px 0}
+.totals .grand{font-size:20px;font-weight:800;color:var(--green-d);border-top:2px dashed var(--line);margin-top:8px;padding-top:12px}
+.sheet .btn{width:100%;margin-top:14px}
+.msg-box{background:var(--surface2);border-radius:15px;padding:15px;white-space:pre-wrap;font-size:15.5px;margin-top:13px}
+#toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);
+  background:#14231b;color:#fff;font-weight:700;padding:13px 19px;border-radius:14px;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- akun, centang biru, verifikasi (v2) ---------- */
+.bluecheck{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:12.5px;font-weight:900;vertical-align:-4px;margin-left:5px;flex:none}
+.bluecheck.lg{width:26px;height:26px;font-size:15px}
+.verified{display:inline-flex;align-items:center;gap:5px;background:var(--green-soft);color:var(--green-d);font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:999px}
+.unverified{display:inline-flex;background:var(--surface2);color:var(--muted);font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px}
+.badge-promosi{position:absolute;bottom:10px;left:10px;background:#1d9bf0;color:#fff;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;line-height:1.3}
+.profile-row{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+.avatar2{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;color:#fff;flex:none;border:2.5px solid var(--surface);box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.profile-row .who{flex:1;min-width:0}
+.profile-row .who b{font-size:16.5px;line-height:1.25;display:block;overflow-wrap:anywhere}
+.profile-row .who small{color:var(--muted);font-size:13.5px;display:block;overflow-wrap:anywhere}
+.follow-btn{flex:none;border:0;border-radius:999px;background:var(--green);color:#fff;font-weight:800;font-size:14.5px;padding:10px 16px;min-height:44px}
+.follow-btn.following{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
+.rating{font-weight:800;color:#b97a08;font-size:14.5px}
+.rating small{color:var(--muted);font-weight:600}
+.card-actions{grid-template-columns:1fr 1fr}
+.etalase-btn{grid-column:1/-1;background:var(--ink);color:var(--bg)}
+.feed-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.feed-actions button{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:800;font-size:14.5px;min-height:44px}
+.feed-actions button.liked{background:var(--coral-soft);color:var(--coral);border-color:var(--coral)}
+.verify-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.verify-step{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:17px}
+.verify-step .ic{font-size:30px}
+.verify-step h3{font-size:17px;margin-top:8px}
+.verify-step p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.antiloophole{margin-top:14px;background:var(--surface);border:2px solid #1d9bf0;border-radius:22px;padding:20px}
+.antiloophole h3{font-size:19px}
+.antiloophole ul{margin:10px 0 0;padding-left:20px}
+.antiloophole li{margin:7px 0}
+.compare{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface);border-radius:18px;overflow:hidden;font-size:15.5px}
+.compare th,.compare td{padding:12px 14px;text-align:left;border-bottom:1.5px solid var(--line);vertical-align:top}
+.compare th{background:var(--surface2)}
+.compare .yes{color:var(--green-d);font-weight:800}
+.compare .no{color:var(--muted)}
+.account-types{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.acct{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:17px}
+.acct .role{font-size:13px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--green-d)}
+.acct h3{font-size:18px;margin-top:5px}
+.acct p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.acct .stats{display:flex;gap:16px;margin-top:12px;font-size:14.5px}
+.acct .stats b{display:block;font-size:17px}
+.order-row{display:flex;gap:11px;align-items:center;padding:13px 0;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.order-row .grow{flex:1 1 180px;min-width:160px}
+.order-row b{display:block}
+.order-row small{color:var(--muted)}
+.order-status{font-weight:800;font-size:13px;padding:6px 11px;border-radius:999px;background:var(--green-soft);color:var(--green-d)}
+.order-status.wait{background:var(--amber-soft);color:#8a5a00}
+/* profil & etalase di sheet */
+.profile-cover{border-radius:18px;overflow:hidden;line-height:0;margin-bottom:0}
+.profile-head{display:flex;gap:13px;align-items:flex-end;margin-top:-26px;padding:0 6px;flex-wrap:wrap}
+.profile-head .avatar2{width:74px;height:74px;font-size:26px;border-width:4px}
+.profile-head .who{flex:1 1 200px;min-width:180px;padding-bottom:2px}
+.profile-head h4{margin:0;font-size:22px;line-height:1.2}
+.profile-head small{color:var(--muted);font-size:14.5px}
+.profile-stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;background:var(--surface2);border-radius:15px;padding:13px 16px;font-size:14.5px}
+.profile-stats b{display:block;font-size:17px}
+.check-list{margin:13px 0 0;padding:0;list-style:none}
+.check-list li{padding:7px 0 7px 32px;position:relative;font-size:15.5px}
+.check-list li::before{content:"✓";position:absolute;left:4px;top:6px;width:21px;height:21px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:900}
+.check-list li.pending::before{content:"…";background:var(--amber);color:#3a2703}
+.etalase-group{margin-top:18px}
+.etalase-group h5{margin:0 0 8px;font-size:16px;color:var(--green-d)}
+.prod-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.prod-row .grow{flex:1 1 170px;min-width:150px}
+.prod-row b{display:block;font-size:16px}
+.prod-row small{color:var(--muted)}
+.prod-row .st-ready{color:var(--green-d);font-weight:800;font-size:13.5px}
+.prod-row .st-habis{color:var(--coral);font-weight:800;font-size:13.5px}
+.prod-row .add-btn{border:0;border-radius:12px;background:var(--green);color:#fff;font-weight:800;padding:11px 15px;min-height:44px}
+.prod-row .add-btn:disabled{background:var(--surface2);color:var(--muted)}
+.review{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.review p{margin:7px 0 0;color:var(--muted);font-size:15.5px}
+.danger-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.danger-row button{flex:1 1 150px;border:1.5px solid var(--coral);background:var(--surface);color:var(--coral);border-radius:13px;padding:12px;font-weight:800;min-height:48px}
+.delivery-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.delivery-opts button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:15px;padding:13px;text-align:left;font-weight:800;min-height:58px}
+.delivery-opts button small{display:block;color:var(--muted);font-weight:600;font-size:13.5px;margin-top:2px}
+.delivery-opts button.picked{border-color:var(--green);background:var(--green-soft)}
+@media (max-width:900px){.verify-grid{grid-template-columns:1fr 1fr}.account-types{grid-template-columns:1fr}}
+@media (max-width:560px){.verify-grid{grid-template-columns:1fr}.delivery-opts{grid-template-columns:1fr}.compare{font-size:14.5px}.compare th,.compare td{padding:10px}}
+
+@media (max-width:900px){
+  .cats{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .feed,.steps,.plans,.ojek-grid{grid-template-columns:1fr 1fr}
+  .hero-in{grid-template-columns:1fr;padding:24px 20px 0}
+  .hero-art{max-width:520px;margin:0 auto;width:100%}
+  .daftar-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .cats{grid-template-columns:repeat(4,1fr);gap:8px}
+  .cat{min-height:88px;padding:11px 3px 9px}
+  .cat .ic{font-size:26px}.cat .nm{font-size:13.5px}.cat .ct{display:none}
+  .grid,.feed,.steps,.plans,.ojek-grid{grid-template-columns:1fr}
+  .panel .form-grid{grid-template-columns:1fr}
+  .ojek{padding:20px 16px}
+  .demo-pill{display:none}
+  .cart-btn{padding:0 11px;font-size:15px}
+  .searchbar .box{padding:0 11px}
+  .searchbar input{font-size:15.5px}
+  section{scroll-margin-top:118px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="loc-row">
+      <div class="loc">
+        <span class="pin" aria-hidden="true">📍</span>
+        <span><small>Pasar online 24 jam</small><strong>Ereke, Buton Utara</strong></span>
+      </div>
+      <span class="demo-pill">CONTOH / DEMO</span>
+    </div>
+    <div class="searchbar">
+      <label class="box"><span aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="Cari cendol, ikan, sayur, ojek…" aria-label="Cari lapak">
+      </label>
+      <button class="cart-btn" id="cartBtn" type="button">🧺 Keranjang<span class="cart-count" id="cartCount" hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="beranda">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-in">
+      <div>
+        <h1>Penjual pinggir jalan Ereke, sekarang bisa <span class="hl">dipesan dari HP</span></h1>
+        <p>Ibu penjual es cendol, penjual ikan, sayur, sampai tukang ojek — semua punya <b>akun sendiri</b> kayak Facebook/X: ada profil, pengikut, dan etalase rapi. Lapak yang sudah diperiksa keasliannya dapat tanda <b>Terverifikasi</b>, yang langganan promosi Rp30.000/bulan dapat <b>centang biru</b>.</p>
+        <div class="hero-cta">
+          <a class="btn btn-amber" href="#lapak">Lihat Lapak</a>
+          <a class="btn btn-ghost" href="#daftar">Saya Mau Jualan</a>
+        </div>
+        <div class="hero-badges">
+          <span>🕐 Buka 24 jam online</span><span>🛡️ Lapak terverifikasi</span><span>✔️ Centang biru promosi Rp30rb/bln</span><span>🛵 Diantar ojek lokal</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Ilustrasi lapak pinggir jalan di tepi pantai">
+          <rect x="0" y="0" width="520" height="300" rx="18" fill="#bfe8d8"/>
+          <circle cx="452" cy="52" r="30" fill="#ffd166"/>
+          <path d="M0 196 Q130 176 260 192 T520 186 V300 H0 Z" fill="#7fd1c0"/>
+          <path d="M0 224 Q150 208 300 220 T520 216 V300 H0 Z" fill="#3aa88f"/>
+          <path d="M0 258 H520 V300 H0 Z" fill="#e8dcc0"/>
+          <!-- pohon kelapa -->
+          <path d="M58 258 Q52 190 66 140" stroke="#8a5a33" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M66 140 Q30 112 4 122 M66 140 Q52 104 24 96 M66 140 Q86 104 118 100 M66 140 Q104 122 130 134" stroke="#0b7a4b" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <!-- lapak 1 -->
+          <g>
+            <rect x="118" y="196" width="118" height="62" rx="6" fill="#fff7ea"/>
+            <path d="M108 196 L246 196 L232 162 L122 162 Z" fill="#e4572e"/>
+            <path d="M132 162 L146 196 M160 162 L168 196 M188 162 L190 196 M214 162 L210 196" stroke="#fff7ea" stroke-width="7"/>
+            <rect x="128" y="216" width="98" height="10" rx="4" fill="#c98a4b"/>
+            <circle cx="146" cy="210" r="8" fill="#22b573"/><circle cx="168" cy="210" r="8" fill="#f5a623"/><circle cx="190" cy="210" r="8" fill="#e4572e"/><circle cx="212" cy="210" r="8" fill="#7fd1c0"/>
+            <circle cx="177" cy="240" r="11" fill="#8a5a33"/><path d="M162 258 Q177 244 192 258 Z" fill="#0b7a4b"/>
+          </g>
+          <!-- lapak 2 -->
+          <g>
+            <rect x="262" y="202" width="104" height="56" rx="6" fill="#fff7ea"/>
+            <path d="M254 202 L374 202 L362 172 L266 172 Z" fill="#0b7a4b"/>
+            <path d="M282 172 L290 202 M308 172 L312 202 M334 172 L334 202" stroke="#fff7ea" stroke-width="7"/>
+            <rect x="272" y="220" width="84" height="9" rx="4" fill="#c98a4b"/>
+            <ellipse cx="292" cy="214" rx="13" ry="6" fill="#5b8fb9"/><ellipse cx="322" cy="214" rx="13" ry="6" fill="#7fb3d5"/><ellipse cx="348" cy="214" rx="11" ry="5" fill="#5b8fb9"/>
+          </g>
+          <!-- ojek -->
+          <g>
+            <circle cx="414" cy="256" r="17" fill="#263238"/><circle cx="414" cy="256" r="7" fill="#cfd8dc"/>
+            <circle cx="478" cy="256" r="17" fill="#263238"/><circle cx="478" cy="256" r="7" fill="#cfd8dc"/>
+            <path d="M414 256 L440 224 L466 224 L478 256 M440 224 L434 256" stroke="#e4572e" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="392" y="196" width="34" height="30" rx="6" fill="#f5a623"/>
+            <circle cx="450" cy="192" r="13" fill="#8a5a33"/>
+            <path d="M436 190 Q450 174 464 190 L464 196 L436 196 Z" fill="#ffd166"/>
+            <path d="M450 206 L442 228 L458 240" stroke="#075c38" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-note">⚠️ <b>Ini contoh tampilan (demo).</b> Semua nama penjual, harga, dan nomor di halaman ini <b>fiktif / contoh saja</b> — dibuat supaya warga Buton Utara bisa melihat bentuknya dulu sebelum website aslinya dibuat.</div>
+
+  <!-- KATEGORI -->
+  <div class="sec-head"><div><h2>Mau cari apa hari ini?</h2><p>Klik kategori, lapaknya langsung tersaring.</p></div></div>
+  <div class="cats" id="cats" role="group" aria-label="Kategori lapak"></div>
+
+  <!-- READY HARI INI -->
+  <div class="sec-head"><div><h2>📣 Ready hari ini</h2><p>Penjual posting sendiri: apa yang ready, jam berapa, ada promo apa.</p></div></div>
+  <div class="feed" id="feedList"></div>
+  <p style="color:var(--muted);font-size:14.5px;margin-top:12px">Setiap postingan ada pemiliknya: klik nama atau “Lihat Etalase” untuk masuk ke profil &amp; etalase lapak itu. Postingan “ready” hilang sendiri setelah jamnya lewat — bukan tumpukan postingan acak.</p>
+
+  <!-- VERIFIKASI & ANTI CELAH -->
+  <section id="verifikasi">
+    <div class="sec-head"><div><h2>🛡️ Keaslian lapak diperiksa dulu</h2><p>Supaya tidak ada lapak palsu dan tidak bisa akal-akalan bikin akun baru terus.</p></div></div>
+    <div class="verify-grid">
+      <div class="verify-step"><span class="ic">📱</span><h3>1. Nomor WhatsApp aktif</h3><p>Daftar wajib pakai nomor WhatsApp yang bisa menerima kode. <b>Satu nomor = satu lapak.</b></p></div>
+      <div class="verify-step"><span class="ic">📸</span><h3>2. Foto lapak asli</h3><p>Foto lapak dan penjualnya di tempat jualan, bukan foto ambil dari internet.</p></div>
+      <div class="verify-step"><span class="ic">📍</span><h3>3. Titik lokasi + patokan</h3><p>Titik di peta plus patokan yang orang kampung paham: “depan masjid”, “samping pasar”.</p></div>
+      <div class="verify-step"><span class="ic">👀</span><h3>4. Diperiksa admin lokal</h3><p>Admin yang kenal daerahnya memeriksa. Lolos = dapat tanda <span class="verified">🛡️ Terverifikasi</span></p></div>
+    </div>
+    <div class="antiloophole">
+      <h3>Celah yang ditutup</h3>
+      <ul>
+        <li><b>Uji coba gratis nempel pada nomor + titik lokasi</b>, bukan cuma akun. Bikin akun baru dengan nomor/lokasi sama tidak dapat gratis lagi.</li>
+        <li><b>Centang biru <span class="bluecheck" aria-label="centang biru">✓</span> hanya untuk lapak terverifikasi yang langganan promosi Rp30.000/bulan.</b> Tidak bisa beli centang untuk lapak palsu.</li>
+        <li><b>Ulasan hanya bisa ditulis pembeli yang pesanannya selesai</b> — tidak bisa bikin rating palsu sendiri.</li>
+        <li><b>Ada tombol Laporkan &amp; Blokir</b> di setiap profil. Lapak yang dilaporkan berkali-kali diperiksa dan bisa dicabut centangnya.</li>
+        <li><b>Pengikut dan riwayat pesanan nempel di akun lama.</b> Pindah akun baru = mulai dari nol, jadi lebih untung lanjut langganan daripada akal-akalan.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LAPAK -->
+  <section id="lapak">
+    <div class="sec-head"><div><h2 id="lapakTitle">Semua lapak contoh</h2><p id="lapakSub">Klik “+ Keranjang” untuk coba pesan, atau “Pesan WA” untuk chat penjual.</p></div></div>
+    <div class="grid" id="lapakGrid"></div>
+    <div class="empty" id="emptyState">Belum ada lapak contoh yang cocok. Coba kata lain, atau klik kategori “Semua”.</div>
+  </section>
+
+  <!-- OJEK -->
+  <section id="ojek">
+    <div class="ojek">
+      <h2>🛵 Ojek lokal Ereke</h2>
+      <p class="sub">Belum ada Grab di sini — yang ada ojek kita sendiri. Di website ini ojek bisa menerima pesanan antar makanan dari lapak, antar-jemput penumpang, dan kirim barang.</p>
+      <div class="ojek-grid">
+        <div class="ojek-card"><span class="ic">🍱</span><h3>Antar makanan</h3><p>Pesan dari lapak di atas, ojek yang ambil dan antar ke rumah.</p><div class="tarif">Mulai Rp5.000</div></div>
+        <div class="ojek-card"><span class="ic">🧑‍🤝‍🧑</span><h3>Antar-jemput</h3><p>Ke pasar, sekolah, puskesmas, atau pelabuhan. Jemput di titik yang disepakati.</p><div class="tarif">Mulai Rp7.000</div></div>
+        <div class="ojek-card"><span class="ic">📦</span><h3>Kirim barang</h3><p>Titip belanjaan, dokumen, atau paket kecil antar kampung.</p><div class="tarif">Mulai Rp8.000</div></div>
+      </div>
+      <div class="ojek-form">
+        <h3>Coba pesan ojek (contoh)</h3>
+        <div class="form-grid">
+          <label class="f">Jenis pesanan
+            <select id="ojekJenis">
+              <option value="5000">Antar makanan</option>
+              <option value="7000">Antar-jemput penumpang</option>
+              <option value="8000">Kirim barang</option>
+            </select></label>
+          <label class="f">Dari mana
+            <input id="ojekDari" type="text" placeholder="Mis. Pasar Ereke" value="Pasar Ereke"></label>
+          <label class="f">Tujuan
+            <select id="ojekTujuan">
+              <option value="0">Dalam Ereke (+Rp0)</option>
+              <option value="5000">Loji Pantai (+Rp5.000)</option>
+              <option value="8000">Kampung sebelah (+Rp8.000)</option>
+              <option value="15000">Luar kecamatan (+Rp15.000)</option>
+            </select></label>
+        </div>
+        <div class="estimate">
+          <span><small>Perkiraan tarif (contoh)</small><span class="big" id="ojekHarga">Rp5.000</span></span>
+          <button class="btn btn-green" id="ojekBtn" type="button">Pesan Ojek Sekarang</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA JUALAN + HARGA -->
+  <section id="harga">
+    <div class="sec-head"><div><h2>Punya usaha pinggir jalan?</h2><p>Begini cara penjual gabung. Sederhana, cukup dari HP.</p></div></div>
+    <div class="steps">
+      <div class="step"><span class="no">1</span><h3>Buat akun &amp; verifikasi</h3><p>Nama usaha, username, foto lapak asli, nomor WhatsApp, dan titik lokasi + patokan. Diperiksa admin, lalu dapat tanda Terverifikasi.</p></div>
+      <div class="step"><span class="no">2</span><h3>Posting yang ready</h3><p>“Cendol ready jam 10, ada promo hari ini.” Pembeli di Ereke langsung tahu.</p></div>
+      <div class="step"><span class="no">3</span><h3>Terima pesanan</h3><p>Pesanan masuk ke WhatsApp penjual. Pembeli ambil sendiri atau diantar ojek lokal.</p></div>
+    </div>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>🎁 Uji Coba</h3>
+        <div class="amt">GRATIS <small>14 hari</small></div>
+        <ul>
+          <li>Akun + lapak online sendiri</li>
+          <li>Posting ready 1× sehari</li>
+          <li>Tampil di urutan biasa</li>
+          <li>Tanpa centang biru</li>
+          <li>Wajib verifikasi WA, foto &amp; lokasi</li>
+        </ul>
+        <a class="btn btn-soft" href="#daftar">Mulai Uji Coba</a>
+      </div>
+      <div class="plan best">
+        <span class="tag">Ada centang biru ✓</span>
+        <h3>✔️ Promosi</h3>
+        <div class="amt">Rp30.000 <small>/ bulan</small></div>
+        <ul>
+          <li><b>Centang biru</b> di nama lapak, ala TikTok/X</li>
+          <li><b>Tampil urutan paling atas</b> + label “Promosi”</li>
+          <li>Posting promo berkali-kali sehari</li>
+          <li>Dipromosikan di FB, TikTok &amp; YouTube kami</li>
+          <li>Lihat berapa orang melihat lapakmu</li>
+        </ul>
+        <a class="btn btn-green" href="#daftar">Pilih Promosi Rp30rb</a>
+      </div>
+      <div class="plan">
+        <h3>⭐ Promosi + Dibantu</h3>
+        <div class="amt">Rp49.000 <small>/ bulan</small></div>
+        <ul>
+          <li>Semua fitur Promosi + centang biru</li>
+          <li>Dibantu foto produk &amp; tulisan promo</li>
+          <li>Dibantu posting untuk yang gaptek</li>
+          <li>Prioritas dapat ojek antar</li>
+        </ul>
+        <a class="btn btn-soft" href="#daftar">Pilih Dibantu</a>
+      </div>
+    </div>
+    <table class="compare" aria-label="Perbandingan uji coba gratis dan promosi centang biru">
+      <tr><th></th><th>🎁 Uji coba gratis</th><th>✔️ Promosi Rp30.000/bln</th></tr>
+      <tr><td><b>Centang biru</b></td><td class="no">Tidak ada</td><td class="yes">✓ Ada di nama lapak</td></tr>
+      <tr><td><b>Urutan tampil</b></td><td class="no">Urutan biasa</td><td class="yes">Paling atas + label Promosi</td></tr>
+      <tr><td><b>Posting ready/promo</b></td><td>1× sehari</td><td class="yes">Berkali-kali sehari</td></tr>
+      <tr><td><b>Tanda Terverifikasi</b></td><td colspan="2">Sama-sama wajib lolos verifikasi WA + foto lapak + titik lokasi dulu</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:14.5px;margin-top:12px">Harga di atas masih contoh/usulan: Rp30.000/bulan itu sekitar Rp1.000/hari — seharga beberapa porsi jualan. Keputusan akhir setelah dengar pendapat warga.</p>
+  </section>
+
+  <!-- DAFTAR PENJUAL -->
+  <section id="daftar">
+    <div class="sec-head"><div><h2>Coba buat lapakmu sendiri</h2><p>Isi formulir ini, contoh lapakmu langsung muncul di sebelah. Ini hanya contoh — belum tersimpan ke mana-mana.</p></div></div>
+    <div class="daftar-grid">
+      <form class="panel" id="daftarForm">
+        <h3>📝 Pendaftaran penjual (contoh)</h3>
+        <p class="hint">Buat akun lapakmu: uji coba gratis 14 hari, atau langsung Promosi Rp30.000/bulan untuk centang biru. Nomor WA, foto lapak, dan titik lokasi diperiksa dulu sebelum tanda Terverifikasi diberikan.</p>
+        <div class="form-grid">
+          <label class="f">Nama usaha
+            <input id="fNama" type="text" placeholder="Mis. Es Cendol Ibu Sari" value="Warung Kopi Saya"></label>
+          <label class="f">Kategori
+            <select id="fKategori">
+              <option>Makanan</option><option>Minuman</option><option>Pasar Ikan</option>
+              <option>Sayur</option><option>Peralatan</option><option>Ojek</option>
+            </select></label>
+          <label class="f">Jualan apa / menu utama
+            <input id="fMenu" type="text" placeholder="Mis. Kopi tubruk &amp; pisang goreng" value="Kopi tubruk &amp; pisang goreng"></label>
+          <label class="f">Harga mulai (Rp)
+            <input id="fHarga" type="number" min="0" step="500" value="5000"></label>
+          <label class="f">Lokasi jualan
+            <input id="fLokasi" type="text" placeholder="Mis. Pinggir jalan Ereke" value="Pinggir jalan Ereke"></label>
+          <label class="f">Jam buka / ready
+            <input id="fJam" type="text" placeholder="Mis. Ready jam 07.00" value="Ready jam 07.00"></label>
+          <label class="f">Nama pengguna (username akun)
+            <input id="fUser" type="text" placeholder="Mis. warung.kopi.saya" value="warung.kopi.saya"></label>
+          <label class="f">Nomor WhatsApp (untuk verifikasi)
+            <input id="fWa" type="tel" placeholder="08xxxxxxxxxx"></label>
+          <label class="f">Patokan lokasi
+            <input id="fPatokan" type="text" placeholder="Mis. Depan masjid, samping pasar" value="Depan masjid Ereke"></label>
+          <label class="f">Paket
+            <select id="fPaket">
+              <option value="trial">🎁 Uji coba gratis 14 hari</option>
+              <option value="promosi">✔️ Promosi Rp30.000/bulan — centang biru</option>
+            </select></label>
+          <label class="f">Promo hari ini (boleh kosong)
+            <input id="fPromo" type="text" placeholder="Mis. Beli 2 gratis 1"></label>
+        </div>
+        <button class="btn btn-green" type="submit" style="width:100%;margin-top:16px">Buat Contoh Lapak Saya</button>
+      </form>
+      <div>
+        <div class="preview-label">👀 Begini tampilan lapakmu nanti</div>
+        <div id="previewCard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AKUN -->
+  <section id="akun">
+    <div class="sec-head"><div><h2>👤 Semua punya akun sendiri</h2><p>Kayak Facebook/X: pembeli, penjual, dan ojek masing-masing punya profil, pengikut, dan riwayat.</p></div></div>
+    <div class="account-types">
+      <div class="acct"><span class="role">Akun pembeli (contoh)</span>
+        <div class="profile-row" style="margin-top:12px"><span class="avatar2" style="background:#5b8fb9">WE</span>
+          <span class="who"><b>Warga Ereke</b><small>@warga.ereke · Ereke</small></span></div>
+        <p>Ikuti lapak favorit, dapat kabar kalau lagi ready/promo, tulis ulasan setelah pesanan selesai.</p>
+        <div class="stats"><span><b id="myFollowing">0</b>Diikuti</span><span><b>3</b>Pesanan</span><span><b>2</b>Ulasan</span></div>
+      </div>
+      <div class="acct"><span class="role">Akun penjual (contoh)</span>
+        <div class="profile-row" style="margin-top:12px"><span class="avatar2" style="background:#0b7a4b">IS</span>
+          <span class="who"><b>Es Cendol Ibu Sari<span class="bluecheck" title="Langganan promosi">✓</span></b><small>@cendol.ibu.sari · 1.240 pengikut</small></span></div>
+        <p>Posting ready/promo, etalase terurut, terima pesanan. <span class="verified">🛡️ Terverifikasi</span></p>
+        <div class="stats"><span><b>1.240</b>Pengikut</span><span><b>★ 4,9</b>86 ulasan</span><span><b>312</b>Pesanan</span></div>
+      </div>
+      <div class="acct"><span class="role">Akun ojek (contoh)</span>
+        <div class="profile-row" style="margin-top:12px"><span class="avatar2" style="background:#e4572e">BR</span>
+          <span class="who"><b>Ojek Ereke — Bang Rian<span class="bluecheck" title="Langganan promosi">✓</span></b><small>@ojek.bang.rian · 860 pengikut</small></span></div>
+        <p>Terima antar makanan, antar-jemput, kirim barang. <span class="verified">🛡️ Terverifikasi</span></p>
+        <div class="stats"><span><b>860</b>Pengikut</span><span><b>★ 4,8</b>120 ulasan</span><span><b>540</b>Antar</span></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3>🧾 Riwayat pesanan saya (contoh)</h3>
+      <p class="hint">Pesanan yang kamu buat dari keranjang demo akan masuk ke daftar ini. Tidak tersimpan — hilang kalau halaman ditutup.</p>
+      <div id="orderHistory"></div>
+      <h3 style="margin-top:22px">🚫 Akun yang saya blokir</h3>
+      <div id="blockedList"><p style="color:var(--muted);margin:8px 0 0">Belum ada. Blokir bisa dilakukan dari profil lapak mana pun.</p></div>
+    </div>
+  </section>
+
+  <!-- POLLING -->
+  <div class="poll">
+    <h2>Warga Butur, setuju nggak ada pasar online kayak gini?</h2>
+    <p>Kami belum buat yang aslinya. Halaman ini contoh untuk dengar pendapat dulu — klik salah satu, atau tulis pendapatmu di komentar video kami.</p>
+    <div class="poll-btns" id="pollBtns">
+      <button class="poll-btn" type="button" data-poll="setuju">👍 Setuju, buat saja<span class="n">0</span></button>
+      <button class="poll-btn" type="button" data-poll="jualan">🏪 Saya mau gabung jualan<span class="n">0</span></button>
+      <button class="poll-btn" type="button" data-poll="ojek">🛵 Saya mau jadi ojeknya<span class="n">0</span></button>
+    </div>
+    <div id="pollThanks">Terima kasih! Pendapatmu berarti. 🙏</div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="sec-head"><div><h2>Sering ditanyakan</h2></div></div>
+  <details><summary>Apakah website ini sudah resmi jalan?</summary>
+    <p>Belum. Ini contoh tampilan (demo) untuk menunjukkan idenya ke warga Buton Utara. Nama penjual dan harga di sini fiktif. Kalau banyak yang setuju dan mau gabung, barulah dibuat yang aslinya.</p></details>
+  <details><summary>Penjual bayar berapa?</summary>
+    <p>Usulannya: uji coba gratis dulu 14 hari supaya penjual sempat merasakan dapat pesanan. Setelah itu langganan murah sekitar Rp30.000/bulan — seharga beberapa porsi jualan. Harga final menunggu pendapat warga.</p></details>
+  <details><summary>Pembeli bayar bagaimana?</summary>
+    <p>Paling sederhana: tunai saat ambil/antar (COD) atau QRIS kalau penjual punya. Pesanan masuk lewat WhatsApp penjual, jadi tidak perlu aplikasi tambahan.</p></details>
+  <details><summary>Saya gaptek, bisa dibantu?</summary>
+    <p>Bisa. Awalnya penjual cukup kirim foto jualan lewat WhatsApp, kami bantu buatkan lapaknya. Posting ready juga bisa dibantu sampai terbiasa.</p></details>
+  <details><summary>Tukang ojek gabung bagaimana?</summary>
+    <p>Ojek lokal bisa daftar jadi mitra antar: antar makanan dari lapak, antar-jemput penumpang, dan kirim barang, dengan tarif zona yang jelas seperti contoh di atas.</p></details>
+
+  <details><summary>Centang biru itu apa? Beda dengan Terverifikasi?</summary>
+    <p><b>Terverifikasi 🛡️</b> artinya keaslian lapak sudah diperiksa: nomor WhatsApp aktif, foto lapak asli, dan titik lokasi jelas. Semua lapak wajib ini, gratis. <b>Centang biru ✔️</b> artinya lapak itu langganan paket Promosi Rp30.000/bulan: tampil paling atas, ada label Promosi, dan boleh posting promo berkali-kali. Centang biru hanya diberikan ke lapak yang sudah terverifikasi.</p></details>
+  <details><summary>Kalau uji coba habis, bisa bikin akun baru biar gratis lagi?</summary>
+    <p>Tidak bisa diakali begitu: uji coba melekat pada nomor WhatsApp dan titik lokasi lapak, bukan hanya akun. Akun baru juga mulai dari nol pengikut dan nol ulasan, jadi pelanggan lama hilang. Lanjut langganan Rp30.000/bulan (sekitar Rp1.000/hari) jauh lebih untung.</p></details>
+  <details><summary>Beli bisa ambil sendiri atau harus diantar ojek?</summary>
+    <p>Dua-duanya bisa, pembeli yang pilih di keranjang. Ambil sendiri gratis — alamatnya pakai titik lokasi + patokan (“depan masjid”). Diantar ojek lokal kena ongkir contoh Rp5.000 dalam Ereke.</p></details>
+
+</main>
+
+<footer>
+  Pasar Butur — contoh pasar online untuk Ereke &amp; Buton Utara.<br>
+  Halaman demo: semua penjual, harga, dan tarif di sini contoh/fiktif.
+</footer>
+
+<!-- NAVIGASI BAWAH ALA APLIKASI -->
+<nav class="bottomnav" aria-label="Navigasi utama">
+  <div class="bottomnav-in">
+    <a class="bn active" href="#beranda"><span class="ic">🏠</span>Beranda</a>
+    <a class="bn" href="#lapak"><span class="ic">🏪</span>Lapak</a>
+    <a class="bn" href="#ojek"><span class="ic">🛵</span>Ojek</a>
+    <button class="bn" type="button" id="cartBtn2"><span class="ic">🧺</span>Keranjang<span class="cart-count" id="cartCount2" hidden>0</span></button>
+    <a class="bn" href="#akun"><span class="ic">👤</span>Akun</a>
+  </div>
+</nav>
+
+<!-- MODAL KERANJANG / PESANAN -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <button class="close" id="sheetClose" type="button" aria-label="Tutup">✕</button>
+    <h3 id="sheetTitle">Keranjang</h3>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ================= data contoh (fiktif) ================= */
+var CATEGORIES = [
+  {id:"semua",     icon:"🛍️", name:"Semua"},
+  {id:"makanan",   icon:"🍜", name:"Makanan"},
+  {id:"minuman",   icon:"🥤", name:"Minuman"},
+  {id:"pasar-ikan",icon:"🐟", name:"Pasar Ikan"},
+  {id:"sayur",     icon:"🥬", name:"Sayur"},
+  {id:"peralatan", icon:"🔨", name:"Peralatan"},
+  {id:"ojek",      icon:"🛵", name:"Ojek"}
+];
+
+var LAPAK = [
+  {id:1, cat:"minuman", art:"cendol", name:"Es Cendol Ibu Sari", menu:"Es cendol gula aren", loc:"Pinggir jalan Ereke", status:"Ready jam 10.00", soon:false, price:5000, old:7000, promo:"Beli 2 gratis 1", desc:"Cendol manis gula aren asli, santan segar tiap pagi. Contoh lapak minuman."},
+  {id:2, cat:"makanan", art:"nasi", name:"Nasi Kuning Ibu Ani", menu:"Nasi kuning ayam + telur", loc:"Dekat Pasar Ereke", status:"Ready sekarang", soon:false, price:15000, old:0, promo:"", desc:"Nasi kuning gurih, sambal pedas manis. Contoh lapak makanan pagi."},
+  {id:3, cat:"makanan", art:"gorengan", name:"Gorengan Anak Muda", menu:"Pisang goreng, bakwan, tahu isi", loc:"Perempatan Ereke", status:"Ready jam 15.00", soon:true, price:1000, old:0, promo:"Beli 10 gratis 2", desc:"Gorengan hangat sore hari, cocok buat teman kopi. Contoh lapak camilan."},
+  {id:4, cat:"makanan", art:"ikanbakar", name:"Ikan Bakar Pak Dullah", menu:"Ikan bakar + nasi + sambal", loc:"Tepi pantai Ereke", status:"Ready jam 11.00", soon:true, price:25000, old:30000, promo:"Promo hari ini", desc:"Ikan segar dibakar dadakan, sambal dabu-dabu. Contoh lapak makanan laut."},
+  {id:5, cat:"pasar-ikan", art:"ikan", name:"Ikan Segar Pak La Ode", menu:"Tongkol & kembung segar", loc:"Pasar Ikan Ereke", status:"Ready sekarang", soon:false, price:35000, old:0, promo:"", desc:"Baru turun dari perahu, bisa dibersihkan sekalian. Harga contoh per kg."},
+  {id:6, cat:"pasar-ikan", art:"udang", name:"Hasil Laut Ibu Wa Ode", menu:"Udang & cumi segar", loc:"Pasar Ikan Ereke", status:"Ready jam 08.00", soon:false, price:60000, old:70000, promo:"Stok terbatas", desc:"Udang dan cumi hasil nelayan lokal. Contoh lapak hasil laut per kg."},
+  {id:7, cat:"sayur", art:"sayur", name:"Sayur Segar Ibu Hana", menu:"Paket sayur campur harian", loc:"Pasar Ereke", status:"Ready sekarang", soon:false, price:10000, old:0, promo:"", desc:"Kangkung, bayam, tomat, cabai — dipetik pagi. Contoh lapak sayur."},
+  {id:8, cat:"sayur", art:"buah", name:"Buah & Kebun Pak Rahman", menu:"Pisang, pepaya, kelapa muda", loc:"Pinggir jalan Ereke", status:"Ready jam 09.00", soon:true, price:8000, old:0, promo:"Kelapa muda Rp8rb", desc:"Hasil kebun sendiri, manis alami. Contoh lapak buah dan hasil kebun."},
+  {id:9, cat:"peralatan", art:"alat", name:"Toko Peralatan Ereke", menu:"Palu, paku, ember, selang", loc:"Jalan utama Ereke", status:"Buka sampai 21.00", soon:false, price:15000, old:0, promo:"", desc:"Peralatan rumah tangga & pertukangan. Contoh lapak peralatan."},
+  {id:10, cat:"peralatan", art:"dapur", name:"Perabot Dapur Ibu Nia", menu:"Panci, wajan, baskom, gelas", loc:"Dekat Pasar Ereke", status:"Buka sampai 20.00", soon:false, price:20000, old:25000, promo:"Promo dapur", desc:"Perabot dapur harga kampung. Contoh lapak perabot rumah tangga."},
+  {id:11, cat:"ojek", art:"ojek", name:"Ojek Ereke — Bang Rian", menu:"Antar makanan & antar-jemput", loc:"Standby dekat pasar", status:"Siap berangkat", soon:false, price:5000, old:0, promo:"", desc:"Antar dalam Ereke mulai Rp5.000. Contoh mitra ojek lokal."},
+  {id:12, cat:"ojek", art:"ojek2", name:"Ojek Loji — Bang Fajar", menu:"Antar-jemput & kirim barang", loc:"Loji Pantai – Ereke", status:"Siap berangkat", soon:false, price:7000, old:0, promo:"", desc:"Rute Loji Pantai ke Ereke dan sekitarnya. Contoh mitra ojek lokal."}
+];
+
+
+/* ===== profil akun tiap lapak (contoh/fiktif) =====
+   verified = keaslian diperiksa (WA + foto lapak + titik lokasi)
+   premium  = langganan Promosi Rp30.000/bln -> centang biru + tampil atas */
+var PROFILE_EXTRA = {
+  1:{user:"cendol.ibu.sari", followers:1240, rating:4.9, reviews:86,  verified:true,  premium:true,  color:"#0b7a4b", patokan:"Depan masjid, pinggir jalan utama Ereke"},
+  2:{user:"nasikuning.ibu.ani", followers:640, rating:4.8, reviews:54, verified:true, premium:false, color:"#b97a08", patokan:"Samping Pasar Ereke, dekat parkiran"},
+  3:{user:"gorengan.anakmuda", followers:210, rating:4.6, reviews:18, verified:false, premium:false, color:"#e4572e", patokan:"Perempatan Ereke, dekat pos ojek"},
+  4:{user:"ikanbakar.pakdullah", followers:980, rating:4.9, reviews:112, verified:true, premium:true, color:"#8a5a33", patokan:"Tepi pantai Ereke, dekat perahu nelayan"},
+  5:{user:"ikansegar.laode", followers:1510, rating:4.9, reviews:143, verified:true, premium:true, color:"#2f6f96", patokan:"Pasar Ikan Ereke, los pertama dari pintu masuk"},
+  6:{user:"hasillaut.waode", followers:430, rating:4.7, reviews:39, verified:true, premium:false, color:"#c2504a", patokan:"Pasar Ikan Ereke, samping penjual es batu"},
+  7:{user:"sayur.ibu.hana", followers:870, rating:4.8, reviews:67, verified:true, premium:true, color:"#3f8f3a", patokan:"Pasar Ereke, deretan sayur paling depan"},
+  8:{user:"kebun.pakrahman", followers:320, rating:4.7, reviews:25, verified:true, premium:false, color:"#7a9a2e", patokan:"Pinggir jalan Ereke, bawah pohon mangga besar"},
+  9:{user:"peralatan.ereke", followers:540, rating:4.6, reviews:41, verified:true, premium:false, color:"#4a5a8a", patokan:"Jalan utama Ereke, seberang bengkel motor"},
+  10:{user:"perabot.ibu.nia", followers:180, rating:4.5, reviews:12, verified:false, premium:false, color:"#7a4a8a", patokan:"Dekat Pasar Ereke, samping toko beras"},
+  11:{user:"ojek.bang.rian", followers:860, rating:4.8, reviews:120, verified:true, premium:true, color:"#e4572e", patokan:"Standby dekat Pasar Ereke"},
+  12:{user:"ojek.bang.fajar", followers:390, rating:4.7, reviews:48, verified:true, premium:false, color:"#0b7a4b", patokan:"Loji Pantai, dekat balai desa"}
+};
+LAPAK.forEach(function(l){ var x = PROFILE_EXTRA[l.id] || {}; for(var k in x) l[k]=x[k]; });
+
+/* etalase terurut per kelompok produk (contoh) */
+var EXTRA_PRODUCTS = {
+  "makanan":[["Lauk & tambahan",[["Telur balado",5000,true],["Sambal ekstra",2000,true],["Kerupuk udang",1000,false]]]],
+  "minuman":[["Minuman lain",[["Es teh manis",5000,true],["Es jeruk peras",7000,true],["Air mineral dingin",4000,false]]],["Tambahan",[["Extra gula aren",2000,true]]]],
+  "pasar-ikan":[["Hasil laut lain",[["Ikan asin kering /kg",25000,true],["Kepiting bakau /kg",45000,false]]],["Layanan",[["Dibersihkan sekalian",0,true]]]],
+  "sayur":[["Sayur harian",[["Kangkung /ikat",5000,true],["Tomat /kg",8000,true],["Cabai rawit /ons",15000,false]]]],
+  "peralatan":[["Kebutuhan rumah",[["Ember plastik",18000,true],["Sapu lidi",15000,true],["Lampu LED",20000,false]]]],
+  "ojek":[["Layanan antar",[["Antar makanan dalam Ereke",5000,true],["Antar-jemput dalam Ereke",7000,true],["Kirim barang antar kampung",8000,true],["Antar luar kecamatan",20000,false]]]]
+};
+
+/* feed postingan penjual, terhubung ke profil/etalase pemiliknya */
+var FEED = [
+  {lapakId:1, time:"30 menit lalu", text:"Cendol manis ready jam 10 pagi! Gula aren asli, santan segar. Hari ini beli 2 gratis 1 untuk yang pesan lewat sini. 🥤", tag:"● Ready jam 10.00", promo:"Promo beli 2 gratis 1", likes:48, comments:12},
+  {lapakId:5, time:"1 jam lalu", text:"Baru turun dari perahu: tongkol dan kembung segar. Yang mau dibersihkan sekalian, tulis di pesanan ya. Stok terbatas!", tag:"● Ready sekarang", promo:"", likes:73, comments:21},
+  {lapakId:11, time:"15 menit lalu", text:"Saya standby di dekat pasar. Antar makanan, antar-jemput, kirim barang bisa. Tarif dalam Ereke mulai Rp5.000 saja.", tag:"● Siap berangkat", promo:"", likes:35, comments:8},
+  {lapakId:7, time:"2 jam lalu", text:"Sayur pagi ini segar-segar: kangkung, bayam, tomat baru dipetik. Paket sayur campur Rp10.000 saja, bisa diantar ojek.", tag:"● Ready sekarang", promo:"Paket hemat Rp10rb", likes:41, comments:9},
+  {lapakId:4, time:"3 jam lalu", text:"Ikan bakar ready jam 11. Dibakar dadakan, sambal dabu-dabu pedas segar. Yang mau ambil sendiri, lapak kami di tepi pantai dekat perahu.", tag:"● Ready jam 11.00", promo:"Promo hari ini", likes:92, comments:27},
+  {lapakId:2, time:"4 jam lalu", text:"Nasi kuning ayam + telur sudah ready untuk sarapan. Besok pagi ready lagi jam 06.00, ikuti lapak ini biar dapat kabarnya.", tag:"● Ready sekarang", promo:"", likes:29, comments:6}
+];
+
+var following = {}, blocked = {}, likedPosts = {};
+var ORDERS = [
+  {title:"Es cendol gula aren ×2", detail:"Es Cendol Ibu Sari · Diantar ojek · Kemarin", total:15000, status:"Selesai ✓", cls:""},
+  {title:"Paket sayur campur harian ×1", detail:"Sayur Segar Ibu Hana · Ambil sendiri di pasar · 2 hari lalu", total:10000, status:"Selesai ✓", cls:""},
+  {title:"Antar-jemput ke puskesmas", detail:"Ojek Ereke — Bang Rian · 3 hari lalu", total:7000, status:"Selesai ✓", cls:""}
+];
+var REVIEWERS = [
+  ["Mama Rina","mama.rina.ereke",5,"Sesuai foto dan keterangan. Penjualnya ramah, pesanan cepat sampai."],
+  ["Bang Dedi","dedi.loji",5,"Sudah langganan, tidak pernah kecewa. Harga jelas dari awal."],
+  ["Ibu Wa Ode","waode.kulisusu",4,"Enak dan bersih. Kalau lagi ramai agak menunggu, tapi wajar."],
+  ["Sari M.","sari.melati",5,"Diantar ojek sampai rumah, masih hangat. Recommended buat warga Ereke."],
+  ["Pak Haji Umar","umar.ereke",5,"Lapak aslinya memang ada di patokan yang ditulis. Amanah."],
+  ["Nia P.","nia.putri",4,"Porsi pas dengan harga. Bakal pesan lagi minggu depan."]
+];
+
+/* ================= ilustrasi SVG per lapak ================= */
+function artSVG(kind){
+  var sky = {cendol:"#dff2e4",nasi:"#fff1d6",gorengan:"#ffe7de",ikanbakar:"#fdebd2",ikan:"#d9eef7",udang:"#ffe3e3",sayur:"#e2f4da",buah:"#fff3cf",alat:"#e6e9f5",dapur:"#f3e8f7",ojek:"#dff2e4",ojek2:"#fff1d6",kopi:"#f1e4d3"}[kind] || "#dff2e4";
+  var inner = "";
+  if(kind==="cendol"){
+    inner = '<rect x="150" y="52" width="100" height="150" rx="14" fill="#ffffff" opacity=".75"/>'
+      + '<path d="M158 92 h84 l-8 102 a10 10 0 0 1 -10 9 h-48 a10 10 0 0 1 -10 -9 z" fill="#b97a3f"/>'
+      + '<path d="M158 92 h84 l-3 34 h-78 z" fill="#fdf6e9"/>'
+      + '<path d="M172 108 q4 26 -2 44 M192 104 q5 30 -1 52 M212 104 q5 30 -1 52 M230 108 q4 24 -2 40" stroke="#22b573" stroke-width="9" fill="none" stroke-linecap="round"/>'
+      + '<rect x="216" y="26" width="11" height="74" rx="5" fill="#e4572e" transform="rotate(14 221 63)"/>'
+      + '<circle cx="118" cy="180" r="26" fill="#22b573"/><path d="M118 154 q-6 -22 12 -32 M118 154 q10 -20 30 -20" stroke="#0b7a4b" stroke-width="7" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="292" cy="188" r="17" fill="#f5a623"/>';
+  } else if(kind==="nasi"){
+    inner = '<ellipse cx="200" cy="196" rx="118" ry="24" fill="#ffffff"/>'
+      + '<path d="M200 62 L258 192 H142 Z" fill="#f7c948"/>'
+      + '<path d="M200 62 L258 192 H200 Z" fill="#f0b429"/>'
+      + '<circle cx="128" cy="180" r="24" fill="#b97a3f"/><circle cx="128" cy="172" r="10" fill="#8a5a33"/>'
+      + '<ellipse cx="282" cy="184" rx="26" ry="19" fill="#ffffff"/><circle cx="282" cy="184" r="10" fill="#f5a623"/>'
+      + '<path d="M96 196 q14 -16 30 -6 M282 150 q20 -8 30 8" stroke="#22b573" stroke-width="8" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="200" cy="54" r="9" fill="#e4572e"/>';
+  } else if(kind==="gorengan"){
+    inner = '<ellipse cx="200" cy="198" rx="126" ry="26" fill="#ffffff"/>'
+      + '<ellipse cx="140" cy="168" rx="42" ry="27" fill="#e8a34c" transform="rotate(-16 140 168)"/>'
+      + '<ellipse cx="212" cy="152" rx="46" ry="29" fill="#f0b429" transform="rotate(10 212 152)"/>'
+      + '<ellipse cx="272" cy="176" rx="40" ry="25" fill="#d98a35" transform="rotate(-8 272 176)"/>'
+      + '<ellipse cx="182" cy="186" rx="38" ry="23" fill="#e8a34c"/>'
+      + '<path d="M120 108 q8 -16 0 -30 M200 96 q8 -16 0 -30 M278 112 q8 -16 0 -30" stroke="#c9d6cc" stroke-width="8" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="318" cy="128" r="13" fill="#e4572e"/><path d="M318 115 q4 -12 16 -14" stroke="#0b7a4b" stroke-width="6" fill="none" stroke-linecap="round"/>';
+  } else if(kind==="ikanbakar"){
+    inner = '<path d="M60 202 Q200 168 340 202 L322 224 Q200 196 78 224 Z" fill="#22b573"/>'
+      + '<path d="M96 176 Q170 118 272 140 Q322 152 338 176 Q318 202 262 208 Q160 216 96 176 Z" fill="#8a5a33"/>'
+      + '<path d="M96 176 L62 146 Q58 176 62 206 Z" fill="#6f4525"/>'
+      + '<path d="M150 148 q14 26 2 54 M196 140 q14 30 2 64 M242 142 q14 28 2 60" stroke="#5d3a1e" stroke-width="8" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="300" cy="168" r="8" fill="#263238"/>'
+      + '<path d="M150 104 q10 -18 0 -34 M216 100 q10 -18 0 -34" stroke="#c9d6cc" stroke-width="8" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="96" cy="120" r="17" fill="#e4572e"/><circle cx="330" cy="116" r="15" fill="#f7c948"/>';
+  } else if(kind==="ikan"){
+    inner = '<path d="M40 210 Q120 192 200 208 T360 206 V240 H40 Z" fill="#a8d8ea"/>'
+      + '<g><path d="M84 150 Q160 96 252 118 Q300 130 316 150 Q298 174 244 180 Q150 188 84 150 Z" fill="#5b8fb9"/>'
+      + '<path d="M84 150 L48 120 Q44 150 48 180 Z" fill="#3f6f96"/><circle cx="278" cy="142" r="8" fill="#16324a"/>'
+      + '<path d="M150 118 q16 30 4 60 M202 112 q16 34 4 68" stroke="#3f6f96" stroke-width="8" fill="none" stroke-linecap="round"/></g>'
+      + '<g opacity=".75"><path d="M120 86 Q176 48 244 62 Q278 70 290 84 Q276 102 236 106 Q164 112 120 86 Z" fill="#7fb3d5"/>'
+      + '<path d="M120 86 L94 64 Q90 86 94 108 Z" fill="#5b8fb9"/><circle cx="262" cy="80" r="6" fill="#16324a"/></g>'
+      + '<circle cx="70" cy="70" r="7" fill="#ffffff" opacity=".8"/><circle cx="336" cy="92" r="9" fill="#ffffff" opacity=".8"/>';
+  } else if(kind==="udang"){
+    inner = '<path d="M40 214 Q120 196 200 212 T360 210 V240 H40 Z" fill="#f6c9c9"/>'
+      + '<path d="M150 84 Q246 70 272 140 Q292 196 232 218 Q178 236 148 198" stroke="#f07856" stroke-width="34" fill="none" stroke-linecap="round"/>'
+      + '<path d="M196 76 q6 20 -2 38 M240 94 q2 22 -8 38 M258 140 q-6 20 -22 32" stroke="#d95d3f" stroke-width="8" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="146" cy="86" r="17" fill="#f07856"/><circle cx="140" cy="80" r="5" fill="#263238"/>'
+      + '<path d="M132 72 Q92 44 58 56 M138 66 Q112 30 78 28" stroke="#d95d3f" stroke-width="7" fill="none" stroke-linecap="round"/>'
+      + '<path d="M150 198 l-34 22 M158 210 l-22 30" stroke="#d95d3f" stroke-width="10" stroke-linecap="round"/>'
+      + '<circle cx="322" cy="86" r="20" fill="#f5a623"/>';
+  } else if(kind==="sayur"){
+    inner = '<path d="M104 148 h192 l-22 78 a14 14 0 0 1 -14 10 H140 a14 14 0 0 1 -14 -10 z" fill="#c98a4b"/>'
+      + '<path d="M104 148 h192 M118 182 h164 M128 210 h144" stroke="#a96f35" stroke-width="8"/>'
+      + '<path d="M140 148 Q118 92 158 66 Q182 104 168 148 M200 148 Q196 84 240 58 Q258 104 232 148 M262 148 Q262 96 302 78 Q314 118 292 148" fill="#22b573"/>'
+      + '<circle cx="128" cy="136" r="21" fill="#e4572e"/><circle cx="282" cy="132" r="19" fill="#e4572e"/>'
+      + '<path d="M196 132 l14 -44 16 6 -10 42 z" fill="#f07856"/><path d="M214 92 q0 -20 16 -28" stroke="#0b7a4b" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  } else if(kind==="buah"){
+    inner = '<path d="M96 156 h208 l-24 70 a14 14 0 0 1 -14 10 H134 a14 14 0 0 1 -14 -10 z" fill="#c98a4b"/>'
+      + '<path d="M96 156 h208" stroke="#a96f35" stroke-width="8"/>'
+      + '<path d="M140 156 Q128 96 178 74 Q196 122 182 156" fill="#f7c948"/>'
+      + '<path d="M186 156 Q190 88 244 72 Q254 122 230 156" fill="#f0b429"/>'
+      + '<ellipse cx="282" cy="122" rx="30" ry="38" fill="#f07856"/>'
+      + '<path d="M282 84 q2 -18 18 -24 M300 60 q16 -6 26 6 q-16 8 -26 -6" fill="#22b573"/>'
+      + '<circle cx="120" cy="140" r="22" fill="#7fb069"/>';
+  } else if(kind==="alat"){
+    inner = '<rect x="70" y="196" width="260" height="16" rx="7" fill="#c98a4b"/>'
+      + '<g transform="rotate(-24 150 130)"><rect x="140" y="96" width="20" height="104" rx="9" fill="#c98a4b"/><path d="M112 66 h76 a10 10 0 0 1 10 10 v14 a10 10 0 0 1 -10 10 h-76 z" fill="#607d8b"/></g>'
+      + '<g transform="rotate(20 262 140)"><rect x="252" y="104" width="20" height="92" rx="9" fill="#e4572e"/><path d="M238 62 a26 26 0 1 1 48 0 l-14 12 a12 12 0 1 0 -20 0 z" fill="#90a4ae"/></g>'
+      + '<path d="M306 150 h52 l-8 52 h-36 z" fill="#5b8fb9"/><path d="M310 150 q22 -26 44 0" stroke="#3f6f96" stroke-width="8" fill="none"/>'
+      + '<circle cx="104" cy="176" r="7" fill="#90a4ae"/><circle cx="128" cy="184" r="7" fill="#90a4ae"/>';
+  } else if(kind==="dapur"){
+    inner = '<rect x="66" y="202" width="268" height="15" rx="7" fill="#c98a4b"/>'
+      + '<path d="M110 202 v-58 a12 12 0 0 1 12 -12 h76 a12 12 0 0 1 12 12 v58 z" fill="#90a4ae"/>'
+      + '<rect x="102" y="120" width="116" height="16" rx="8" fill="#607d8b"/><circle cx="160" cy="110" r="11" fill="#263238"/>'
+      + '<path d="M236 202 a52 30 0 0 0 104 0 z" fill="#5b8fb9"/><rect x="330" y="188" width="44" height="13" rx="6" fill="#3f6f96"/>'
+      + '<path d="M140 92 q8 -15 0 -28 M186 92 q8 -15 0 -28" stroke="#c9d6cc" stroke-width="8" fill="none" stroke-linecap="round"/>';
+  } else if(kind==="kopi"){
+    inner = '<ellipse cx="200" cy="208" rx="104" ry="18" fill="#ffffff"/>'
+      + '<path d="M128 118 h144 l-14 76 a16 16 0 0 1 -16 13 h-84 a16 16 0 0 1 -16 -13 z" fill="#ffffff"/>'
+      + '<ellipse cx="200" cy="118" rx="72" ry="15" fill="#5d3a1e"/>'
+      + '<path d="M272 132 q44 4 38 34 q-6 28 -46 26" stroke="#ffffff" stroke-width="15" fill="none"/>'
+      + '<path d="M168 88 q9 -17 0 -32 M212 88 q9 -17 0 -32" stroke="#c9b8a3" stroke-width="8" fill="none" stroke-linecap="round"/>'
+      + '<ellipse cx="112" cy="196" rx="26" ry="17" fill="#e8a34c" transform="rotate(-18 112 196)"/>';
+  } else { /* ojek */
+    var body = kind==="ojek2" ? "#0b7a4b" : "#e4572e";
+    inner = '<path d="M0 222 H400" stroke="#b9c9bb" stroke-width="10"/>'
+      + '<circle cx="118" cy="206" r="34" fill="#263238"/><circle cx="118" cy="206" r="14" fill="#cfd8dc"/>'
+      + '<circle cx="292" cy="206" r="34" fill="#263238"/><circle cx="292" cy="206" r="14" fill="#cfd8dc"/>'
+      + '<path d="M118 206 L172 146 H238 L292 206 M172 146 L158 206" stroke="'+body+'" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<rect x="66" y="116" width="58" height="50" rx="10" fill="#f5a623"/><path d="M66 138 h58" stroke="#d98a35" stroke-width="7"/>'
+      + '<circle cx="212" cy="88" r="24" fill="#8a5a33"/>'
+      + '<path d="M186 86 Q212 56 238 86 L238 96 L186 96 Z" fill="#ffd166"/>'
+      + '<path d="M212 114 L196 152 L228 176" stroke="#075c38" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<path d="M214 122 L252 140" stroke="#075c38" stroke-width="15" stroke-linecap="round"/>'
+      + '<circle cx="348" cy="66" r="24" fill="#ffd166"/>';
+  }
+  return '<svg viewBox="0 0 400 260" role="img" aria-hidden="true"><rect width="400" height="260" fill="'+sky+'"/>'
+    + '<circle cx="356" cy="42" r="52" fill="#ffffff" opacity=".35"/><circle cx="34" cy="226" r="44" fill="#ffffff" opacity=".3"/>'
+    + inner + '</svg>';
+}
+
+function rp(n){ return "Rp" + Number(n||0).toLocaleString("id-ID"); }
+function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function initials(name){ return String(name||"?").replace(/^(Es|Ikan|Sayur|Buah|Toko|Perabot|Ojek|Hasil|Gorengan|Nasi)\s+/i,"").split(/\s+/).slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join("") || "?"; }
+function fmtNum(n){ return Number(n||0).toLocaleString("id-ID"); }
+function blueCheck(l, lg){ return l.premium ? '<span class="bluecheck'+(lg?" lg":"")+'" title="Centang biru: langganan Promosi Rp30.000/bulan" aria-label="Centang biru promosi">✓</span>' : ""; }
+function verifiedBadge(l){ return l.verified
+  ? '<span class="verified" title="Nomor WA, foto lapak, dan titik lokasi sudah diperiksa">🛡️ Terverifikasi</span>'
+  : '<span class="unverified" title="Verifikasi belum selesai">⏳ Belum terverifikasi</span>'; }
+function ratingHTML(l){ return l.reviews
+  ? '<span class="rating">★ '+String(l.rating).replace(".",",")+' <small>('+fmtNum(l.reviews)+' ulasan)</small></span>'
+  : '<span class="rating"><small>Lapak baru — belum ada ulasan</small></span>'; }
+function followBtn(l, disabled){
+  var on = !!following[l.id];
+  return '<button type="button" class="follow-btn'+(on?" following":"")+'" data-follow="'+l.id+'" '+(disabled?"disabled":"")+'>'+(on?"Mengikuti ✓":"Ikuti")+'</button>';
+}
+function profileRow(l, disabled){
+  return '<div class="profile-row"><span class="avatar2" style="background:'+(l.color||"#0b7a4b")+'">'+esc(initials(l.name))+'</span>'
+    + '<span class="who"><b>'+esc(l.name)+blueCheck(l)+'</b>'
+    + '<small>@'+esc(l.user||"lapak.baru")+' · <span data-followers-for="'+l.id+'">'+fmtNum(l.followers)+'</span> pengikut</small></span>'
+    + followBtn(l, disabled) + '</div>';
+}
+function getProducts(l){
+  var groups = [{group:(l.cat==="ojek"?"Layanan utama":"Jualan utama"),
+    items:[{key:"p"+l.id+"_0_0", name:l.menu, price:l.price, ready:!l.soon}]}];
+  (EXTRA_PRODUCTS[l.cat]||[]).forEach(function(g, gi){
+    groups.push({group:g[0], items:g[1].map(function(it, ii){
+      return {key:"p"+l.id+"_"+(gi+1)+"_"+ii, name:it[0], price:it[1], ready:it[2]};
+    })});
+  });
+  return groups;
+}
+function findItem(key){
+  key = String(key);
+  if(key.charAt(0) !== "p"){
+    var l0 = LAPAK.filter(function(x){return x.id==key;})[0];
+    return l0 ? {key:key, name:l0.menu, price:l0.price, lapak:l0} : null;
+  }
+  var parts = key.slice(1).split("_"), lapak = LAPAK.filter(function(x){return x.id==parts[0];})[0];
+  if(!lapak) return null;
+  var found = null;
+  getProducts(lapak).forEach(function(g){ g.items.forEach(function(it){ if(it.key===key) found = it; }); });
+  return found ? {key:key, name:found.name, price:found.price, lapak:lapak} : null;
+}
+
+/* ================= kategori + lapak ================= */
+var activeCat = "semua", query = "";
+var catsEl = document.getElementById("cats");
+var gridEl = document.getElementById("lapakGrid");
+
+function renderCats(){
+  catsEl.innerHTML = CATEGORIES.map(function(c){
+    var n = c.id==="semua" ? LAPAK.length : LAPAK.filter(function(l){return l.cat===c.id;}).length;
+    return '<button type="button" class="cat'+(activeCat===c.id?" active":"")+'" data-cat="'+c.id+'" aria-pressed="'+(activeCat===c.id)+'">'
+      + '<span class="ic">'+c.icon+'</span><span class="nm">'+c.name+'</span><span class="ct">'+n+' lapak contoh</span></button>';
+  }).join("");
+}
+var UNIT = {"makanan":"/ porsi","minuman":"/ gelas","pasar-ikan":"/ kg","sayur":"/ paket","peralatan":"/ item","ojek":"/ perjalanan"};
+function cardHTML(l, isPreview){
+  return '<article class="card">'
+    + '<div class="card-art">'+artSVG(l.art)
+    + '<span class="badge-contoh">CONTOH / FIKTIF</span>'
+    + (l.promo ? '<span class="badge-promo">'+esc(l.promo)+'</span>' : '')
+    + (l.premium ? '<span class="badge-promosi">✔ Promosi · centang biru</span>' : '')
+    + '</div><div class="card-body">'
+    + profileRow(l, isPreview)
+    + '<div class="meta">📍 '+esc(l.loc)+' · '+esc(l.menu)+'</div>'
+    + '<div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:9px">'+verifiedBadge(l)+ratingHTML(l)+'</div>'
+    + '<span class="status'+(l.soon?" soon":"")+'"><span class="dot"></span>'+esc(l.status)+'</span>'
+    + '<p class="desc">'+esc(l.desc)+'</p>'
+    + '<div class="price-row"><span class="price">'+rp(l.price)+' <small>'+(UNIT[l.cat]||"/ item")+'</small></span>'
+    + (l.old ? '<span class="price-old">'+rp(l.old)+'</span>' : '') + '</div>'
+    + '<div class="card-actions">'
+    + '<button type="button" class="btn etalase-btn" data-etalase="'+l.id+'" '+(isPreview?"disabled":"")+'>🏪 Lihat Profil &amp; Etalase</button>'
+    + '<button type="button" class="btn btn-soft" data-add="'+l.id+'" '+(isPreview?"disabled":"")+'>+ Keranjang</button>'
+    + '<button type="button" class="btn btn-wa" data-wa="'+l.id+'" '+(isPreview?"disabled":"")+'>💬 Pesan WA</button>'
+    + '</div></div></article>';
+}
+function renderLapak(){
+  var list = LAPAK.filter(function(l){
+    if(blocked[l.id]) return false;
+    var okCat = activeCat==="semua" || l.cat===activeCat;
+    var hay = (l.name+" "+l.menu+" "+l.loc+" "+l.desc+" @"+(l.user||"")).toLowerCase();
+    return okCat && hay.indexOf(query) !== -1;
+  });
+  /* langganan Promosi (centang biru) tampil paling atas, lalu terverifikasi, lalu rating */
+  list.sort(function(a,b){
+    return (b.premium?1:0)-(a.premium?1:0) || (b.verified?1:0)-(a.verified?1:0) || (b.rating||0)-(a.rating||0);
+  });
+  gridEl.innerHTML = list.map(function(l){ return cardHTML(l,false); }).join("");
+  document.getElementById("emptyState").style.display = list.length ? "none" : "block";
+  var catName = CATEGORIES.filter(function(c){return c.id===activeCat;})[0].name;
+  document.getElementById("lapakTitle").textContent = activeCat==="semua" ? "Semua lapak contoh" : "Lapak "+catName+" (contoh)";
+  renderCats();
+}
+catsEl.addEventListener("click", function(e){
+  var b = e.target.closest("[data-cat]"); if(!b) return;
+  activeCat = b.getAttribute("data-cat"); renderLapak();
+  document.getElementById("lapak").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("search").addEventListener("input", function(e){
+  query = e.target.value.trim().toLowerCase(); renderLapak();
+});
+
+/* ================= keranjang & modal ================= */
+var cart = {}; /* id -> qty */
+var overlay = document.getElementById("overlay");
+var sheetTitle = document.getElementById("sheetTitle");
+var sheetBody = document.getElementById("sheetBody");
+var toastEl = document.getElementById("toast"), toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg; toastEl.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+}
+function cartQty(){ return Object.keys(cart).reduce(function(s,k){ return s+cart[k]; },0); }
+function cartTotal(){
+  return Object.keys(cart).reduce(function(sum,k){
+    var it = findItem(k);
+    return sum + (it ? it.price*cart[k] : 0);
+  },0);
+}
+function syncCartBadges(){
+  var n = cartQty();
+  ["cartCount","cartCount2"].forEach(function(id){
+    var el = document.getElementById(id); el.textContent = n; el.hidden = n===0;
+  });
+}
+function openSheet(title, html){ sheetTitle.textContent = title; sheetBody.innerHTML = html; overlay.classList.add("open"); }
+function closeSheet(){ overlay.classList.remove("open"); }
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+overlay.addEventListener("click", function(e){ if(e.target===overlay) closeSheet(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeSheet(); });
+
+var delivery = "ojek"; /* "ojek" diantar | "ambil" ambil sendiri */
+function openCart(){
+  var ids = Object.keys(cart);
+  if(!ids.length){
+    openSheet("🧺 Keranjang", '<p style="color:var(--muted)">Keranjang masih kosong. Klik “+ Keranjang” di lapak contoh, atau buka etalase lapak untuk memilih produknya satu-satu.</p>'
+      + '<button class="btn btn-green" type="button" onclick="closeSheet();document.getElementById(\'lapak\').scrollIntoView({behavior:\'smooth\'})">Lihat Lapak</button>');
+    return;
+  }
+  var lines = ids.map(function(k){
+    var it = findItem(k);
+    return '<div class="cart-line"><div class="grow"><b>'+esc(it.name)+'</b><small>'+esc(it.lapak.name)+' · '+rp(it.price)+'</small></div>'
+      + '<div class="qty"><button type="button" data-dec="'+k+'" aria-label="Kurangi">−</button><b>'+cart[k]+'</b>'
+      + '<button type="button" data-inc="'+k+'" aria-label="Tambah">+</button></div>'
+      + '<b style="min-width:84px;text-align:right">'+rp(it.price*cart[k])+'</b></div>';
+  }).join("");
+  var first = findItem(ids[0]).lapak;
+  var sub = cartTotal(), ongkir = delivery==="ojek" ? 5000 : 0;
+  openSheet("🧺 Keranjang (contoh)", lines
+    + '<div class="delivery-opts" role="group" aria-label="Cara menerima pesanan">'
+    + '<button type="button" data-delivery="ambil" class="'+(delivery==="ambil"?"picked":"")+'">🚶 Ambil sendiri — gratis<small>Titik lokasi: '+esc(first.loc)+' · Patokan: '+esc(first.patokan||first.loc)+'</small></button>'
+    + '<button type="button" data-delivery="ojek" class="'+(delivery==="ojek"?"picked":"")+'">🛵 Diantar ojek — '+rp(5000)+'<small>Ojek lokal antar ke rumahmu, bayar tunai/QRIS</small></button>'
+    + '</div>'
+    + '<div class="totals"><div class="row"><span>Subtotal</span><span>'+rp(sub)+'</span></div>'
+    + '<div class="row"><span>'+(delivery==="ojek"?"Ongkir ojek lokal (contoh)":"Ambil sendiri")+'</span><span>'+(ongkir?rp(ongkir):"Gratis")+'</span></div>'
+    + '<div class="row grand"><span>Total bayar</span><span>'+rp(sub+ongkir)+'</span></div></div>'
+    + '<button class="btn btn-wa" type="button" id="checkoutBtn">💬 Kirim Pesanan via WhatsApp</button>'
+    + '<p style="color:var(--muted);font-size:14px;margin-top:10px">Di website aslinya, tombol ini membuka WhatsApp penjual dengan isi pesanan yang sudah tertulis rapi. Di demo ini pesannya ditampilkan dulu, tidak terkirim ke mana pun.</p>');
+  document.getElementById("checkoutBtn").addEventListener("click", checkout);
+}
+function checkout(){
+  var ids = Object.keys(cart);
+  var first = findItem(ids[0]).lapak;
+  var ongkir = delivery==="ojek" ? 5000 : 0;
+  var lines = ids.map(function(k){
+    var it = findItem(k);
+    return "• "+it.name+" x"+cart[k]+" = "+rp(it.price*cart[k])+" ("+it.lapak.name+")";
+  });
+  var cara = delivery==="ojek"
+    ? "Cara terima: diantar ojek lokal\nOngkir ojek: "+rp(ongkir)+"\nAlamat antar: "
+    : "Cara terima: ambil sendiri\nTitik lokasi: "+first.loc+"\nPatokan: "+(first.patokan||first.loc);
+  var msg = "Halo, saya mau pesan lewat Pasar Butur:\n" + lines.join("\n")
+    + "\n"+cara+"\nTotal: "+rp(cartTotal()+ongkir)
+    + "\n\nNama: \nBayar: tunai / QRIS";
+  ORDERS.unshift({title:lines[0].replace(/^• /,"")+(ids.length>1?" +"+(ids.length-1)+" item lain":""),
+    detail:first.name+" · "+(delivery==="ojek"?"Diantar ojek":"Ambil sendiri")+" · Baru saja",
+    total:cartTotal()+ongkir, status:"Menunggu penjual", cls:"wait"});
+  renderOrders();
+  openSheet("✅ Pesanan siap dikirim",
+    '<p style="color:var(--muted);margin-top:0">Begini isi pesan WhatsApp yang akan diterima penjual. Pesanan contoh ini juga masuk ke <b>Riwayat pesanan</b> di menu Akun.</p>'
+    + '<div class="msg-box">'+esc(msg)+'</div>'
+    + '<button class="btn btn-green" type="button" id="copyBtn">📋 Salin Isi Pesanan</button>'
+    + '<button class="btn btn-soft" type="button" onclick="closeSheet()">Tutup</button>');
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(msg).then(function(){ toast("Isi pesanan tersalin ✓"); });
+    else toast("Tidak bisa menyalin otomatis di HP ini");
+  });
+  cart = {}; syncCartBadges();
+}
+document.getElementById("cartBtn").addEventListener("click", openCart);
+document.getElementById("cartBtn2").addEventListener("click", openCart);
+
+gridEl.addEventListener("click", function(e){
+  var add = e.target.closest("[data-add]"), wa = e.target.closest("[data-wa]");
+  if(add){
+    var id = add.getAttribute("data-add");
+    cart[id] = (cart[id]||0)+1; syncCartBadges();
+    var it = findItem(id);
+    toast("✓ "+it.name+" masuk keranjang");
+  }
+  if(wa){
+    var l2 = LAPAK.filter(function(x){return x.id==wa.getAttribute("data-wa");})[0];
+    var msg = "Halo "+l2.name+", saya lihat lapak Anda di Pasar Butur. "+l2.menu+" ("+rp(l2.price)+") masih ready? Terima kasih.";
+    openSheet("💬 Chat penjual (contoh)",
+      '<p style="color:var(--muted);margin-top:0">Di website aslinya tombol ini langsung membuka WhatsApp <b>'+esc(l2.name)+'</b>. Isi pesannya sudah disiapkan:</p>'
+      + '<div class="msg-box">'+esc(msg)+'</div>'
+      + '<button class="btn btn-wa" type="button" onclick="closeSheet();toast(\'Ini demo — belum tersambung ke WhatsApp asli\')">Buka WhatsApp (demo)</button>');
+  }
+});
+sheetBody.addEventListener("click", function(e){
+  var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
+  var addp = e.target.closest("[data-addprod]"), del = e.target.closest("[data-delivery]");
+  var repBtn = e.target.closest("[data-report]"), blk = e.target.closest("[data-block]");
+  var reason = e.target.closest("[data-reason]");
+  if(inc){ cart[inc.getAttribute("data-inc")]++; syncCartBadges(); openCart(); }
+  if(dec){
+    var id = dec.getAttribute("data-dec");
+    cart[id]--; if(cart[id]<=0) delete cart[id];
+    syncCartBadges(); openCart();
+  }
+  if(addp){
+    var key = addp.getAttribute("data-addprod");
+    cart[key] = (cart[key]||0)+1; syncCartBadges();
+    toast("✓ "+findItem(key).name+" masuk keranjang");
+  }
+  if(del){ delivery = del.getAttribute("data-delivery"); openCart(); }
+  if(repBtn) openReport(repBtn.getAttribute("data-report"));
+  if(reason){
+    closeSheet();
+    toast("🚩 Laporan contoh diterima: “"+reason.getAttribute("data-reason")+"”. Admin akan memeriksa lapak ini.");
+  }
+  if(blk){
+    var bid = blk.getAttribute("data-block");
+    blocked[bid] = true;
+    var bl = LAPAK.filter(function(x){return x.id==bid;})[0];
+    closeSheet(); renderLapak(); renderFeed(); renderBlocked();
+    toast("🚫 "+bl.name+" diblokir. Lapaknya tidak tampil lagi untukmu.");
+  }
+});
+
+/* ================= feed, profil, etalase, keamanan ================= */
+function renderFeed(){
+  var el = document.getElementById("feedList");
+  el.innerHTML = FEED.filter(function(post){ return !blocked[post.lapakId]; }).map(function(post, idx){
+    var l = LAPAK.filter(function(x){return x.id==post.lapakId;})[0];
+    var liked = !!likedPosts[idx];
+    return '<article class="post">'
+      + '<div class="profile-row"><span class="avatar2" style="background:'+l.color+'">'+esc(initials(l.name))+'</span>'
+      + '<span class="who"><b>'+esc(l.name)+blueCheck(l)+'</b><small>@'+esc(l.user)+' · '+esc(post.time)+' · Contoh</small></span>'
+      + followBtn(l,false) + '</div>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap">'+verifiedBadge(l)+ratingHTML(l)+'</div>'
+      + '<p>'+esc(post.text)+'</p>'
+      + '<span class="ready-tag">'+esc(post.tag)+'</span>'
+      + (post.promo ? ' <span class="ready-tag promo-tag">'+esc(post.promo)+'</span>' : '')
+      + '<div class="feed-actions">'
+      + '<button type="button" data-like="'+idx+'" class="'+(liked?"liked":"")+'">'+(liked?"❤️":"🤍")+' '+(post.likes+(liked?1:0))+'</button>'
+      + '<button type="button" data-comment="'+l.id+'">💬 '+post.comments+' komentar</button>'
+      + '<button type="button" data-etalase="'+l.id+'">🏪 Lihat Etalase</button>'
+      + '</div></article>';
+  }).join("");
+}
+document.getElementById("feedList").addEventListener("click", function(e){
+  var like = e.target.closest("[data-like]"), com = e.target.closest("[data-comment]");
+  if(like){
+    var i = like.getAttribute("data-like");
+    if(likedPosts[i]) delete likedPosts[i]; else likedPosts[i] = true;
+    renderFeed();
+  }
+  if(com) toast("💬 Di aplikasi aslinya komentar terbuka di sini. Ini masih contoh.");
+});
+
+function openProfile(id){
+  var l = LAPAK.filter(function(x){return x.id==id;})[0];
+  if(!l) return;
+  var etalase = getProducts(l).map(function(g){
+    return '<div class="etalase-group"><h5>'+esc(g.group)+'</h5>'
+      + g.items.map(function(it){
+          return '<div class="prod-row"><div class="grow"><b>'+esc(it.name)+'</b>'
+            + '<small>'+(it.price?rp(it.price):"Gratis")+' · </small>'
+            + '<span class="'+(it.ready?"st-ready":"st-habis")+'">'+(it.ready?"● Ready":"● Habis")+'</span></div>'
+            + '<button type="button" class="add-btn" data-addprod="'+it.key+'" '+(it.ready?"":"disabled")+'>'+(it.ready?"+ Keranjang":"Habis")+'</button></div>';
+        }).join("") + '</div>';
+  }).join("");
+  var reviews = [0,1].map(function(off){
+    var r = REVIEWERS[(l.id+off*2) % REVIEWERS.length];
+    return '<div class="review"><div class="profile-row" style="margin:0"><span class="avatar2" style="background:#5b8fb9;width:40px;height:40px;font-size:14px">'+esc(initials(r[0]))+'</span>'
+      + '<span class="who"><b>'+esc(r[0])+'</b><small>@'+esc(r[1])+' · Pembeli terverifikasi pesanan</small></span>'
+      + '<span class="rating">'+"★".repeat(r[2])+'</span></div><p>'+esc(r[3])+'</p></div>';
+  }).join("");
+  var checks = l.verified
+    ? '<li>Nomor WhatsApp aktif terverifikasi</li><li>Foto lapak asli sudah diperiksa</li><li>Titik lokasi &amp; patokan jelas</li>'
+    : '<li>Nomor WhatsApp aktif terverifikasi</li><li class="pending">Foto lapak asli — menunggu pemeriksaan</li><li class="pending">Titik lokasi — menunggu pemeriksaan</li>';
+  openSheet("Profil lapak (contoh)",
+    '<div class="profile-cover">'+artSVG(l.art)+'</div>'
+    + '<div class="profile-head"><span class="avatar2" style="background:'+(l.color||"#0b7a4b")+'">'+esc(initials(l.name))+'</span>'
+    + '<span class="who"><h4>'+esc(l.name)+blueCheck(l,true)+'</h4>'
+    + '<small>@'+esc(l.user||"lapak.baru")+' · '+esc(l.loc)+'</small><br>'+verifiedBadge(l)
+    + (l.premium ? ' <span class="verified" style="background:#e1f0fd;color:#0b5fa5">✔ Promosi Rp30rb/bln</span>' : '')
+    + '</span>'+followBtn(l,false)+'</div>'
+    + '<div class="profile-stats"><span><b data-followers-for="'+l.id+'">'+fmtNum(l.followers)+'</b>Pengikut</span>'
+    + '<span><b>'+(l.reviews?"★ "+String(l.rating).replace(".",","):"Baru")+'</b>'+fmtNum(l.reviews)+' ulasan</span>'
+    + '<span><b>'+esc(l.status)+'</b>Status hari ini</span></div>'
+    + '<p style="margin:14px 0 0">'+esc(l.desc)+'</p>'
+    + '<p style="margin:8px 0 0;color:var(--muted)">📍 <b>Titik lokasi:</b> '+esc(l.loc)+'<br>🧭 <b>Patokan:</b> '+esc(l.patokan||l.loc)
+    + '<br>🚶 Ambil sendiri gratis, atau 🛵 diantar ojek lokal mulai '+rp(5000)+'.</p>'
+    + '<h4 style="margin:20px 0 0;font-size:19px">🛡️ Pemeriksaan keaslian</h4><ul class="check-list">'+checks+'</ul>'
+    + '<h4 style="margin:22px 0 0;font-size:19px">🏪 Etalase — terurut per kelompok</h4>'+etalase
+    + '<h4 style="margin:22px 0 0;font-size:19px">⭐ Ulasan pembeli</h4>'
+    + '<p style="color:var(--muted);font-size:14.5px;margin:6px 0 0">Hanya pembeli yang pesanannya selesai yang bisa menulis ulasan.</p>'+reviews
+    + '<div class="danger-row"><button type="button" data-report="'+l.id+'">🚩 Laporkan lapak ini</button>'
+    + '<button type="button" data-block="'+l.id+'">🚫 Blokir akun ini</button></div>');
+}
+function openReport(id){
+  var l = LAPAK.filter(function(x){return x.id==id;})[0];
+  openSheet("🚩 Laporkan "+l.name,
+    '<p style="color:var(--muted);margin-top:0">Pilih alasannya. Laporan masuk ke admin untuk diperiksa — lapak yang terbukti palsu/penipu dicabut tanda verifikasi dan centang birunya.</p>'
+    + ["Lapak palsu / tidak ada di lokasi","Harga tidak sesuai keterangan","Pesanan tidak dikirim","Kata-kata kasar / mengganggu","Lainnya"].map(function(r){
+        return '<button class="btn btn-soft" type="button" data-reason="'+r+'">'+r+'</button>';
+      }).join(""));
+}
+function syncFollowUI(id){
+  var l = LAPAK.filter(function(x){return x.id==id;})[0];
+  document.querySelectorAll('[data-follow="'+id+'"]').forEach(function(b){
+    b.classList.toggle("following", !!following[id]);
+    b.textContent = following[id] ? "Mengikuti ✓" : "Ikuti";
+  });
+  document.querySelectorAll('[data-followers-for="'+id+'"]').forEach(function(el){ el.textContent = fmtNum(l.followers); });
+  document.getElementById("myFollowing").textContent = Object.keys(following).length;
+}
+document.addEventListener("click", function(e){
+  var f = e.target.closest("[data-follow]"), et = e.target.closest("[data-etalase]"), un = e.target.closest("[data-unblock]");
+  if(f && !f.disabled){
+    var id = f.getAttribute("data-follow");
+    var l = LAPAK.filter(function(x){return x.id==id;})[0];
+    if(following[id]){ delete following[id]; l.followers--; toast("Berhenti mengikuti "+l.name); }
+    else { following[id] = true; l.followers++; toast("✓ Mengikuti "+l.name+" — kabar ready/promo akan muncul di berandamu"); }
+    syncFollowUI(id);
+  }
+  if(et && !et.disabled) openProfile(et.getAttribute("data-etalase"));
+  if(un){
+    delete blocked[un.getAttribute("data-unblock")];
+    renderLapak(); renderFeed(); renderBlocked();
+    toast("Blokir dibuka. Lapaknya tampil lagi.");
+  }
+});
+function renderOrders(){
+  document.getElementById("orderHistory").innerHTML = ORDERS.map(function(o){
+    return '<div class="order-row"><div class="grow"><b>'+esc(o.title)+'</b><small>'+esc(o.detail)+'</small></div>'
+      + '<b>'+rp(o.total)+'</b><span class="order-status '+o.cls+'">'+esc(o.status)+'</span></div>';
+  }).join("");
+}
+function renderBlocked(){
+  var ids = Object.keys(blocked);
+  document.getElementById("blockedList").innerHTML = ids.length
+    ? ids.map(function(id){
+        var l = LAPAK.filter(function(x){return x.id==id;})[0];
+        return '<div class="order-row"><div class="grow"><b>'+esc(l.name)+'</b><small>@'+esc(l.user)+'</small></div>'
+          + '<button type="button" class="btn btn-soft" data-unblock="'+id+'" style="padding:10px 16px;min-height:44px">Buka blokir</button></div>';
+      }).join("")
+    : '<p style="color:var(--muted);margin:8px 0 0">Belum ada. Blokir bisa dilakukan dari profil lapak mana pun.</p>';
+}
+
+/* ================= ojek ================= */
+function ojekTotal(){
+  return Number(document.getElementById("ojekJenis").value) + Number(document.getElementById("ojekTujuan").value);
+}
+function syncOjek(){ document.getElementById("ojekHarga").textContent = rp(ojekTotal()); }
+document.getElementById("ojekJenis").addEventListener("change", syncOjek);
+document.getElementById("ojekTujuan").addEventListener("change", syncOjek);
+document.getElementById("ojekBtn").addEventListener("click", function(){
+  var jenis = document.getElementById("ojekJenis").selectedOptions[0].textContent;
+  var dari = document.getElementById("ojekDari").value.trim() || "—";
+  var tujuan = document.getElementById("ojekTujuan").selectedOptions[0].textContent.replace(/\s*\(.*\)/,"");
+  var msg = "Halo, saya mau pesan ojek lewat Pasar Butur:\n• Jenis: "+jenis+"\n• Dari: "+dari+"\n• Tujuan: "+tujuan+"\n• Perkiraan tarif: "+rp(ojekTotal());
+  openSheet("🛵 Pesanan ojek siap",
+    '<p style="color:var(--muted);margin-top:0">Di website aslinya pesanan ini masuk ke WhatsApp tukang ojek terdekat:</p>'
+    + '<div class="msg-box">'+esc(msg)+'</div>'
+    + '<button class="btn btn-green" type="button" onclick="closeSheet();toast(\'Ini demo — ojek aslinya belum terdaftar\')">Kirim ke Ojek (demo)</button>');
+});
+syncOjek();
+
+/* ================= daftar penjual + pratinjau ================= */
+var CAT_ART = {"Makanan":"nasi","Minuman":"cendol","Pasar Ikan":"ikan","Sayur":"sayur","Peralatan":"alat","Ojek":"ojek"};
+var CAT_ID = {"Makanan":"makanan","Minuman":"minuman","Pasar Ikan":"pasar-ikan","Sayur":"sayur","Peralatan":"peralatan","Ojek":"ojek"};
+function previewData(){
+  var kat = document.getElementById("fKategori").value;
+  return {
+    id: 999, cat: CAT_ID[kat], art: CAT_ART[kat],
+    name: document.getElementById("fNama").value.trim() || "Nama Usaha Saya",
+    menu: document.getElementById("fMenu").value.trim() || "Menu utama saya",
+    loc: document.getElementById("fLokasi").value.trim() || "Ereke, Buton Utara",
+    status: document.getElementById("fJam").value.trim() || "Ready hari ini",
+    soon: false,
+    price: Number(document.getElementById("fHarga").value) || 0,
+    old: 0,
+    promo: document.getElementById("fPromo").value.trim(),
+    user: (document.getElementById("fUser").value.trim() || "lapak.baru").replace(/^@/,"").replace(/\s+/g,".").toLowerCase(),
+    followers: 0, rating: 0, reviews: 0, verified: false,
+    premium: document.getElementById("fPaket").value === "promosi",
+    color: "#0b7a4b",
+    patokan: document.getElementById("fPatokan").value.trim() || "Ereke, Buton Utara",
+    desc: "Lapak contoh buatanmu sendiri. Verifikasi WA, foto lapak, dan titik lokasi diperiksa admin sebelum tanda Terverifikasi diberikan."
+  };
+}
+function renderPreview(){
+  document.getElementById("previewCard").innerHTML = cardHTML(previewData(), true);
+}
+["fNama","fKategori","fMenu","fHarga","fLokasi","fJam","fPromo","fUser","fPatokan","fPaket"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", renderPreview);
+  document.getElementById(id).addEventListener("change", renderPreview);
+});
+document.getElementById("daftarForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var d = previewData();
+  d.id = LAPAK.length + 100;
+  LAPAK.unshift(d);
+  activeCat = d.cat; query = ""; document.getElementById("search").value = "";
+  renderLapak();
+  toast(d.premium ? "🎉 Lapakmu jadi dengan centang biru promosi! Tampil paling atas." : "🎉 Contoh lapakmu sudah jadi! Lihat di daftar lapak.");
+  document.getElementById("lapak").scrollIntoView({behavior:"smooth"});
+});
+renderPreview();
+
+/* ================= polling minat ================= */
+var pollCounts = {setuju:0, jualan:0, ojek:0}, pollPicked = null;
+document.getElementById("pollBtns").addEventListener("click", function(e){
+  var b = e.target.closest("[data-poll]"); if(!b) return;
+  var key = b.getAttribute("data-poll");
+  if(pollPicked === key) return;
+  if(pollPicked) pollCounts[pollPicked]--;
+  pollPicked = key; pollCounts[key]++;
+  document.querySelectorAll(".poll-btn").forEach(function(btn){
+    var k = btn.getAttribute("data-poll");
+    btn.classList.toggle("picked", k===key);
+    btn.querySelector(".n").textContent = pollCounts[k];
+  });
+  document.getElementById("pollThanks").style.display = "block";
+});
+
+/* ================= navigasi bawah aktif ================= */
+var bnLinks = document.querySelectorAll(".bn[href]");
+window.addEventListener("scroll", function(){
+  var pos = window.scrollY + 220, current = "#beranda";
+  ["beranda","lapak","ojek","daftar","akun"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el && el.offsetTop <= pos) current = "#"+id;
+  });
+  bnLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href")===current); });
+}, {passive:true});
+
+renderLapak();
+renderFeed();
+renderOrders();
+renderBlocked();
+syncCartBadges();
+</script>
+</body>
+</html>
