@@ -26,6 +26,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;
   padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 button,input,select,textarea{font:inherit}
+[hidden]{display:none!important}
 button{cursor:pointer}
 a{color:var(--green-d)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
@@ -281,6 +282,100 @@ footer{margin:38px 0 8px;text-align:center;color:var(--muted);font-size:14.5px;p
 .delivery-opts button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:15px;padding:13px;text-align:left;font-weight:800;min-height:58px}
 .delivery-opts button small{display:block;color:var(--muted);font-weight:600;font-size:13.5px;margin-top:2px}
 .delivery-opts button.picked{border-color:var(--green);background:var(--green-soft)}
+
+/* ---------- v3: tiap menu jelas buat orang awam ---------- */
+.menu-guide{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.menu-guide a,.menu-guide button{text-align:left;text-decoration:none;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px;color:var(--ink);min-height:104px}
+.menu-guide .ic{font-size:27px;display:block}
+.menu-guide b{display:block;font-size:17px;margin-top:5px}
+.menu-guide span.desc2{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:3px}
+.how3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.how3 div{background:var(--green-soft);border-radius:16px;padding:14px 16px;font-weight:700}
+.how3 b{color:var(--green-d)}
+.purpose{display:inline-block;background:var(--amber-soft);border:1.5px solid var(--amber);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14.5px;margin-bottom:8px}
+.filterbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:16px}
+.filterbar label{font-weight:800;font-size:14.5px;flex:1 1 180px}
+.filterbar select{display:block;width:100%;margin-top:6px;min-height:50px;border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;background:var(--surface);color:var(--ink);font-size:16px;font-weight:700}
+.open-toggle{flex:1 1 190px;border:2px solid var(--green);background:var(--surface);color:var(--green-d);border-radius:14px;min-height:54px;padding:12px 16px;font-weight:900;font-size:16.5px}
+.open-toggle[aria-pressed="true"]{background:var(--green);color:#fff}
+.status-line{display:flex;align-items:flex-start;gap:9px;margin-top:12px;border-radius:14px;padding:11px 12px;font-size:15px;line-height:1.4}
+.status-line .dot{width:13px;height:13px;border-radius:50%;flex:none;margin-top:4px}
+.status-line b{font-size:16px;letter-spacing:.01em}
+.status-line small{display:block;color:inherit;opacity:.82;font-weight:600}
+.st-buka{background:var(--green-soft);color:var(--green-d)} .st-buka .dot{background:#18a957;box-shadow:0 0 0 4px rgba(24,169,87,.18)}
+.st-segera{background:var(--amber-soft);color:#7a4d00} .st-segera .dot{background:var(--amber);box-shadow:0 0 0 4px rgba(245,166,35,.2)}
+.st-tutup{background:var(--coral-soft);color:#9c3414} .st-tutup .dot{background:var(--coral);box-shadow:0 0 0 4px rgba(228,87,46,.18)}
+.st-habis{background:var(--surface2);color:var(--muted)} .st-habis .dot{background:#8a978d;box-shadow:0 0 0 4px rgba(138,151,141,.18)}
+.st-belum{background:#eceff0;color:#263238} .st-belum .dot{background:#111;box-shadow:0 0 0 4px rgba(0,0,0,.12)}
+@media (prefers-color-scheme:dark){.st-segera{color:#ffd166}.st-tutup{color:#ffb59d}.st-belum{background:#202b24;color:#eef6ef}.st-belum .dot{background:#eef6ef}}
+.loc-line{margin-top:10px;font-size:15.5px}
+.loc-line b{color:var(--green-d)}
+.pat-line{color:var(--muted);font-size:14.5px;margin-top:2px}
+.btn-loc{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
+.btn-wide{grid-column:1/-1}
+.trust-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.trust-box{border-radius:20px;padding:19px;border:2px solid var(--line);background:var(--surface)}
+.trust-box.checked{border-color:var(--green);background:var(--green-soft)}
+.trust-box.promo{border-color:#1d9bf0}
+.trust-box h3{font-size:19px}.trust-box p{margin:7px 0 0;color:var(--muted)}
+.money-line{margin-top:14px;text-align:center;font-size:clamp(18px,3vw,23px);font-weight:900;background:var(--ink);color:var(--bg);border-radius:16px;padding:16px}
+.pangkalan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.pangkalan{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.24);border-radius:18px;padding:17px}
+.pangkalan h3{font-size:19px}.pangkalan p{opacity:.92;margin:6px 0 0}
+.driver{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.12);border-radius:13px;padding:11px 12px;margin-top:9px;font-weight:700}
+.driver .ready{color:#8ff0b3}.driver .busy{color:#ffd166}.driver .rest{color:#cfd8dc}
+.tarif-box{margin-top:14px;background:#fff3cf;color:#3a2703;border:2px dashed var(--amber);border-radius:18px;padding:17px;font-size:16.5px}
+.tarif-box .formula{font-size:clamp(19px,3.4vw,26px);font-weight:900;line-height:1.35}
+.tracker{margin-top:16px;background:var(--surface);border:2px solid var(--amber);border-radius:20px;padding:19px}
+.tracker-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.tstep{border:1.5px solid var(--line);border-radius:15px;padding:12px;text-align:center;color:var(--muted);font-weight:800;font-size:14.5px}
+.tstep .ic{font-size:25px;display:block}
+.tstep.now{border-color:var(--amber);background:var(--amber-soft);color:var(--ink)}
+.tstep.done{border-color:var(--green);background:var(--green-soft);color:var(--green-d)}
+.tstep.bad{border-color:var(--coral);background:var(--coral-soft);color:#9c3414}
+.stage-btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.stage-btns button{flex:1 1 150px;min-height:50px;border-radius:13px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:800;padding:11px}
+.account-menu{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.account-menu button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:17px;padding:15px;color:var(--ink);min-height:76px}
+.account-menu .ic{font-size:27px;flex:none}
+.account-menu b{display:block;font-size:17px}
+.account-menu small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:14px}
+.rule{background:var(--surface);border:1.5px solid var(--line);border-radius:17px;padding:16px}
+.rule .ic{font-size:27px}.rule h3{font-size:17px;margin-top:7px}.rule p{color:var(--muted);margin:6px 0 0;font-size:15px}
+.cats{grid-template-columns:repeat(5,1fr)}
+.cat{min-height:108px}.cat .ic{font-size:36px}.cat .nm{font-size:16px}
+@media (max-width:900px){.menu-guide{grid-template-columns:repeat(3,1fr)}.rules{grid-template-columns:1fr 1fr}.cats{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.menu-guide{grid-template-columns:1fr 1fr}.menu-guide a,.menu-guide button{min-height:96px}.how3{grid-template-columns:1fr}.trust-split,.pangkalan-grid,.account-menu{grid-template-columns:1fr}.tracker-steps{grid-template-columns:1fr 1fr}.rules{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr);gap:8px}.cat{min-height:98px}.cat .ic{font-size:31px}.cat .nm{font-size:14.5px}.cat .ct{display:block;font-size:11.5px}}
+
+
+/* ---------- pola beranda bersih: cari -> kategori -> banner -> lapak ---------- */
+.searchbar .box{min-height:58px;border-radius:999px;padding:0 18px}
+.searchbar input{font-size:17.5px;min-height:56px}
+.cart-btn{border-radius:999px;min-height:58px}
+.cats{grid-template-columns:repeat(8,1fr);gap:10px}
+.cat{background:transparent;border-color:transparent;min-height:118px;padding:8px 2px}
+.cat .ic{width:68px;height:68px;margin:0 auto;display:grid;place-items:center;border-radius:22px;font-size:38px;background:var(--green-soft)}
+.cat:nth-child(2) .ic{background:#ffe7de}.cat:nth-child(3) .ic{background:#d9eef7}.cat:nth-child(4) .ic{background:#e2f4da}
+.cat:nth-child(5) .ic{background:#fff3cf}.cat:nth-child(6) .ic{background:#e6e9f5}.cat:nth-child(7) .ic{background:#f3e8f7}.cat:nth-child(8) .ic{background:#dff2e4}
+.cat.active{background:var(--surface);border-color:var(--green)}
+.cat .nm{font-size:15.5px;line-height:1.25}
+.banner{margin-top:18px;border-radius:24px;background:linear-gradient(120deg,#075c38,#0b7a4b 60%,#12995f);color:#fff;padding:22px;box-shadow:var(--shadow);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner h2{font-size:clamp(23px,3.8vw,34px);font-weight:800;max-width:18em}
+.banner p{margin:7px 0 0;opacity:.95;max-width:36em}
+.banner .acts{display:flex;gap:10px;flex-wrap:wrap}
+.bottomnav-in{grid-template-columns:repeat(4,1fr);max-width:560px}
+.bn .ic{font-size:26px}
+@media (max-width:900px){.cats{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){
+  .cats{grid-template-columns:repeat(4,1fr);gap:6px}
+  .cat{min-height:104px;padding:6px 1px}
+  .cat .ic{width:60px;height:60px;font-size:34px;border-radius:19px}
+  .cat .nm{font-size:13.5px}.cat .ct{font-size:11px}
+  .banner{padding:19px}.banner .acts,.banner .acts .btn{width:100%}
+  .searchbar .box{padding:0 14px}.cart-btn{padding:0 13px}
+}
+
 @media (max-width:900px){.verify-grid{grid-template-columns:1fr 1fr}.account-types{grid-template-columns:1fr}}
 @media (max-width:560px){.verify-grid{grid-template-columns:1fr}.delivery-opts{grid-template-columns:1fr}.compare{font-size:14.5px}.compare th,.compare td{padding:10px}}
 
@@ -317,13 +412,13 @@ footer{margin:38px 0 8px;text-align:center;color:var(--muted);font-size:14.5px;p
     <div class="loc-row">
       <div class="loc">
         <span class="pin" aria-hidden="true">📍</span>
-        <span><small>Pasar online 24 jam</small><strong>Ereke, Buton Utara</strong></span>
+        <span><small>Website buka 24 jam · lapak ikut kabar hari ini</small><strong>Ereke, Buton Utara</strong></span>
       </div>
       <span class="demo-pill">CONTOH / DEMO</span>
     </div>
     <div class="searchbar">
       <label class="box"><span aria-hidden="true">🔍</span>
-        <input id="search" type="search" placeholder="Cari cendol, ikan, sayur, ojek…" aria-label="Cari lapak">
+        <input id="search" type="search" placeholder="Cari cendol, ikan, sayur, sembako, ojek…" aria-label="Cari lapak">
       </label>
       <button class="cart-btn" id="cartBtn" type="button">🧺 Keranjang<span class="cart-count" id="cartCount" hidden>0</span></button>
     </div>
@@ -331,276 +426,305 @@ footer{margin:38px 0 8px;text-align:center;color:var(--muted);font-size:14.5px;p
 </header>
 
 <main class="wrap" id="beranda">
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-in">
-      <div>
-        <h1>Penjual pinggir jalan Ereke, sekarang bisa <span class="hl">dipesan dari HP</span></h1>
-        <p>Ibu penjual es cendol, penjual ikan, sayur, sampai tukang ojek — semua punya <b>akun sendiri</b> kayak Facebook/X: ada profil, pengikut, dan etalase rapi. Lapak yang sudah diperiksa keasliannya dapat tanda <b>Terverifikasi</b>, yang langganan promosi Rp30.000/bulan dapat <b>centang biru</b>.</p>
-        <div class="hero-cta">
-          <a class="btn btn-amber" href="#lapak">Lihat Lapak</a>
-          <a class="btn btn-ghost" href="#daftar">Saya Mau Jualan</a>
-        </div>
-        <div class="hero-badges">
-          <span>🕐 Buka 24 jam online</span><span>🛡️ Lapak terverifikasi</span><span>✔️ Centang biru promosi Rp30rb/bln</span><span>🛵 Diantar ojek lokal</span>
-        </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 520 300" role="img" aria-label="Ilustrasi lapak pinggir jalan di tepi pantai">
-          <rect x="0" y="0" width="520" height="300" rx="18" fill="#bfe8d8"/>
-          <circle cx="452" cy="52" r="30" fill="#ffd166"/>
-          <path d="M0 196 Q130 176 260 192 T520 186 V300 H0 Z" fill="#7fd1c0"/>
-          <path d="M0 224 Q150 208 300 220 T520 216 V300 H0 Z" fill="#3aa88f"/>
-          <path d="M0 258 H520 V300 H0 Z" fill="#e8dcc0"/>
-          <!-- pohon kelapa -->
-          <path d="M58 258 Q52 190 66 140" stroke="#8a5a33" stroke-width="9" fill="none" stroke-linecap="round"/>
-          <path d="M66 140 Q30 112 4 122 M66 140 Q52 104 24 96 M66 140 Q86 104 118 100 M66 140 Q104 122 130 134" stroke="#0b7a4b" stroke-width="8" fill="none" stroke-linecap="round"/>
-          <!-- lapak 1 -->
-          <g>
-            <rect x="118" y="196" width="118" height="62" rx="6" fill="#fff7ea"/>
-            <path d="M108 196 L246 196 L232 162 L122 162 Z" fill="#e4572e"/>
-            <path d="M132 162 L146 196 M160 162 L168 196 M188 162 L190 196 M214 162 L210 196" stroke="#fff7ea" stroke-width="7"/>
-            <rect x="128" y="216" width="98" height="10" rx="4" fill="#c98a4b"/>
-            <circle cx="146" cy="210" r="8" fill="#22b573"/><circle cx="168" cy="210" r="8" fill="#f5a623"/><circle cx="190" cy="210" r="8" fill="#e4572e"/><circle cx="212" cy="210" r="8" fill="#7fd1c0"/>
-            <circle cx="177" cy="240" r="11" fill="#8a5a33"/><path d="M162 258 Q177 244 192 258 Z" fill="#0b7a4b"/>
-          </g>
-          <!-- lapak 2 -->
-          <g>
-            <rect x="262" y="202" width="104" height="56" rx="6" fill="#fff7ea"/>
-            <path d="M254 202 L374 202 L362 172 L266 172 Z" fill="#0b7a4b"/>
-            <path d="M282 172 L290 202 M308 172 L312 202 M334 172 L334 202" stroke="#fff7ea" stroke-width="7"/>
-            <rect x="272" y="220" width="84" height="9" rx="4" fill="#c98a4b"/>
-            <ellipse cx="292" cy="214" rx="13" ry="6" fill="#5b8fb9"/><ellipse cx="322" cy="214" rx="13" ry="6" fill="#7fb3d5"/><ellipse cx="348" cy="214" rx="11" ry="5" fill="#5b8fb9"/>
-          </g>
-          <!-- ojek -->
-          <g>
-            <circle cx="414" cy="256" r="17" fill="#263238"/><circle cx="414" cy="256" r="7" fill="#cfd8dc"/>
-            <circle cx="478" cy="256" r="17" fill="#263238"/><circle cx="478" cy="256" r="7" fill="#cfd8dc"/>
-            <path d="M414 256 L440 224 L466 224 L478 256 M440 224 L434 256" stroke="#e4572e" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="392" y="196" width="34" height="30" rx="6" fill="#f5a623"/>
-            <circle cx="450" cy="192" r="13" fill="#8a5a33"/>
-            <path d="M436 190 Q450 174 464 190 L464 196 L436 196 Z" fill="#ffd166"/>
-            <path d="M450 206 L442 228 L458 240" stroke="#075c38" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-        </svg>
-      </div>
-    </div>
-  </div>
-
-  <div class="demo-note">⚠️ <b>Ini contoh tampilan (demo).</b> Semua nama penjual, harga, dan nomor di halaman ini <b>fiktif / contoh saja</b> — dibuat supaya warga Buton Utara bisa melihat bentuknya dulu sebelum website aslinya dibuat.</div>
-
   <!-- KATEGORI -->
-  <div class="sec-head"><div><h2>Mau cari apa hari ini?</h2><p>Klik kategori, lapaknya langsung tersaring.</p></div></div>
+  <div class="sec-head" style="margin-top:18px"><div><h2>Mau cari apa hari ini?</h2><p>Ketuk gambarnya. Lapak di bawah langsung tersaring, tidak perlu mengetik.</p></div></div>
   <div class="cats" id="cats" role="group" aria-label="Kategori lapak"></div>
 
-  <!-- READY HARI INI -->
-  <div class="sec-head"><div><h2>📣 Ready hari ini</h2><p>Penjual posting sendiri: apa yang ready, jam berapa, ada promo apa.</p></div></div>
-  <div class="feed" id="feedList"></div>
-  <p style="color:var(--muted);font-size:14.5px;margin-top:12px">Setiap postingan ada pemiliknya: klik nama atau “Lihat Etalase” untuk masuk ke profil &amp; etalase lapak itu. Postingan “ready” hilang sendiri setelah jamnya lewat — bukan tumpukan postingan acak.</p>
-
-  <!-- VERIFIKASI & ANTI CELAH -->
-  <section id="verifikasi">
-    <div class="sec-head"><div><h2>🛡️ Keaslian lapak diperiksa dulu</h2><p>Supaya tidak ada lapak palsu dan tidak bisa akal-akalan bikin akun baru terus.</p></div></div>
-    <div class="verify-grid">
-      <div class="verify-step"><span class="ic">📱</span><h3>1. Nomor WhatsApp aktif</h3><p>Daftar wajib pakai nomor WhatsApp yang bisa menerima kode. <b>Satu nomor = satu lapak.</b></p></div>
-      <div class="verify-step"><span class="ic">📸</span><h3>2. Foto lapak asli</h3><p>Foto lapak dan penjualnya di tempat jualan, bukan foto ambil dari internet.</p></div>
-      <div class="verify-step"><span class="ic">📍</span><h3>3. Titik lokasi + patokan</h3><p>Titik di peta plus patokan yang orang kampung paham: “depan masjid”, “samping pasar”.</p></div>
-      <div class="verify-step"><span class="ic">👀</span><h3>4. Diperiksa admin lokal</h3><p>Admin yang kenal daerahnya memeriksa. Lolos = dapat tanda <span class="verified">🛡️ Terverifikasi</span></p></div>
+  <!-- BANNER SEDERHANA -->
+  <div class="banner">
+    <div><h2>Lapak yang buka hari ini, dekat rumahmu</h2>
+    <p>Langsung kelihatan buka atau tutup, jaraknya, desanya, dan patokannya. Ambil sendiri bisa, diantar ojek pangkalan juga bisa.</p></div>
+    <div class="acts">
+      <button class="btn btn-amber" type="button" id="bannerOpenBtn">🟢 Lihat Lapak Buka</button>
+      <a class="btn btn-ghost" href="#daftar">📝 Saya Mau Jualan</a>
     </div>
-    <div class="antiloophole">
-      <h3>Celah yang ditutup</h3>
-      <ul>
-        <li><b>Uji coba gratis nempel pada nomor + titik lokasi</b>, bukan cuma akun. Bikin akun baru dengan nomor/lokasi sama tidak dapat gratis lagi.</li>
-        <li><b>Centang biru <span class="bluecheck" aria-label="centang biru">✓</span> hanya untuk lapak terverifikasi yang langganan promosi Rp30.000/bulan.</b> Tidak bisa beli centang untuk lapak palsu.</li>
-        <li><b>Ulasan hanya bisa ditulis pembeli yang pesanannya selesai</b> — tidak bisa bikin rating palsu sendiri.</li>
-        <li><b>Ada tombol Laporkan &amp; Blokir</b> di setiap profil. Lapak yang dilaporkan berkali-kali diperiksa dan bisa dicabut centangnya.</li>
-        <li><b>Pengikut dan riwayat pesanan nempel di akun lama.</b> Pindah akun baru = mulai dari nol, jadi lebih untung lanjut langganan daripada akal-akalan.</li>
-      </ul>
-    </div>
-  </section>
+  </div>
+  <div class="demo-note">⚠️ <b>Ini contoh tampilan.</b> Nama penjual, harga, jarak, dan tarif ojek di sini contoh saja dan belum final.</div>
 
   <!-- LAPAK -->
   <section id="lapak">
-    <div class="sec-head"><div><h2 id="lapakTitle">Semua lapak contoh</h2><p id="lapakSub">Klik “+ Keranjang” untuk coba pesan, atau “Pesan WA” untuk chat penjual.</p></div></div>
+    <div class="sec-head"><div><span class="purpose">Menu Lapak — buat melihat semua penjual</span><h2 id="lapakTitle">Lapak dekat kamu (contoh)</h2><p id="lapakSub">Tiap kartu langsung menjawab: buka atau tutup? Jaraknya berapa? Di desa mana? Harganya berapa?</p></div></div>
+    <div class="filterbar" aria-label="Saring dan urutkan lapak">
+      <button type="button" class="open-toggle" id="openOnlyBtn" aria-pressed="false">🟢 Buka Sekarang Saja</button>
+      <button type="button" class="open-toggle" id="allCatBtn" style="border-color:var(--line);color:var(--ink)">🛍️ Semua Kategori</button>
+      <label>Desa / kecamatan
+        <select id="areaFilter">
+          <option value="semua">Semua desa &amp; kecamatan</option>
+          <option value="Ereke|Kulisusu">Ereke — Kec. Kulisusu</option>
+          <option value="Loji Pantai|Kulisusu">Loji Pantai — Kec. Kulisusu</option>
+          <option value="Bonegunu|Bonegunu">Bonegunu — Kec. Bonegunu</option>
+        </select></label>
+      <label>Urutkan lapak
+        <select id="sortFilter">
+          <option value="buka-dekat">Yang buka &amp; paling dekat dulu</option>
+          <option value="dekat">Paling dekat dulu</option>
+          <option value="promosi">Promosi dulu</option>
+        </select></label>
+    </div>
+    <p style="color:var(--muted);font-size:14.5px;margin:-4px 0 14px">Jarak di kartu adalah <b>perkiraan contoh</b>. Di website aslinya jarak dihitung dari titik lapak ke lokasi pembeli, hanya kalau pembeli mengizinkan.</p>
     <div class="grid" id="lapakGrid"></div>
-    <div class="empty" id="emptyState">Belum ada lapak contoh yang cocok. Coba kata lain, atau klik kategori “Semua”.</div>
+    <div class="empty" id="emptyState">Belum ada lapak contoh yang cocok. Coba matikan “Buka Sekarang”, pilih desa lain, atau ketuk kategori “Semua”.</div>
+  </section>
+
+
+  <div class="sec-head"><div><span class="purpose">Mulai dari sini</span><h2>Menu ini buat apa?</h2><p>Empat menu di bawah layar selalu sama: Beranda, Lapak, Ojek, Akun. Keranjang ada di kanan atas, dekat pencarian.</p></div></div>
+  <div class="menu-guide">
+    <a href="#beranda"><span class="ic">🏠</span><b>Beranda</b><span class="desc2">Halaman awal. Lihat kategori dan kabar jualan hari ini.</span></a>
+    <a href="#lapak"><span class="ic">🏪</span><b>Lapak</b><span class="desc2">Semua penjual. Lihat buka/tutup, jarak, desa, dan harga.</span></a>
+    <a href="#ojek"><span class="ic">🛵</span><b>Ojek</b><span class="desc2">Minta diantar makanan, antar-jemput, atau kirim barang.</span></a>
+    <button type="button" id="cartBtn3"><span class="ic">🧺</span><b>Keranjang</b><span class="desc2">Di kanan atas. Barang yang mau dibeli, lalu lanjut pesan.</span></button>
+    <a href="#akun"><span class="ic">👤</span><b>Akun</b><span class="desc2">Profil saya, pesanan saya, lapak yang diikuti, bantuan.</span></a>
+  </div>
+  <div class="how3" aria-label="Cara pesan dalam tiga ketukan">
+    <div><b>1.</b> Pilih lapak yang <b>BUKA</b> dan dekat</div>
+    <div><b>2.</b> Ketuk <b>+ Keranjang</b> pada jualannya</div>
+    <div><b>3.</b> Ketuk <b>Lanjut Pesan</b> — ambil sendiri atau diantar ojek</div>
+  </div>
+
+
+  <!-- KABAR JUALAN HARI INI -->
+  <div class="sec-head"><div><span class="purpose">Menu Kabar — buat tahu jualan hari ini</span><h2>📣 Kabar jualan hari ini</h2><p>Penjual memberi kabar sendiri: hari ini jualan apa, jam berapa, ada promo apa.</p></div></div>
+  <div class="feed" id="feedList"></div>
+  <p style="color:var(--muted);font-size:14.5px;margin-top:12px">Tiap kabar ada pemiliknya. Ketuk “Lihat Daftar Jualan” untuk masuk ke profil dan daftar jualan lapak itu. Kabar hari ini hilang sendiri setelah harinya lewat.</p>
+
+  <!-- PEMERIKSAAN LAPAK & PROMOSI -->
+  <section id="verifikasi">
+    <div class="sec-head"><div><span class="purpose">Menu Kepercayaan — buat memastikan lapak asli</span><h2>🛡️ Lapak diperiksa dulu, baru tampil</h2><p>Supaya tidak ada lapak palsu. Pendaftaran ditinjau paling lama 1×24 jam.</p></div></div>
+    <div class="verify-grid">
+      <div class="verify-step"><span class="ic">📝</span><h3>1. Menunggu Pemeriksaan</h3><p>Penjual mendaftar. Lapaknya <b>belum tampil</b> ke pembeli.</p></div>
+      <div class="verify-step"><span class="ic">👀</span><h3>2. Sedang Diperiksa</h3><p>Admin lokal memeriksa nomor WhatsApp, foto lapak asli, dan titik lokasi.</p></div>
+      <div class="verify-step"><span class="ic">✅</span><h3>3. Disetujui</h3><p>Lapak baru tampil dan dapat tanda <span class="verified">🛡️ Sudah Diperiksa</span>. Uji coba gratis <b>baru mulai dihitung dari sini</b>.</p></div>
+      <div class="verify-step"><span class="ic">↩️</span><h3>4. Ditolak + Alasan</h3><p>Kalau belum terbukti ada, ditolak dengan alasan jelas. Boleh perbaiki data, lalu daftar lagi.</p></div>
+    </div>
+    <div class="trust-split">
+      <div class="trust-box checked"><h3>🛡️ Sudah Diperiksa</h3><p><b>Ini soal kepercayaan.</b> Artinya lapaknya terbukti ada: nomor WhatsApp aktif, foto lapak asli, titik lokasi dan patokan jelas. <b>Wajib untuk semua lapak dan tidak bisa dibeli.</b></p></div>
+      <div class="trust-box promo"><h3><span class="bluecheck lg">✓</span> PROMOSI — centang biru</h3><p><b>Ini soal iklan berbayar</b> Rp30.000/bulan. Lapak tampil dengan label PROMOSI supaya pembeli tahu itu iklan. Hanya lapak yang sudah diperiksa yang boleh membeli promosi.</p></div>
+    </div>
+    <div class="money-line">Uang hanya membeli promosi.<br>Uang tidak bisa membeli kepercayaan.</div>
+    <div class="antiloophole">
+      <h3>Celah yang ditutup</h3>
+      <ul>
+        <li><b>Satu nomor WhatsApp = satu lapak.</b> Uji coba gratis menempel pada nomor dan titik lokasi, bukan cuma akun. Bikin akun baru tidak dapat gratis lagi.</li>
+        <li><b>Lapak belum tampil sebelum disetujui</b>, jadi masa gratis tidak bisa dibakar pakai lapak palsu.</li>
+        <li><b>Ulasan hanya dari pesanan yang selesai</b> — satu pesanan, satu ulasan. Tidak bisa bikin nilai bagus sendiri.</li>
+        <li><b>Laporkan dan Blokir</b> ada di tiap profil. Laporan diperiksa admin; lapak yang terbukti palsu dicabut tanda Sudah Diperiksa dan label promosinya.</li>
+        <li><b>Pasar Butur tidak pernah meminta kode OTP.</b> Siapa pun yang meminta kode dari SMS/WhatsApp atas nama Pasar Butur, itu penipuan.</li>
+      </ul>
+    </div>
   </section>
 
   <!-- OJEK -->
   <section id="ojek">
     <div class="ojek">
-      <h2>🛵 Ojek lokal Ereke</h2>
-      <p class="sub">Belum ada Grab di sini — yang ada ojek kita sendiri. Di website ini ojek bisa menerima pesanan antar makanan dari lapak, antar-jemput penumpang, dan kirim barang.</p>
+      <span class="purpose">Menu Ojek — buat minta antar</span>
+      <h2>🛵 Ojek pangkalan kita sendiri</h2>
+      <p class="sub">Kebanyakan warga punya motor, jadi <b>ambil sendiri adalah pilihan utama</b>. Ojek untuk yang motornya dipakai, lagi sibuk, hujan, barangnya banyak, atau tidak bisa keluar. Ojeknya sedikit dan mangkal di tempat yang dikenal warga — order ditawarkan ke ojek <b>siap yang paling dekat</b>, bukan asal lempar jauh.</p>
+      <div class="pangkalan-grid">
+        <div class="pangkalan"><h3>📍 Pangkalan Pasar Ereke</h3><p>Dekat pintu pasar. Paling dekat untuk lapak pasar dan pasar ikan.</p>
+          <div class="driver"><span>Bang Rian (contoh)</span><span class="ready">🟢 Siap di pangkalan</span></div>
+          <div class="driver"><span>Bang Dedi (contoh)</span><span class="busy">🟡 Sedang antar</span></div>
+          </div>
+        <div class="pangkalan"><h3>📍 Pangkalan Persimpangan</h3><p>Di persimpangan jalan utama. Paling dekat untuk lapak pinggir jalan.</p>
+          <div class="driver"><span>Bang La Ode (contoh)</span><span class="ready">🟢 Siap di pangkalan</span></div>
+          <div class="driver"><span>Bang Fajar — Loji Pantai (contoh)</span><span class="busy">🟡 Sedang antar</span></div>
+          <div class="driver"><span>Bang Rahman (contoh)</span><span class="rest">⚪ Istirahat</span></div>
+          <p style="font-size:14.5px">Kalau tidak ada yang siap, website bilang apa adanya: tunggu, ambil sendiri, atau ojek pangkalan lain. Tidak janji antar cepat kalau ojeknya jauh.</p></div>
+      </div>
+      <div class="tarif-box"><b>⚠️ CONTOH tarif — belum final.</b> Angka aslinya menunggu survei dan kesepakatan ojek pangkalan dulu, tidak dikarang dari belakang meja.
+        <div class="formula">Sampai 1 km: Rp5.000<br>Lewat 1 km: tambah Rp2.000 per km</div>
+        Contoh: 800 m = Rp5.000 · 2 km = Rp7.000 · 3 km = Rp9.000 · 5 km = Rp13.000. Total tampil jelas sebelum pesan, tidak ada tambahan mendadak di jalan.</div>
       <div class="ojek-grid">
-        <div class="ojek-card"><span class="ic">🍱</span><h3>Antar makanan</h3><p>Pesan dari lapak di atas, ojek yang ambil dan antar ke rumah.</p><div class="tarif">Mulai Rp5.000</div></div>
-        <div class="ojek-card"><span class="ic">🧑‍🤝‍🧑</span><h3>Antar-jemput</h3><p>Ke pasar, sekolah, puskesmas, atau pelabuhan. Jemput di titik yang disepakati.</p><div class="tarif">Mulai Rp7.000</div></div>
-        <div class="ojek-card"><span class="ic">📦</span><h3>Kirim barang</h3><p>Titip belanjaan, dokumen, atau paket kecil antar kampung.</p><div class="tarif">Mulai Rp8.000</div></div>
+        <div class="ojek-card"><span class="ic">🍱</span><h3>Antar makanan / belanjaan</h3><p>Ojek mengambil pesanan dari lapak, lalu antar ke rumah.</p><div class="tarif">Contoh mulai Rp5.000</div></div>
+        <div class="ojek-card"><span class="ic">🧑‍🤝‍🧑</span><h3>Antar-jemput orang</h3><p>Ke pasar, sekolah, puskesmas, atau pelabuhan.</p><div class="tarif">Tarif contoh ikut jarak</div></div>
+        <div class="ojek-card"><span class="ic">📦</span><h3>Kirim barang</h3><p>Titip belanjaan, dokumen, atau paket kecil antar kampung.</p><div class="tarif">Tarif contoh ikut jarak</div></div>
       </div>
       <div class="ojek-form">
-        <h3>Coba pesan ojek (contoh)</h3>
+        <h3>Coba hitung tarif ojek (contoh)</h3>
         <div class="form-grid">
-          <label class="f">Jenis pesanan
+          <label class="f">Mau antar apa?
             <select id="ojekJenis">
-              <option value="5000">Antar makanan</option>
-              <option value="7000">Antar-jemput penumpang</option>
-              <option value="8000">Kirim barang</option>
+              <option>Antar makanan / belanjaan</option>
+              <option>Antar-jemput orang</option>
+              <option>Kirim barang</option>
             </select></label>
-          <label class="f">Dari mana
+          <label class="f">Dari mana?
             <input id="ojekDari" type="text" placeholder="Mis. Pasar Ereke" value="Pasar Ereke"></label>
-          <label class="f">Tujuan
-            <select id="ojekTujuan">
-              <option value="0">Dalam Ereke (+Rp0)</option>
-              <option value="5000">Loji Pantai (+Rp5.000)</option>
-              <option value="8000">Kampung sebelah (+Rp8.000)</option>
-              <option value="15000">Luar kecamatan (+Rp15.000)</option>
-            </select></label>
+          <label class="f">Jarak perkiraan (km)
+            <input id="ojekJarak" type="number" min="0.1" step="0.1" value="0.8"></label>
         </div>
         <div class="estimate">
-          <span><small>Perkiraan tarif (contoh)</small><span class="big" id="ojekHarga">Rp5.000</span></span>
-          <button class="btn btn-green" id="ojekBtn" type="button">Pesan Ojek Sekarang</button>
+          <span><small id="ojekHitung">Sampai 1 km: tarif dasar contoh</small><span class="big" id="ojekHarga">Rp5.000</span></span>
+          <button class="btn btn-green" id="ojekBtn" type="button">🛵 Pesan Ojek (Contoh)</button>
         </div>
+        <p style="color:var(--muted);font-size:14.5px;margin:12px 0 0">Tarif ini contoh belum final — menunggu survei ojek pangkalan. Di website aslinya pesanan ditawarkan dulu ke ojek siap terdekat; pembeli melihat nama ojeknya sebelum berangkat.</p>
       </div>
     </div>
   </section>
 
-  <!-- CARA JUALAN + HARGA -->
+  <!-- CARA JUALAN + PAKET -->
   <section id="harga">
-    <div class="sec-head"><div><h2>Punya usaha pinggir jalan?</h2><p>Begini cara penjual gabung. Sederhana, cukup dari HP.</p></div></div>
+    <div class="sec-head"><div><span class="purpose">Menu Paket — buat penjual yang mau gabung</span><h2>Punya usaha pinggir jalan?</h2><p>Begini caranya. Sederhana, cukup dari HP. Harga paket di bawah masih usulan contoh.</p></div></div>
     <div class="steps">
-      <div class="step"><span class="no">1</span><h3>Buat akun &amp; verifikasi</h3><p>Nama usaha, username, foto lapak asli, nomor WhatsApp, dan titik lokasi + patokan. Diperiksa admin, lalu dapat tanda Terverifikasi.</p></div>
-      <div class="step"><span class="no">2</span><h3>Posting yang ready</h3><p>“Cendol ready jam 10, ada promo hari ini.” Pembeli di Ereke langsung tahu.</p></div>
-      <div class="step"><span class="no">3</span><h3>Terima pesanan</h3><p>Pesanan masuk ke WhatsApp penjual. Pembeli ambil sendiri atau diantar ojek lokal.</p></div>
+      <div class="step"><span class="no">1</span><h3>Daftar lapak</h3><p>Nama usaha, foto lapak asli, nomor WhatsApp, desa, titik lokasi, dan patokan.</p></div>
+      <div class="step"><span class="no">2</span><h3>Ditinjau dulu</h3><p>Menunggu Pemeriksaan → Sedang Diperiksa → Disetujui atau Ditolak + alasan. Paling lama 1×24 jam. Lapak belum tampil sebelum disetujui.</p></div>
+      <div class="step"><span class="no">3</span><h3>Mulai jualan</h3><p>Setelah disetujui, uji coba gratis baru mulai dihitung. Tiap hari cukup satu ketukan: BUKA, SEGERA BUKA, TUTUP, atau HABIS.</p></div>
     </div>
-
     <div class="plans">
       <div class="plan">
-        <h3>🎁 Uji Coba</h3>
-        <div class="amt">GRATIS <small>14 hari</small></div>
+        <h3>🎁 Gratis Terbatas</h3>
+        <div class="amt">GRATIS <small>terbatas</small></div>
         <ul>
-          <li>Akun + lapak online sendiri</li>
-          <li>Posting ready 1× sehari</li>
-          <li>Tampil di urutan biasa</li>
-          <li>Tanpa centang biru</li>
-          <li>Wajib verifikasi WA, foto &amp; lokasi</li>
+          <li>Lapak tampil setelah disetujui</li>
+          <li>Uji coba 14 hari mulai setelah disetujui</li>
+          <li>Kabar jualan 1× sehari</li>
+          <li>Tanda Sudah Diperiksa kalau lolos</li>
+          <li>Tanpa label PROMOSI / centang biru</li>
         </ul>
-        <a class="btn btn-soft" href="#daftar">Mulai Uji Coba</a>
+        <a class="btn btn-soft" href="#daftar">Mulai Gratis</a>
       </div>
       <div class="plan best">
-        <span class="tag">Ada centang biru ✓</span>
+        <span class="tag">Label PROMOSI ✓</span>
         <h3>✔️ Promosi</h3>
         <div class="amt">Rp30.000 <small>/ bulan</small></div>
         <ul>
-          <li><b>Centang biru</b> di nama lapak, ala TikTok/X</li>
-          <li><b>Tampil urutan paling atas</b> + label “Promosi”</li>
-          <li>Posting promo berkali-kali sehari</li>
+          <li><b>Centang biru + label PROMOSI</b> yang jelas</li>
+          <li>Kabar promo berkali-kali sehari</li>
           <li>Dipromosikan di FB, TikTok &amp; YouTube kami</li>
           <li>Lihat berapa orang melihat lapakmu</li>
+          <li>Hanya untuk lapak Sudah Diperiksa</li>
         </ul>
         <a class="btn btn-green" href="#daftar">Pilih Promosi Rp30rb</a>
       </div>
       <div class="plan">
-        <h3>⭐ Promosi + Dibantu</h3>
+        <h3>⭐ Premium</h3>
         <div class="amt">Rp49.000 <small>/ bulan</small></div>
         <ul>
-          <li>Semua fitur Promosi + centang biru</li>
-          <li>Dibantu foto produk &amp; tulisan promo</li>
-          <li>Dibantu posting untuk yang gaptek</li>
-          <li>Prioritas dapat ojek antar</li>
+          <li>Semua isi paket Promosi</li>
+          <li>Dibantu foto jualan &amp; tulisan promo</li>
+          <li>Dibantu posting untuk yang belum terbiasa HP</li>
+          <li>Prioritas ditawarkan ke ojek siap terdekat</li>
         </ul>
-        <a class="btn btn-soft" href="#daftar">Pilih Dibantu</a>
+        <a class="btn btn-soft" href="#daftar">Pilih Premium Rp49rb</a>
       </div>
     </div>
-    <table class="compare" aria-label="Perbandingan uji coba gratis dan promosi centang biru">
-      <tr><th></th><th>🎁 Uji coba gratis</th><th>✔️ Promosi Rp30.000/bln</th></tr>
-      <tr><td><b>Centang biru</b></td><td class="no">Tidak ada</td><td class="yes">✓ Ada di nama lapak</td></tr>
-      <tr><td><b>Urutan tampil</b></td><td class="no">Urutan biasa</td><td class="yes">Paling atas + label Promosi</td></tr>
-      <tr><td><b>Posting ready/promo</b></td><td>1× sehari</td><td class="yes">Berkali-kali sehari</td></tr>
-      <tr><td><b>Tanda Terverifikasi</b></td><td colspan="2">Sama-sama wajib lolos verifikasi WA + foto lapak + titik lokasi dulu</td></tr>
+    <table class="compare" aria-label="Perbandingan paket gratis terbatas dan promosi">
+      <tr><th></th><th>🎁 Gratis Terbatas</th><th>✔️ Promosi Rp30.000/bln</th></tr>
+      <tr><td><b>Label PROMOSI + centang biru</b></td><td class="no">Tidak ada</td><td class="yes">✓ Ada, jelas sebagai iklan</td></tr>
+      <tr><td><b>Kabar jualan / promo</b></td><td>1× sehari</td><td class="yes">Berkali-kali sehari</td></tr>
+      <tr><td><b>Tanda Sudah Diperiksa</b></td><td colspan="2">Sama-sama wajib lolos pemeriksaan WhatsApp + foto lapak + titik lokasi. Tidak bisa dibeli.</td></tr>
     </table>
-    <p style="color:var(--muted);font-size:14.5px;margin-top:12px">Harga di atas masih contoh/usulan: Rp30.000/bulan itu sekitar Rp1.000/hari — seharga beberapa porsi jualan. Keputusan akhir setelah dengar pendapat warga.</p>
+    <p style="color:var(--muted);font-size:14.5px;margin-top:12px">Harga paket masih usulan contoh: Rp30.000/bulan itu sekitar Rp1.000/hari. Keputusan akhir setelah dengar pendapat warga dan penjual.</p>
   </section>
 
   <!-- DAFTAR PENJUAL -->
   <section id="daftar">
-    <div class="sec-head"><div><h2>Coba buat lapakmu sendiri</h2><p>Isi formulir ini, contoh lapakmu langsung muncul di sebelah. Ini hanya contoh — belum tersimpan ke mana-mana.</p></div></div>
+    <div class="sec-head"><div><span class="purpose">Menu Daftar — buat penjual baru</span><h2>Coba buat lapakmu sendiri</h2><p>Isi formulir ini. Contoh lapakmu muncul di sebelah, tetapi <b>belum tampil ke pembeli</b> — pendaftaran harus ditinjau dulu paling lama 1×24 jam. Ini contoh, belum tersimpan ke mana-mana.</p></div></div>
     <div class="daftar-grid">
       <form class="panel" id="daftarForm">
-        <h3>📝 Pendaftaran penjual (contoh)</h3>
-        <p class="hint">Buat akun lapakmu: uji coba gratis 14 hari, atau langsung Promosi Rp30.000/bulan untuk centang biru. Nomor WA, foto lapak, dan titik lokasi diperiksa dulu sebelum tanda Terverifikasi diberikan.</p>
+        <h3>📝 Pendaftaran lapak (contoh)</h3>
+        <p class="hint">Setelah kirim, statusnya <b>Menunggu Pemeriksaan</b>. Admin memeriksa nomor WhatsApp, foto lapak asli, dan titik lokasi. Kalau disetujui, lapak baru tampil, dapat tanda Sudah Diperiksa, dan uji coba gratis baru mulai dihitung.</p>
         <div class="form-grid">
           <label class="f">Nama usaha
             <input id="fNama" type="text" placeholder="Mis. Es Cendol Ibu Sari" value="Warung Kopi Saya"></label>
-          <label class="f">Kategori
+          <label class="f">Kategori jualan
             <select id="fKategori">
               <option>Makanan</option><option>Minuman</option><option>Pasar Ikan</option>
-              <option>Sayur</option><option>Peralatan</option><option>Ojek</option>
+              <option>Sayur &amp; Buah</option><option>Sembako</option><option>Peralatan</option>
+              <option>Toko &amp; Jasa</option><option>Ojek</option>
             </select></label>
           <label class="f">Jualan apa / menu utama
             <input id="fMenu" type="text" placeholder="Mis. Kopi tubruk &amp; pisang goreng" value="Kopi tubruk &amp; pisang goreng"></label>
           <label class="f">Harga mulai (Rp)
             <input id="fHarga" type="number" min="0" step="500" value="5000"></label>
+          <label class="f">Desa
+            <select id="fDesa"><option>Ereke</option><option>Loji Pantai</option><option>Bonegunu</option></select></label>
+          <label class="f">Kecamatan
+            <select id="fKec"><option>Kulisusu</option><option>Bonegunu</option></select></label>
           <label class="f">Lokasi jualan
             <input id="fLokasi" type="text" placeholder="Mis. Pinggir jalan Ereke" value="Pinggir jalan Ereke"></label>
-          <label class="f">Jam buka / ready
-            <input id="fJam" type="text" placeholder="Mis. Ready jam 07.00" value="Ready jam 07.00"></label>
-          <label class="f">Nama pengguna (username akun)
-            <input id="fUser" type="text" placeholder="Mis. warung.kopi.saya" value="warung.kopi.saya"></label>
-          <label class="f">Nomor WhatsApp (untuk verifikasi)
-            <input id="fWa" type="tel" placeholder="08xxxxxxxxxx"></label>
-          <label class="f">Patokan lokasi
+          <label class="f">Patokan yang orang paham
             <input id="fPatokan" type="text" placeholder="Mis. Depan masjid, samping pasar" value="Depan masjid Ereke"></label>
+          <label class="f">Jarak contoh dari pembeli (meter)
+            <input id="fJarak" type="number" min="50" step="50" value="800"></label>
+          <label class="f">Kabar jualan hari ini
+            <select id="fStatus">
+              <option value="buka">🟢 BUKA — silakan pesan</option>
+              <option value="segera">🟡 SEGERA BUKA — lagi siap-siap / telat</option>
+              <option value="tutup">🔴 TUTUP HARI INI — pakai alasan</option>
+              <option value="habis">⚪ HABIS — dagangan hari ini habis</option>
+              <option value="belum">⚫ BELUM ADA KABAR hari ini</option>
+            </select></label>
+          <label class="f">Alasan kalau tutup (tinggal pilih)
+            <select id="fAlasan">
+              <option>Lagi sakit</option><option>Bahan habis</option>
+              <option>Ada urusan keluarga</option><option>Hujan</option><option>Libur dulu</option>
+            </select></label>
+          <label class="f">Kabar besok
+            <select id="fBesok">
+              <option>Besok insyaAllah jualan</option>
+              <option>Belum tahu kapan buka lagi</option>
+            </select></label>
+          <label class="f">Nama akun
+            <input id="fUser" type="text" placeholder="Mis. warung.kopi.saya" value="warung.kopi.saya"></label>
+          <label class="f">Nomor WhatsApp (untuk diperiksa)
+            <input id="fWa" type="tel" placeholder="08xxxxxxxxxx"></label>
           <label class="f">Paket
             <select id="fPaket">
-              <option value="trial">🎁 Uji coba gratis 14 hari</option>
-              <option value="promosi">✔️ Promosi Rp30.000/bulan — centang biru</option>
+              <option value="gratis">🎁 Gratis Terbatas</option>
+              <option value="promosi">✔️ Promosi Rp30.000/bulan — label PROMOSI</option>
+              <option value="premium">⭐ Premium Rp49.000/bulan</option>
             </select></label>
           <label class="f">Promo hari ini (boleh kosong)
             <input id="fPromo" type="text" placeholder="Mis. Beli 2 gratis 1"></label>
         </div>
-        <button class="btn btn-green" type="submit" style="width:100%;margin-top:16px">Buat Contoh Lapak Saya</button>
+        <button class="btn btn-green" type="submit" style="width:100%;margin-top:16px">Kirim Pendaftaran (Contoh)</button>
+        <p style="color:var(--muted);font-size:14px;margin:10px 0 0">🔒 Pasar Butur tidak pernah meminta kode OTP. Jangan berikan kode dari SMS/WhatsApp kepada siapa pun.</p>
       </form>
       <div>
-        <div class="preview-label">👀 Begini tampilan lapakmu nanti</div>
+        <div class="preview-label">👀 Begini tampilan lapakmu nanti — belum tampil sebelum disetujui</div>
         <div id="previewCard"></div>
+        <div id="trackerBox"></div>
       </div>
     </div>
   </section>
 
   <!-- AKUN -->
   <section id="akun">
-    <div class="sec-head"><div><h2>👤 Semua punya akun sendiri</h2><p>Kayak Facebook/X: pembeli, penjual, dan ojek masing-masing punya profil, pengikut, dan riwayat.</p></div></div>
-    <div class="account-types">
-      <div class="acct"><span class="role">Akun pembeli (contoh)</span>
-        <div class="profile-row" style="margin-top:12px"><span class="avatar2" style="background:#5b8fb9">WE</span>
-          <span class="who"><b>Warga Ereke</b><small>@warga.ereke · Ereke</small></span></div>
-        <p>Ikuti lapak favorit, dapat kabar kalau lagi ready/promo, tulis ulasan setelah pesanan selesai.</p>
-        <div class="stats"><span><b id="myFollowing">0</b>Diikuti</span><span><b>3</b>Pesanan</span><span><b>2</b>Ulasan</span></div>
-      </div>
-      <div class="acct"><span class="role">Akun penjual (contoh)</span>
-        <div class="profile-row" style="margin-top:12px"><span class="avatar2" style="background:#0b7a4b">IS</span>
-          <span class="who"><b>Es Cendol Ibu Sari<span class="bluecheck" title="Langganan promosi">✓</span></b><small>@cendol.ibu.sari · 1.240 pengikut</small></span></div>
-        <p>Posting ready/promo, etalase terurut, terima pesanan. <span class="verified">🛡️ Terverifikasi</span></p>
-        <div class="stats"><span><b>1.240</b>Pengikut</span><span><b>★ 4,9</b>86 ulasan</span><span><b>312</b>Pesanan</span></div>
-      </div>
-      <div class="acct"><span class="role">Akun ojek (contoh)</span>
-        <div class="profile-row" style="margin-top:12px"><span class="avatar2" style="background:#e4572e">BR</span>
-          <span class="who"><b>Ojek Ereke — Bang Rian<span class="bluecheck" title="Langganan promosi">✓</span></b><small>@ojek.bang.rian · 860 pengikut</small></span></div>
-        <p>Terima antar makanan, antar-jemput, kirim barang. <span class="verified">🛡️ Terverifikasi</span></p>
-        <div class="stats"><span><b>860</b>Pengikut</span><span><b>★ 4,8</b>120 ulasan</span><span><b>540</b>Antar</span></div>
-      </div>
+    <div class="sec-head"><div><span class="purpose">Menu Akun — buat urusan saya sendiri</span><h2>👤 Akun saya</h2><p>Semua urusan pribadi ada di sini. Ketuk menu yang dibutuhkan.</p></div></div>
+    <div class="account-menu">
+      <button type="button" data-account="profil"><span class="ic">🙂</span><span><b>Profil Saya</b><small>Nama, foto, dan alamat saya.</small></span></button>
+      <button type="button" data-account="lapak-saya"><span class="ic">🏪</span><span><b>Lapak Saya</b><small>Buat lapak, ubah kabar BUKA/TUTUP, lihat status pemeriksaan.</small></span></button>
+      <button type="button" data-account="pesanan"><span class="ic">🧾</span><span><b>Pesanan Saya</b><small>Pesanan yang sedang jalan dan yang sudah selesai.</small></span></button>
+      <button type="button" data-account="diikuti"><span class="ic">🔔</span><span><b>Lapak yang Diikuti</b><small>Lapak favorit. Dikabari kalau buka atau ada promo.</small></span></button>
+      <button type="button" data-account="paket"><span class="ic">💳</span><span><b>Paket &amp; Pembayaran</b><small>Gratis Terbatas, Promosi Rp30rb, Premium Rp49rb.</small></span></button>
+      <button type="button" data-account="bantuan"><span class="ic">🆘</span><span><b>Bantuan &amp; Pengaduan</b><small>Tanya admin, laporkan lapak/ojek, sampaikan keluhan.</small></span></button>
+      <button type="button" data-account="keluar"><span class="ic">🚪</span><span><b>Keluar</b><small>Keluar dari akun di HP ini.</small></span></button>
     </div>
     <div class="panel" style="margin-top:16px">
-      <h3>🧾 Riwayat pesanan saya (contoh)</h3>
-      <p class="hint">Pesanan yang kamu buat dari keranjang demo akan masuk ke daftar ini. Tidak tersimpan — hilang kalau halaman ditutup.</p>
+      <h3>🧾 Pesanan saya (contoh)</h3>
+      <p class="hint">Pesanan yang kamu buat dari keranjang contoh akan masuk ke daftar ini. Tidak tersimpan — hilang kalau halaman ditutup.</p>
       <div id="orderHistory"></div>
+      <h3 style="margin-top:22px">🔔 Lapak yang saya ikuti</h3>
+      <div id="followedList"><p style="color:var(--muted);margin:8px 0 0">Belum ada. Ketuk tombol “Ikuti” di lapak mana pun.</p></div>
       <h3 style="margin-top:22px">🚫 Akun yang saya blokir</h3>
       <div id="blockedList"><p style="color:var(--muted);margin:8px 0 0">Belum ada. Blokir bisa dilakukan dari profil lapak mana pun.</p></div>
     </div>
   </section>
 
+  <!-- ATURAN SINGKAT -->
+  <section id="aturan">
+    <div class="sec-head"><div><span class="purpose">Aturan main — singkat dan jelas</span><h2>Supaya adil untuk semua</h2></div></div>
+    <div class="rules">
+      <div class="rule"><span class="ic">⭐</span><h3>Ulasan dari pesanan selesai</h3><p>Hanya pembeli yang pesanannya selesai yang bisa memberi ulasan. Satu pesanan, satu ulasan.</p></div>
+      <div class="rule"><span class="ic">🗳️</span><h3>Polling satu akun satu suara</h3><p>Pendapat dihitung adil. Ganti pilihan boleh, suara tetap satu.</p></div>
+      <div class="rule"><span class="ic">🚩</span><h3>Laporkan &amp; blokir diperiksa</h3><p>Laporan masuk ke admin lokal untuk diperiksa, bukan langsung menghukum penjual.</p></div>
+      <div class="rule"><span class="ic">🔒</span><h3>Tidak pernah minta kode OTP</h3><p>Pasar Butur tidak pernah meminta kode dari SMS/WhatsApp. Yang meminta itu penipuan.</p></div>
+    </div>
+  </section>
+
   <!-- POLLING -->
   <div class="poll">
+    <span class="purpose">Polling pendapat — satu akun satu suara</span>
     <h2>Warga Butur, setuju nggak ada pasar online kayak gini?</h2>
     <p>Kami belum buat yang aslinya. Halaman ini contoh untuk dengar pendapat dulu — klik salah satu, atau tulis pendapatmu di komentar video kami.</p>
     <div class="poll-btns" id="pollBtns">
@@ -612,40 +736,46 @@ footer{margin:38px 0 8px;text-align:center;color:var(--muted);font-size:14.5px;p
   </div>
 
   <!-- FAQ -->
-  <div class="sec-head"><div><h2>Sering ditanyakan</h2></div></div>
+  <div class="sec-head"><div><span class="purpose">Tanya jawab — bahasa sederhana</span><h2>Sering ditanyakan</h2></div></div>
   <details><summary>Apakah website ini sudah resmi jalan?</summary>
-    <p>Belum. Ini contoh tampilan (demo) untuk menunjukkan idenya ke warga Buton Utara. Nama penjual dan harga di sini fiktif. Kalau banyak yang setuju dan mau gabung, barulah dibuat yang aslinya.</p></details>
+    <p>Belum. Ini contoh tampilan untuk menunjukkan idenya ke warga Buton Utara. Nama penjual, jarak, harga, dan tarif ojek di sini contoh. Kalau banyak yang setuju dan mau gabung, barulah dibuat yang aslinya.</p></details>
+  <details><summary>Website buka 24 jam, berarti lapaknya buka terus?</summary>
+    <p>Tidak. Websitenya bisa dibuka 24 jam untuk lihat-lihat, tetapi lapak pinggir jalan jamnya tidak tetap. Karena itu tiap lapak punya kabar hari ini: <b>BUKA</b> (hijau), <b>SEGERA BUKA</b> (kuning, lagi siap-siap/telat), <b>TUTUP HARI INI</b> (merah, ada alasannya), <b>HABIS</b> (abu), atau <b>BELUM ADA KABAR</b> (hitam). Ada juga tulisan kapan terakhir diperbarui.</p></details>
+  <details><summary>Kenapa lapak tutup? Besok jualan lagi tidak?</summary>
+    <p>Penjual tinggal pilih alasan: lagi sakit, bahan habis, ada urusan keluarga, hujan, atau libur dulu. Lalu pilih kabar besoknya, misalnya “Besok insyaAllah jualan”. Pembeli langganan jadi paham dan tidak menebak-nebak.</p></details>
+  <details><summary>Jarak dan lokasi lapak bagaimana?</summary>
+    <p>Tiap kartu lapak menampilkan perkiraan jarak (meter atau kilometer), desa dan kecamatan, serta patokan yang orang kampung paham. Bisa diurutkan paling dekat dan disaring per desa/kecamatan. Tombol “Lihat Lokasi” menunjukkan titik lapaknya untuk yang mau ambil sendiri.</p></details>
+  <details><summary>Ambil sendiri atau diantar ojek?</summary>
+    <p>Dua-duanya bisa, pembeli yang pilih. <b>Ambil sendiri adalah pilihan utama</b> karena rata-rata warga punya motor. Diantar ojek pangkalan untuk yang membutuhkan. Kalau tidak ada ojek siap, website bilang apa adanya.</p></details>
+  <details><summary>Tarif ojek berapa?</summary>
+    <p>Belum final. Contoh hitungannya: sampai 1 km Rp5.000, lewat itu tambah Rp2.000 per km. Angka aslinya menunggu survei dan kesepakatan ojek pangkalan pasar dan persimpangan dulu.</p></details>
   <details><summary>Penjual bayar berapa?</summary>
-    <p>Usulannya: uji coba gratis dulu 14 hari supaya penjual sempat merasakan dapat pesanan. Setelah itu langganan murah sekitar Rp30.000/bulan — seharga beberapa porsi jualan. Harga final menunggu pendapat warga.</p></details>
+    <p>Usulan contohnya: Gratis Terbatas, Promosi Rp30.000/bulan dengan label PROMOSI dan centang biru, atau Premium Rp49.000/bulan yang dibantu foto dan posting. Uji coba gratis baru mulai dihitung setelah lapak disetujui.</p></details>
+  <details><summary>Apa beda Sudah Diperiksa dengan PROMOSI centang biru?</summary>
+    <p><b>Sudah Diperiksa 🛡️</b> artinya lapaknya terbukti ada: nomor WhatsApp aktif, foto lapak asli, titik lokasi jelas. Wajib dan tidak bisa dibeli. <b>PROMOSI ✔️</b> artinya lapak itu membayar iklan Rp30.000/bulan. Uang hanya membeli promosi, tidak bisa membeli kepercayaan.</p></details>
+  <details><summary>Daftar lapak langsung tampil?</summary>
+    <p>Tidak. Pendaftarannya ditinjau dulu paling lama 1×24 jam: Menunggu Pemeriksaan → Sedang Diperiksa → Disetujui atau Ditolak + alasan. Selama menunggu, lapak belum tampil ke pembeli.</p></details>
   <details><summary>Pembeli bayar bagaimana?</summary>
-    <p>Paling sederhana: tunai saat ambil/antar (COD) atau QRIS kalau penjual punya. Pesanan masuk lewat WhatsApp penjual, jadi tidak perlu aplikasi tambahan.</p></details>
-  <details><summary>Saya gaptek, bisa dibantu?</summary>
-    <p>Bisa. Awalnya penjual cukup kirim foto jualan lewat WhatsApp, kami bantu buatkan lapaknya. Posting ready juga bisa dibantu sampai terbiasa.</p></details>
-  <details><summary>Tukang ojek gabung bagaimana?</summary>
-    <p>Ojek lokal bisa daftar jadi mitra antar: antar makanan dari lapak, antar-jemput penumpang, dan kirim barang, dengan tarif zona yang jelas seperti contoh di atas.</p></details>
-
-  <details><summary>Centang biru itu apa? Beda dengan Terverifikasi?</summary>
-    <p><b>Terverifikasi 🛡️</b> artinya keaslian lapak sudah diperiksa: nomor WhatsApp aktif, foto lapak asli, dan titik lokasi jelas. Semua lapak wajib ini, gratis. <b>Centang biru ✔️</b> artinya lapak itu langganan paket Promosi Rp30.000/bulan: tampil paling atas, ada label Promosi, dan boleh posting promo berkali-kali. Centang biru hanya diberikan ke lapak yang sudah terverifikasi.</p></details>
-  <details><summary>Kalau uji coba habis, bisa bikin akun baru biar gratis lagi?</summary>
-    <p>Tidak bisa diakali begitu: uji coba melekat pada nomor WhatsApp dan titik lokasi lapak, bukan hanya akun. Akun baru juga mulai dari nol pengikut dan nol ulasan, jadi pelanggan lama hilang. Lanjut langganan Rp30.000/bulan (sekitar Rp1.000/hari) jauh lebih untung.</p></details>
-  <details><summary>Beli bisa ambil sendiri atau harus diantar ojek?</summary>
-    <p>Dua-duanya bisa, pembeli yang pilih di keranjang. Ambil sendiri gratis — alamatnya pakai titik lokasi + patokan (“depan masjid”). Diantar ojek lokal kena ongkir contoh Rp5.000 dalam Ereke.</p></details>
+    <p>Paling sederhana: <b>bayar saat barang diterima</b> (tunai) atau QRIS kalau penjual punya. Pesanan masuk lewat WhatsApp penjual, jadi tidak perlu aplikasi tambahan.</p></details>
+  <details><summary>Saya belum terbiasa HP, bisa dibantu?</summary>
+    <p>Bisa. Awalnya penjual cukup kirim foto jualan lewat WhatsApp, kami bantu buatkan lapaknya. Memberi kabar BUKA/TUTUP juga cukup satu ketukan, tidak perlu mengetik.</p></details>
+  <details><summary>Ada yang meminta kode OTP atas nama Pasar Butur?</summary>
+    <p>Itu penipuan. <b>Pasar Butur tidak pernah meminta kode OTP</b> dari SMS atau WhatsApp. Jangan berikan kode itu kepada siapa pun, lalu laporkan ke admin.</p></details>
 
 </main>
 
 <footer>
   Pasar Butur — contoh pasar online untuk Ereke &amp; Buton Utara.<br>
-  Halaman demo: semua penjual, harga, dan tarif di sini contoh/fiktif.
+  Halaman contoh: semua penjual, jarak, harga, dan tarif ojek di sini contoh dan belum final.
 </footer>
 
 <!-- NAVIGASI BAWAH ALA APLIKASI -->
 <nav class="bottomnav" aria-label="Navigasi utama">
   <div class="bottomnav-in">
-    <a class="bn active" href="#beranda"><span class="ic">🏠</span>Beranda</a>
-    <a class="bn" href="#lapak"><span class="ic">🏪</span>Lapak</a>
-    <a class="bn" href="#ojek"><span class="ic">🛵</span>Ojek</a>
-    <button class="bn" type="button" id="cartBtn2"><span class="ic">🧺</span>Keranjang<span class="cart-count" id="cartCount2" hidden>0</span></button>
-    <a class="bn" href="#akun"><span class="ic">👤</span>Akun</a>
+    <a class="bn active" href="#beranda" aria-label="Beranda: halaman awal"><span class="ic">🏠</span>Beranda</a>
+    <a class="bn" href="#lapak" aria-label="Lapak: semua penjual"><span class="ic">🏪</span>Lapak</a>
+    <a class="bn" href="#ojek" aria-label="Ojek: minta antar"><span class="ic">🛵</span>Ojek</a>
+    <a class="bn" href="#akun" aria-label="Akun: urusan saya"><span class="ic">👤</span>Akun</a>
   </div>
 </nav>
 
@@ -662,12 +792,13 @@ footer{margin:38px 0 8px;text-align:center;color:var(--muted);font-size:14.5px;p
 <script>
 /* ================= data contoh (fiktif) ================= */
 var CATEGORIES = [
-  {id:"semua",     icon:"🛍️", name:"Semua"},
   {id:"makanan",   icon:"🍜", name:"Makanan"},
   {id:"minuman",   icon:"🥤", name:"Minuman"},
   {id:"pasar-ikan",icon:"🐟", name:"Pasar Ikan"},
   {id:"sayur",     icon:"🥬", name:"Sayur"},
+  {id:"sembako",   icon:"🍚", name:"Sembako"},
   {id:"peralatan", icon:"🔨", name:"Peralatan"},
+  {id:"toko-jasa", icon:"🏬", name:"Toko & Jasa"},
   {id:"ojek",      icon:"🛵", name:"Ojek"}
 ];
 
@@ -683,7 +814,9 @@ var LAPAK = [
   {id:9, cat:"peralatan", art:"alat", name:"Toko Peralatan Ereke", menu:"Palu, paku, ember, selang", loc:"Jalan utama Ereke", status:"Buka sampai 21.00", soon:false, price:15000, old:0, promo:"", desc:"Peralatan rumah tangga & pertukangan. Contoh lapak peralatan."},
   {id:10, cat:"peralatan", art:"dapur", name:"Perabot Dapur Ibu Nia", menu:"Panci, wajan, baskom, gelas", loc:"Dekat Pasar Ereke", status:"Buka sampai 20.00", soon:false, price:20000, old:25000, promo:"Promo dapur", desc:"Perabot dapur harga kampung. Contoh lapak perabot rumah tangga."},
   {id:11, cat:"ojek", art:"ojek", name:"Ojek Ereke — Bang Rian", menu:"Antar makanan & antar-jemput", loc:"Standby dekat pasar", status:"Siap berangkat", soon:false, price:5000, old:0, promo:"", desc:"Antar dalam Ereke mulai Rp5.000. Contoh mitra ojek lokal."},
-  {id:12, cat:"ojek", art:"ojek2", name:"Ojek Loji — Bang Fajar", menu:"Antar-jemput & kirim barang", loc:"Loji Pantai – Ereke", status:"Siap berangkat", soon:false, price:7000, old:0, promo:"", desc:"Rute Loji Pantai ke Ereke dan sekitarnya. Contoh mitra ojek lokal."}
+  {id:12, cat:"ojek", art:"ojek2", name:"Ojek Loji — Bang Fajar", menu:"Antar-jemput & kirim barang", loc:"Loji Pantai – Ereke", status:"Siap berangkat", soon:false, price:7000, old:0, promo:"", desc:"Rute Loji Pantai ke Ereke dan sekitarnya. Contoh mitra ojek lokal."},
+  {id:13, cat:"sembako", art:"beras", name:"Sembako Ibu Mina", menu:"Beras, gula, minyak, telur", loc:"Pinggir jalan Ereke", status:"Tutup hari ini", soon:true, price:12000, old:0, promo:"", desc:"Kebutuhan dapur harian. Contoh lapak sembako."},
+  {id:14, cat:"toko-jasa", art:"alat", name:"Bengkel & Toko Pak Anto", menu:"Tambal ban, oli, servis ringan", loc:"Persimpangan Ereke", status:"Belum ada kabar", soon:true, price:15000, old:0, promo:"", desc:"Bengkel motor dan toko kecil. Contoh kategori toko & jasa."}
 ];
 
 
@@ -691,18 +824,20 @@ var LAPAK = [
    verified = keaslian diperiksa (WA + foto lapak + titik lokasi)
    premium  = langganan Promosi Rp30.000/bln -> centang biru + tampil atas */
 var PROFILE_EXTRA = {
-  1:{user:"cendol.ibu.sari", followers:1240, rating:4.9, reviews:86,  verified:true,  premium:true,  color:"#0b7a4b", patokan:"Depan masjid, pinggir jalan utama Ereke"},
-  2:{user:"nasikuning.ibu.ani", followers:640, rating:4.8, reviews:54, verified:true, premium:false, color:"#b97a08", patokan:"Samping Pasar Ereke, dekat parkiran"},
-  3:{user:"gorengan.anakmuda", followers:210, rating:4.6, reviews:18, verified:false, premium:false, color:"#e4572e", patokan:"Perempatan Ereke, dekat pos ojek"},
-  4:{user:"ikanbakar.pakdullah", followers:980, rating:4.9, reviews:112, verified:true, premium:true, color:"#8a5a33", patokan:"Tepi pantai Ereke, dekat perahu nelayan"},
-  5:{user:"ikansegar.laode", followers:1510, rating:4.9, reviews:143, verified:true, premium:true, color:"#2f6f96", patokan:"Pasar Ikan Ereke, los pertama dari pintu masuk"},
-  6:{user:"hasillaut.waode", followers:430, rating:4.7, reviews:39, verified:true, premium:false, color:"#c2504a", patokan:"Pasar Ikan Ereke, samping penjual es batu"},
-  7:{user:"sayur.ibu.hana", followers:870, rating:4.8, reviews:67, verified:true, premium:true, color:"#3f8f3a", patokan:"Pasar Ereke, deretan sayur paling depan"},
-  8:{user:"kebun.pakrahman", followers:320, rating:4.7, reviews:25, verified:true, premium:false, color:"#7a9a2e", patokan:"Pinggir jalan Ereke, bawah pohon mangga besar"},
-  9:{user:"peralatan.ereke", followers:540, rating:4.6, reviews:41, verified:true, premium:false, color:"#4a5a8a", patokan:"Jalan utama Ereke, seberang bengkel motor"},
-  10:{user:"perabot.ibu.nia", followers:180, rating:4.5, reviews:12, verified:false, premium:false, color:"#7a4a8a", patokan:"Dekat Pasar Ereke, samping toko beras"},
-  11:{user:"ojek.bang.rian", followers:860, rating:4.8, reviews:120, verified:true, premium:true, color:"#e4572e", patokan:"Standby dekat Pasar Ereke"},
-  12:{user:"ojek.bang.fajar", followers:390, rating:4.7, reviews:48, verified:true, premium:false, color:"#0b7a4b", patokan:"Loji Pantai, dekat balai desa"}
+1:{user:"cendol.ibu.sari", followers:1240, rating:4.9, reviews:86, verified:true, premium:true, color:"#0b7a4b", patokan:"Depan masjid, pinggir jalan utama Ereke", desa:"Ereke", kec:"Kulisusu", distM:800, statusKey:"buka", statusNote:"Silakan pesan atau datang", updated:"07.10"},
+2:{user:"nasikuning.ibu.ani", followers:640, rating:4.8, reviews:54, verified:true, premium:false, color:"#b97a08", patokan:"Samping Pasar Ereke, dekat parkiran", desa:"Ereke", kec:"Kulisusu", distM:450, statusKey:"buka", statusNote:"Sarapan ada sekarang", updated:"06.05"},
+3:{user:"gorengan.anakmuda", followers:210, rating:4.6, reviews:18, verified:false, premium:false, color:"#e4572e", patokan:"Perempatan Ereke, dekat pangkalan persimpangan", desa:"Ereke", kec:"Kulisusu", distM:1100, statusKey:"segera", statusNote:"Lagi siap-siap, telat sedikit. Biasanya sekitar jam 15.00", updated:"14.20"},
+4:{user:"ikanbakar.pakdullah", followers:980, rating:4.9, reviews:112, verified:true, premium:true, color:"#8a5a33", patokan:"Tepi pantai Ereke, dekat perahu nelayan", desa:"Ereke", kec:"Kulisusu", distM:1800, statusKey:"segera", statusNote:"Lagi siapkan ikan, biasanya sekitar jam 11.00", updated:"10.15"},
+5:{user:"ikansegar.laode", followers:1510, rating:4.9, reviews:143, verified:true, premium:true, color:"#2f6f96", patokan:"Pasar Ikan Ereke, los pertama dari pintu masuk", desa:"Ereke", kec:"Kulisusu", distM:600, statusKey:"buka", statusNote:"Ikan baru turun dari perahu", updated:"07.30"},
+6:{user:"hasillaut.waode", followers:430, rating:4.7, reviews:39, verified:true, premium:false, color:"#c2504a", patokan:"Pasar Ikan Ereke, samping penjual es batu", desa:"Ereke", kec:"Kulisusu", distM:650, statusKey:"habis", statusNote:"Udang dan cumi hari ini sudah habis", statusNext:"Besok insyaAllah ada lagi", updated:"09.40"},
+7:{user:"sayur.ibu.hana", followers:870, rating:4.8, reviews:67, verified:true, premium:true, color:"#3f8f3a", patokan:"Pasar Ereke, deretan sayur paling depan", desa:"Ereke", kec:"Kulisusu", distM:500, statusKey:"buka", statusNote:"Sayur pagi ini segar", updated:"06.45"},
+8:{user:"kebun.pakrahman", followers:320, rating:4.7, reviews:25, verified:true, premium:false, color:"#7a9a2e", patokan:"Pinggir jalan Ereke, bawah pohon mangga besar", desa:"Loji Pantai", kec:"Kulisusu", distM:3200, statusKey:"belum", statusNote:"Penjual belum memberi kabar hari ini", updated:"kemarin 16.00"},
+9:{user:"peralatan.ereke", followers:540, rating:4.6, reviews:41, verified:true, premium:false, color:"#4a5a8a", patokan:"Jalan utama Ereke, seberang bengkel motor", desa:"Ereke", kec:"Kulisusu", distM:900, statusKey:"buka", statusNote:"Toko buka, silakan datang", updated:"08.00"},
+10:{user:"perabot.ibu.nia", followers:180, rating:4.5, reviews:12, verified:false, premium:false, color:"#7a4a8a", patokan:"Dekat Pasar Ereke, samping toko beras", desa:"Ereke", kec:"Kulisusu", distM:700, statusKey:"tutup", statusReason:"Ada urusan keluarga", statusNext:"Besok insyaAllah jualan", updated:"07.00"},
+11:{user:"ojek.bang.rian", followers:860, rating:4.8, reviews:120, verified:true, premium:true, color:"#e4572e", patokan:"Pangkalan Pasar Ereke, dekat pintu pasar", desa:"Ereke", kec:"Kulisusu", distM:550, statusKey:"buka", statusNote:"Siap di Pangkalan Pasar", updated:"07.35"},
+12:{user:"ojek.bang.fajar", followers:390, rating:4.7, reviews:48, verified:true, premium:false, color:"#0b7a4b", patokan:"Loji Pantai, dekat balai desa", desa:"Loji Pantai", kec:"Kulisusu", distM:2000, statusKey:"segera", statusNote:"Sedang antar dari Loji Pantai, segera kembali", updated:"07.25"},
+13:{user:"sembako.ibu.mina", followers:260, rating:4.7, reviews:31, verified:true, premium:false, color:"#8a6d1f", patokan:"Pinggir jalan Ereke, samping warung kopi", desa:"Ereke", kec:"Kulisusu", distM:1300, statusKey:"tutup", statusReason:"Hujan", statusNext:"Besok insyaAllah jualan", updated:"06.30"},
+14:{user:"bengkel.pak.anto", followers:150, rating:4.6, reviews:14, verified:true, premium:false, color:"#455a64", patokan:"Persimpangan Ereke, dekat pangkalan ojek", desa:"Bonegunu", kec:"Bonegunu", distM:6500, statusKey:"belum", statusNote:"Penjual belum memberi kabar hari ini", updated:"kemarin 17.10"}
 };
 LAPAK.forEach(function(l){ var x = PROFILE_EXTRA[l.id] || {}; for(var k in x) l[k]=x[k]; });
 
@@ -712,18 +847,20 @@ var EXTRA_PRODUCTS = {
   "minuman":[["Minuman lain",[["Es teh manis",5000,true],["Es jeruk peras",7000,true],["Air mineral dingin",4000,false]]],["Tambahan",[["Extra gula aren",2000,true]]]],
   "pasar-ikan":[["Hasil laut lain",[["Ikan asin kering /kg",25000,true],["Kepiting bakau /kg",45000,false]]],["Layanan",[["Dibersihkan sekalian",0,true]]]],
   "sayur":[["Sayur harian",[["Kangkung /ikat",5000,true],["Tomat /kg",8000,true],["Cabai rawit /ons",15000,false]]]],
+  "sembako":[["Kebutuhan dapur",[["Beras /kg",14000,true],["Minyak goreng 1L",18000,true],["Telur /butir",2500,false]]]],
+  "toko-jasa":[["Jasa bengkel",[["Tambal ban",15000,true],["Ganti oli (jasa)",10000,true],["Servis ringan",35000,false]]]],
   "peralatan":[["Kebutuhan rumah",[["Ember plastik",18000,true],["Sapu lidi",15000,true],["Lampu LED",20000,false]]]],
   "ojek":[["Layanan antar",[["Antar makanan dalam Ereke",5000,true],["Antar-jemput dalam Ereke",7000,true],["Kirim barang antar kampung",8000,true],["Antar luar kecamatan",20000,false]]]]
 };
 
 /* feed postingan penjual, terhubung ke profil/etalase pemiliknya */
 var FEED = [
-  {lapakId:1, time:"30 menit lalu", text:"Cendol manis ready jam 10 pagi! Gula aren asli, santan segar. Hari ini beli 2 gratis 1 untuk yang pesan lewat sini. 🥤", tag:"● Ready jam 10.00", promo:"Promo beli 2 gratis 1", likes:48, comments:12},
-  {lapakId:5, time:"1 jam lalu", text:"Baru turun dari perahu: tongkol dan kembung segar. Yang mau dibersihkan sekalian, tulis di pesanan ya. Stok terbatas!", tag:"● Ready sekarang", promo:"", likes:73, comments:21},
-  {lapakId:11, time:"15 menit lalu", text:"Saya standby di dekat pasar. Antar makanan, antar-jemput, kirim barang bisa. Tarif dalam Ereke mulai Rp5.000 saja.", tag:"● Siap berangkat", promo:"", likes:35, comments:8},
-  {lapakId:7, time:"2 jam lalu", text:"Sayur pagi ini segar-segar: kangkung, bayam, tomat baru dipetik. Paket sayur campur Rp10.000 saja, bisa diantar ojek.", tag:"● Ready sekarang", promo:"Paket hemat Rp10rb", likes:41, comments:9},
-  {lapakId:4, time:"3 jam lalu", text:"Ikan bakar ready jam 11. Dibakar dadakan, sambal dabu-dabu pedas segar. Yang mau ambil sendiri, lapak kami di tepi pantai dekat perahu.", tag:"● Ready jam 11.00", promo:"Promo hari ini", likes:92, comments:27},
-  {lapakId:2, time:"4 jam lalu", text:"Nasi kuning ayam + telur sudah ready untuk sarapan. Besok pagi ready lagi jam 06.00, ikuti lapak ini biar dapat kabarnya.", tag:"● Ready sekarang", promo:"", likes:29, comments:6}
+  {lapakId:1, time:"30 menit lalu", text:"Cendol manis ada jam 10 pagi! Gula aren asli, santan segar. Hari ini beli 2 gratis 1 untuk yang pesan lewat sini. 🥤", tag:"🟢 BUKA — ada jam 10.00", promo:"Promo beli 2 gratis 1", likes:48, comments:12},
+  {lapakId:5, time:"1 jam lalu", text:"Baru turun dari perahu: tongkol dan kembung segar. Yang mau dibersihkan sekalian, tulis di pesanan ya. Stok terbatas!", tag:"🟢 BUKA — ada sekarang", promo:"", likes:73, comments:21},
+  {lapakId:11, time:"15 menit lalu", text:"Saya standby di dekat pasar. Antar makanan, antar-jemput, kirim barang bisa. Tarif dalam Ereke mulai Rp5.000 saja.", tag:"🟢 BUKA — siap di pangkalan", promo:"", likes:35, comments:8},
+  {lapakId:7, time:"2 jam lalu", text:"Sayur pagi ini segar-segar: kangkung, bayam, tomat baru dipetik. Paket sayur campur Rp10.000 saja, bisa diantar ojek.", tag:"🟢 BUKA — ada sekarang", promo:"Paket hemat Rp10rb", likes:41, comments:9},
+  {lapakId:4, time:"3 jam lalu", text:"Ikan bakar segera buka sekitar jam 11. Dibakar dadakan, sambal dabu-dabu pedas segar. Yang mau ambil sendiri, lapak kami di tepi pantai dekat perahu.", tag:"🟡 SEGERA BUKA — sekitar jam 11.00", promo:"Promo hari ini", likes:92, comments:27},
+  {lapakId:2, time:"4 jam lalu", text:"Nasi kuning ayam + telur sudah ada untuk sarapan. Besok pagi ada lagi jam 06.00, ikuti lapak ini biar dapat kabarnya.", tag:"🟢 BUKA — ada sekarang", promo:"", likes:29, comments:6}
 ];
 
 var following = {}, blocked = {}, likedPosts = {};
@@ -743,7 +880,7 @@ var REVIEWERS = [
 
 /* ================= ilustrasi SVG per lapak ================= */
 function artSVG(kind){
-  var sky = {cendol:"#dff2e4",nasi:"#fff1d6",gorengan:"#ffe7de",ikanbakar:"#fdebd2",ikan:"#d9eef7",udang:"#ffe3e3",sayur:"#e2f4da",buah:"#fff3cf",alat:"#e6e9f5",dapur:"#f3e8f7",ojek:"#dff2e4",ojek2:"#fff1d6",kopi:"#f1e4d3"}[kind] || "#dff2e4";
+  var sky = {cendol:"#dff2e4",nasi:"#fff1d6",gorengan:"#ffe7de",ikanbakar:"#fdebd2",ikan:"#d9eef7",udang:"#ffe3e3",sayur:"#e2f4da",buah:"#fff3cf",alat:"#e6e9f5",dapur:"#f3e8f7",ojek:"#dff2e4",ojek2:"#fff1d6",kopi:"#f1e4d3",beras:"#fff3cf"}[kind] || "#dff2e4";
   var inner = "";
   if(kind==="cendol"){
     inner = '<rect x="150" y="52" width="100" height="150" rx="14" fill="#ffffff" opacity=".75"/>'
@@ -826,6 +963,13 @@ function artSVG(kind){
       + '<path d="M272 132 q44 4 38 34 q-6 28 -46 26" stroke="#ffffff" stroke-width="15" fill="none"/>'
       + '<path d="M168 88 q9 -17 0 -32 M212 88 q9 -17 0 -32" stroke="#c9b8a3" stroke-width="8" fill="none" stroke-linecap="round"/>'
       + '<ellipse cx="112" cy="196" rx="26" ry="17" fill="#e8a34c" transform="rotate(-18 112 196)"/>';
+  } else if(kind==="beras"){
+    inner = '<path d="M140 78 Q200 52 260 78 L278 220 Q200 244 122 220 Z" fill="#fff7ea"/>'
+      + '<path d="M140 78 Q200 104 260 78 L266 116 Q200 140 134 116 Z" fill="#f7c948"/>'
+      + '<ellipse cx="200" cy="168" rx="48" ry="34" fill="#e8dcc0"/>'
+      + '<path d="M168 168 q32 -22 64 0 M176 184 q24 -14 48 0" stroke="#c9b48a" stroke-width="7" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="104" cy="196" r="26" fill="#f5a623"/><circle cx="306" cy="196" r="22" fill="#e4572e"/>'
+      + '<path d="M104 170 q2 -18 18 -24 M306 174 q2 -16 16 -20" stroke="#0b7a4b" stroke-width="7" fill="none" stroke-linecap="round"/>';
   } else { /* ojek */
     var body = kind==="ojek2" ? "#0b7a4b" : "#e4572e";
     inner = '<path d="M0 222 H400" stroke="#b9c9bb" stroke-width="10"/>'
@@ -846,15 +990,42 @@ function artSVG(kind){
 
 function rp(n){ return "Rp" + Number(n||0).toLocaleString("id-ID"); }
 function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function initials(name){ return String(name||"?").replace(/^(Es|Ikan|Sayur|Buah|Toko|Perabot|Ojek|Hasil|Gorengan|Nasi)\s+/i,"").split(/\s+/).slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join("") || "?"; }
+function initials(name){ var w=String(name||"?").replace(/[—–-]/g," ").split(/\s+/).filter(function(x){return x && !/^(es|ikan|sayur|buah|toko|perabot|ojek|hasil|gorengan|nasi|ereke|loji|pantai|sembako|bengkel|peralatan|&)$/i.test(x);}); return w.slice(0,2).map(function(x){return x.charAt(0).toUpperCase();}).join("") || "?"; }
 function fmtNum(n){ return Number(n||0).toLocaleString("id-ID"); }
-function blueCheck(l, lg){ return l.premium ? '<span class="bluecheck'+(lg?" lg":"")+'" title="Centang biru: langganan Promosi Rp30.000/bulan" aria-label="Centang biru promosi">✓</span>' : ""; }
+function blueCheck(l, lg){ return l.premium ? '<span class="bluecheck'+(lg?" lg":"")+'" title="PROMOSI: iklan berbayar Rp30.000/bulan" aria-label="Centang biru promosi">✓</span>' : ""; }
 function verifiedBadge(l){ return l.verified
-  ? '<span class="verified" title="Nomor WA, foto lapak, dan titik lokasi sudah diperiksa">🛡️ Terverifikasi</span>'
-  : '<span class="unverified" title="Verifikasi belum selesai">⏳ Belum terverifikasi</span>'; }
+  ? '<span class="verified" title="Nomor WA, foto lapak, dan titik lokasi sudah diperiksa">🛡️ Sudah Diperiksa</span>'
+  : '<span class="unverified" title="Pemeriksaan belum selesai">⏳ Belum diperiksa</span>'; }
 function ratingHTML(l){ return l.reviews
   ? '<span class="rating">★ '+String(l.rating).replace(".",",")+' <small>('+fmtNum(l.reviews)+' ulasan)</small></span>'
   : '<span class="rating"><small>Lapak baru — belum ada ulasan</small></span>'; }
+var STATUS_INFO = {
+  buka:{label:"BUKA", icon:"🟢"},
+  segera:{label:"SEGERA BUKA", icon:"🟡"},
+  tutup:{label:"TUTUP HARI INI", icon:"🔴"},
+  habis:{label:"HABIS", icon:"⚪"},
+  belum:{label:"BELUM ADA KABAR", icon:"⚫"}
+};
+function statusOf(l){ return STATUS_INFO[l.statusKey] || STATUS_INFO.belum; }
+function isOrderable(l){ return l.statusKey==="buka" || l.statusKey==="segera"; }
+function statusDetail(l){
+  if(l.statusKey==="tutup") return (l.statusReason||"Tidak jualan hari ini") + (l.statusNext ? ". " + l.statusNext + "." : "");
+  if(l.statusKey==="habis") return (l.statusNote||"Dagangan hari ini habis") + (l.statusNext ? ". " + l.statusNext + "." : "");
+  return l.statusNote || "";
+}
+function statusHTML(l){
+  var st = statusOf(l), detail = statusDetail(l);
+  return '<div class="status-line st-'+(l.statusKey||"belum")+'"><span class="dot" aria-hidden="true"></span><span><b>'+st.icon+' '+st.label+'</b>'
+    + (detail ? ' — '+esc(detail) : '')
+    + '<small>Diperbarui jam '+esc(l.updated||"—")+' · kabar hari ini, bukan jadwal tetap</small></span></div>';
+}
+function distText(m){
+  m = Number(m||0);
+  if(!m) return "Jarak belum ada";
+  if(m < 1000) return "Sekitar " + Math.round(m) + " m dari kamu";
+  return "Sekitar " + (m/1000).toLocaleString("id-ID",{maximumFractionDigits:1}) + " km dari kamu";
+}
+function areaText(l){ return esc(l.desa||"Ereke") + ", Kec. " + esc(l.kec||"Kulisusu"); }
 function followBtn(l, disabled){
   var on = !!following[l.id];
   return '<button type="button" class="follow-btn'+(on?" following":"")+'" data-follow="'+l.id+'" '+(disabled?"disabled":"")+'>'+(on?"Mengikuti ✓":"Ikuti")+'</button>';
@@ -867,7 +1038,7 @@ function profileRow(l, disabled){
 }
 function getProducts(l){
   var groups = [{group:(l.cat==="ojek"?"Layanan utama":"Jualan utama"),
-    items:[{key:"p"+l.id+"_0_0", name:l.menu, price:l.price, ready:!l.soon}]}];
+    items:[{key:"p"+l.id+"_0_0", name:l.menu, price:l.price, ready:isOrderable(l)}]}];
   (EXTRA_PRODUCTS[l.cat]||[]).forEach(function(g, gi){
     groups.push({group:g[0], items:g[1].map(function(it, ii){
       return {key:"p"+l.id+"_"+(gi+1)+"_"+ii, name:it[0], price:it[1], ready:it[2]};
@@ -900,44 +1071,68 @@ function renderCats(){
       + '<span class="ic">'+c.icon+'</span><span class="nm">'+c.name+'</span><span class="ct">'+n+' lapak contoh</span></button>';
   }).join("");
 }
-var UNIT = {"makanan":"/ porsi","minuman":"/ gelas","pasar-ikan":"/ kg","sayur":"/ paket","peralatan":"/ item","ojek":"/ perjalanan"};
+var UNIT = {"makanan":"/ porsi","minuman":"/ gelas","pasar-ikan":"/ kg","sayur":"/ paket","sembako":"/ item","peralatan":"/ item","toko-jasa":"/ layanan","ojek":"/ perjalanan"};
 function cardHTML(l, isPreview){
+  var open = isOrderable(l);
+  var actions = open
+    ? '<button type="button" class="btn etalase-btn" data-etalase="'+l.id+'" '+(isPreview?"disabled":"")+'>🏪 Lihat Daftar Jualan</button>'
+      + '<button type="button" class="btn btn-loc" data-location="'+l.id+'" '+(isPreview?"disabled":"")+'>📍 Lihat Lokasi</button>'
+      + '<button type="button" class="btn btn-soft" data-add="'+l.id+'" '+(isPreview?"disabled":"")+'>+ Keranjang</button>'
+      + '<button type="button" class="btn btn-wa btn-wide" data-wa="'+l.id+'" '+(isPreview?"disabled":"")+'>💬 Pesan Lewat WhatsApp</button>'
+    : '<button type="button" class="btn etalase-btn" data-etalase="'+l.id+'" '+(isPreview?"disabled":"")+'>👀 Lihat Profil &amp; Alasannya</button>'
+      + '<button type="button" class="btn btn-loc" data-location="'+l.id+'" '+(isPreview?"disabled":"")+'>📍 Lihat Lokasi</button>'
+      + '<button type="button" class="btn btn-soft" data-follow="'+l.id+'" '+(isPreview?"disabled":"")+'>'+(following[l.id]?"Mengikuti ✓":"🔔 Ikuti Kabarnya")+'</button>';
   return '<article class="card">'
     + '<div class="card-art">'+artSVG(l.art)
-    + '<span class="badge-contoh">CONTOH / FIKTIF</span>'
+    + '<span class="badge-contoh">'+(l.pending ? 'BELUM TAMPIL · MENUNGGU PEMERIKSAAN' : 'CONTOH / FIKTIF')+'</span>'
     + (l.promo ? '<span class="badge-promo">'+esc(l.promo)+'</span>' : '')
-    + (l.premium ? '<span class="badge-promosi">✔ Promosi · centang biru</span>' : '')
+    + (l.premium ? '<span class="badge-promosi">PROMOSI ✔ iklan berbayar</span>' : '')
     + '</div><div class="card-body">'
     + profileRow(l, isPreview)
-    + '<div class="meta">📍 '+esc(l.loc)+' · '+esc(l.menu)+'</div>'
-    + '<div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:9px">'+verifiedBadge(l)+ratingHTML(l)+'</div>'
-    + '<span class="status'+(l.soon?" soon":"")+'"><span class="dot"></span>'+esc(l.status)+'</span>'
-    + '<p class="desc">'+esc(l.desc)+'</p>'
+    + statusHTML(l)
+    + '<div class="loc-line">📍 <b>'+distText(l.distM)+'</b><br>'+areaText(l)+'</div>'
+    + '<div class="pat-line">🧭 Patokan: '+esc(l.patokan||l.loc)+'</div>'
+    + '<div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:10px">'+verifiedBadge(l)+ratingHTML(l)+'</div>'
+    + '<p class="desc"><b>'+esc(l.menu)+'.</b> '+esc(l.desc)+'</p>'
     + '<div class="price-row"><span class="price">'+rp(l.price)+' <small>'+(UNIT[l.cat]||"/ item")+'</small></span>'
     + (l.old ? '<span class="price-old">'+rp(l.old)+'</span>' : '') + '</div>'
-    + '<div class="card-actions">'
-    + '<button type="button" class="btn etalase-btn" data-etalase="'+l.id+'" '+(isPreview?"disabled":"")+'>🏪 Lihat Profil &amp; Etalase</button>'
-    + '<button type="button" class="btn btn-soft" data-add="'+l.id+'" '+(isPreview?"disabled":"")+'>+ Keranjang</button>'
-    + '<button type="button" class="btn btn-wa" data-wa="'+l.id+'" '+(isPreview?"disabled":"")+'>💬 Pesan WA</button>'
-    + '</div></div></article>';
+    + '<div class="card-actions">'+actions+'</div></div></article>';
 }
+var openOnly = false, areaFilter = "semua", sortMode = "buka-dekat";
 function renderLapak(){
   var list = LAPAK.filter(function(l){
     if(blocked[l.id]) return false;
     var okCat = activeCat==="semua" || l.cat===activeCat;
-    var hay = (l.name+" "+l.menu+" "+l.loc+" "+l.desc+" @"+(l.user||"")).toLowerCase();
-    return okCat && hay.indexOf(query) !== -1;
+    var okOpen = !openOnly || l.statusKey==="buka";
+    var okArea = areaFilter==="semua" || ((l.desa||"")+"|"+(l.kec||""))===areaFilter;
+    var hay = (l.name+" "+l.menu+" "+l.loc+" "+(l.desa||"")+" "+(l.kec||"")+" "+l.desc+" @"+(l.user||"")).toLowerCase();
+    return okCat && okOpen && okArea && hay.indexOf(query) !== -1;
   });
-  /* langganan Promosi (centang biru) tampil paling atas, lalu terverifikasi, lalu rating */
   list.sort(function(a,b){
-    return (b.premium?1:0)-(a.premium?1:0) || (b.verified?1:0)-(a.verified?1:0) || (b.rating||0)-(a.rating||0);
+    if(sortMode==="dekat") return (a.distM||999999)-(b.distM||999999);
+    if(sortMode==="promosi") return (b.premium?1:0)-(a.premium?1:0) || (a.distM||999999)-(b.distM||999999);
+    return (isOrderable(b)?1:0)-(isOrderable(a)?1:0) || (a.distM||999999)-(b.distM||999999);
   });
   gridEl.innerHTML = list.map(function(l){ return cardHTML(l,false); }).join("");
   document.getElementById("emptyState").style.display = list.length ? "none" : "block";
-  var catName = CATEGORIES.filter(function(c){return c.id===activeCat;})[0].name;
-  document.getElementById("lapakTitle").textContent = activeCat==="semua" ? "Semua lapak contoh" : "Lapak "+catName+" (contoh)";
+  var catObj = CATEGORIES.filter(function(c){return c.id===activeCat;})[0];
+  var catName = catObj ? catObj.name : "Semua";
+  document.getElementById("lapakTitle").textContent = (openOnly ? "Lapak yang BUKA sekarang" : (activeCat==="semua" ? "Lapak dekat kamu (contoh)" : "Lapak "+catName+" (contoh)")) + " — " + list.length + " lapak";
   renderCats();
 }
+document.getElementById("openOnlyBtn").addEventListener("click", function(){
+  openOnly = !openOnly;
+  this.setAttribute("aria-pressed", openOnly ? "true" : "false");
+  this.textContent = openOnly ? "🟢 Menampilkan yang BUKA saja ✓" : "🟢 Buka Sekarang Saja";
+  renderLapak();
+});
+document.getElementById("allCatBtn").addEventListener("click", function(){ activeCat = "semua"; renderLapak(); });
+document.getElementById("bannerOpenBtn").addEventListener("click", function(){
+  if(!openOnly) document.getElementById("openOnlyBtn").click();
+  document.getElementById("lapak").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("areaFilter").addEventListener("change", function(){ areaFilter = this.value; renderLapak(); });
+document.getElementById("sortFilter").addEventListener("change", function(){ sortMode = this.value; renderLapak(); });
 catsEl.addEventListener("click", function(e){
   var b = e.target.closest("[data-cat]"); if(!b) return;
   activeCat = b.getAttribute("data-cat"); renderLapak();
@@ -966,8 +1161,8 @@ function cartTotal(){
 }
 function syncCartBadges(){
   var n = cartQty();
-  ["cartCount","cartCount2"].forEach(function(id){
-    var el = document.getElementById(id); el.textContent = n; el.hidden = n===0;
+  ["cartCount"].forEach(function(id){
+    var el = document.getElementById(id); if(el){ el.textContent = n; el.hidden = n===0; }
   });
 }
 function openSheet(title, html){ sheetTitle.textContent = title; sheetBody.innerHTML = html; overlay.classList.add("open"); }
@@ -976,11 +1171,11 @@ document.getElementById("sheetClose").addEventListener("click", closeSheet);
 overlay.addEventListener("click", function(e){ if(e.target===overlay) closeSheet(); });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeSheet(); });
 
-var delivery = "ojek"; /* "ojek" diantar | "ambil" ambil sendiri */
+var delivery = "ambil"; /* ambil sendiri pilihan utama, ojek pilihan kedua */
 function openCart(){
   var ids = Object.keys(cart);
   if(!ids.length){
-    openSheet("🧺 Keranjang", '<p style="color:var(--muted)">Keranjang masih kosong. Klik “+ Keranjang” di lapak contoh, atau buka etalase lapak untuk memilih produknya satu-satu.</p>'
+    openSheet("🧺 Keranjang", '<p style="color:var(--muted)">Keranjang masih kosong. Ketuk “+ Keranjang” di lapak yang BUKA, atau buka Daftar Jualan lapak untuk memilih satu-satu.</p>'
       + '<button class="btn btn-green" type="button" onclick="closeSheet();document.getElementById(\'lapak\').scrollIntoView({behavior:\'smooth\'})">Lihat Lapak</button>');
     return;
   }
@@ -994,15 +1189,16 @@ function openCart(){
   var first = findItem(ids[0]).lapak;
   var sub = cartTotal(), ongkir = delivery==="ojek" ? 5000 : 0;
   openSheet("🧺 Keranjang (contoh)", lines
+    + '<p style="font-weight:900;margin:16px 0 0">Cara menerima pesanan:</p>'
     + '<div class="delivery-opts" role="group" aria-label="Cara menerima pesanan">'
-    + '<button type="button" data-delivery="ambil" class="'+(delivery==="ambil"?"picked":"")+'">🚶 Ambil sendiri — gratis<small>Titik lokasi: '+esc(first.loc)+' · Patokan: '+esc(first.patokan||first.loc)+'</small></button>'
-    + '<button type="button" data-delivery="ojek" class="'+(delivery==="ojek"?"picked":"")+'">🛵 Diantar ojek — '+rp(5000)+'<small>Ojek lokal antar ke rumahmu, bayar tunai/QRIS</small></button>'
+    + '<button type="button" data-delivery="ambil" class="'+(delivery==="ambil"?"picked":"")+'">🏍️ Ambil Sendiri — GRATIS<small>Pilihan utama. '+distText(first.distM)+' · '+areaText(first)+'<br>Patokan: '+esc(first.patokan||first.loc)+'</small></button>'
+    + '<button type="button" data-delivery="ojek" class="'+(delivery==="ojek"?"picked":"")+'">🛵 Diantar Ojek — contoh '+rp(5000)+'<small>Pilihan kedua. Tarif contoh belum final, menunggu survei ojek pangkalan.</small></button>'
     + '</div>'
     + '<div class="totals"><div class="row"><span>Subtotal</span><span>'+rp(sub)+'</span></div>'
-    + '<div class="row"><span>'+(delivery==="ojek"?"Ongkir ojek lokal (contoh)":"Ambil sendiri")+'</span><span>'+(ongkir?rp(ongkir):"Gratis")+'</span></div>'
+    + '<div class="row"><span>'+(delivery==="ojek"?"Ongkos ojek (contoh, belum final)":"Ambil sendiri")+'</span><span>'+(ongkir?rp(ongkir):"Gratis")+'</span></div>'
     + '<div class="row grand"><span>Total bayar</span><span>'+rp(sub+ongkir)+'</span></div></div>'
-    + '<button class="btn btn-wa" type="button" id="checkoutBtn">💬 Kirim Pesanan via WhatsApp</button>'
-    + '<p style="color:var(--muted);font-size:14px;margin-top:10px">Di website aslinya, tombol ini membuka WhatsApp penjual dengan isi pesanan yang sudah tertulis rapi. Di demo ini pesannya ditampilkan dulu, tidak terkirim ke mana pun.</p>');
+    + '<button class="btn btn-wa" type="button" id="checkoutBtn">💬 Lanjut Pesan via WhatsApp</button>'
+    + '<p style="color:var(--muted);font-size:14px;margin-top:10px">Di website aslinya, tombol ini membuka WhatsApp penjual dengan isi pesanan yang sudah tertulis rapi. Di contoh ini pesannya ditampilkan dulu, tidak terkirim ke mana pun.</p>');
   document.getElementById("checkoutBtn").addEventListener("click", checkout);
 }
 function checkout(){
@@ -1014,11 +1210,11 @@ function checkout(){
     return "• "+it.name+" x"+cart[k]+" = "+rp(it.price*cart[k])+" ("+it.lapak.name+")";
   });
   var cara = delivery==="ojek"
-    ? "Cara terima: diantar ojek lokal\nOngkir ojek: "+rp(ongkir)+"\nAlamat antar: "
+    ? "Cara terima: diantar ojek pangkalan\nOngkos ojek (contoh, belum final): "+rp(ongkir)+"\nAlamat antar: "
     : "Cara terima: ambil sendiri\nTitik lokasi: "+first.loc+"\nPatokan: "+(first.patokan||first.loc);
   var msg = "Halo, saya mau pesan lewat Pasar Butur:\n" + lines.join("\n")
     + "\n"+cara+"\nTotal: "+rp(cartTotal()+ongkir)
-    + "\n\nNama: \nBayar: tunai / QRIS";
+    + "\n\nNama: \nBayar: saat barang diterima (tunai) / QRIS";
   ORDERS.unshift({title:lines[0].replace(/^• /,"")+(ids.length>1?" +"+(ids.length-1)+" item lain":""),
     detail:first.name+" · "+(delivery==="ojek"?"Diantar ojek":"Ambil sendiri")+" · Baru saja",
     total:cartTotal()+ongkir, status:"Menunggu penjual", cls:"wait"});
@@ -1035,7 +1231,7 @@ function checkout(){
   cart = {}; syncCartBadges();
 }
 document.getElementById("cartBtn").addEventListener("click", openCart);
-document.getElementById("cartBtn2").addEventListener("click", openCart);
+document.getElementById("cartBtn3").addEventListener("click", openCart);
 
 gridEl.addEventListener("click", function(e){
   var add = e.target.closest("[data-add]"), wa = e.target.closest("[data-wa]");
@@ -1047,11 +1243,11 @@ gridEl.addEventListener("click", function(e){
   }
   if(wa){
     var l2 = LAPAK.filter(function(x){return x.id==wa.getAttribute("data-wa");})[0];
-    var msg = "Halo "+l2.name+", saya lihat lapak Anda di Pasar Butur. "+l2.menu+" ("+rp(l2.price)+") masih ready? Terima kasih.";
+    var msg = "Halo "+l2.name+", saya lihat lapak Anda di Pasar Butur. Hari ini buka? Saya mau pesan "+l2.menu+" ("+rp(l2.price)+"). Terima kasih.";
     openSheet("💬 Chat penjual (contoh)",
       '<p style="color:var(--muted);margin-top:0">Di website aslinya tombol ini langsung membuka WhatsApp <b>'+esc(l2.name)+'</b>. Isi pesannya sudah disiapkan:</p>'
       + '<div class="msg-box">'+esc(msg)+'</div>'
-      + '<button class="btn btn-wa" type="button" onclick="closeSheet();toast(\'Ini demo — belum tersambung ke WhatsApp asli\')">Buka WhatsApp (demo)</button>');
+      + '<button class="btn btn-wa" type="button" onclick="closeSheet();toast(\'Ini contoh — belum tersambung ke WhatsApp asli\')">Buka WhatsApp (contoh)</button>');
   }
 });
 sheetBody.addEventListener("click", function(e){
@@ -1096,13 +1292,14 @@ function renderFeed(){
       + '<span class="who"><b>'+esc(l.name)+blueCheck(l)+'</b><small>@'+esc(l.user)+' · '+esc(post.time)+' · Contoh</small></span>'
       + followBtn(l,false) + '</div>'
       + '<div style="display:flex;gap:8px;flex-wrap:wrap">'+verifiedBadge(l)+ratingHTML(l)+'</div>'
+      + statusHTML(l)
       + '<p>'+esc(post.text)+'</p>'
       + '<span class="ready-tag">'+esc(post.tag)+'</span>'
       + (post.promo ? ' <span class="ready-tag promo-tag">'+esc(post.promo)+'</span>' : '')
       + '<div class="feed-actions">'
       + '<button type="button" data-like="'+idx+'" class="'+(liked?"liked":"")+'">'+(liked?"❤️":"🤍")+' '+(post.likes+(liked?1:0))+'</button>'
       + '<button type="button" data-comment="'+l.id+'">💬 '+post.comments+' komentar</button>'
-      + '<button type="button" data-etalase="'+l.id+'">🏪 Lihat Etalase</button>'
+      + '<button type="button" data-etalase="'+l.id+'">🏪 Lihat Daftar Jualan</button>'
       + '</div></article>';
   }).join("");
 }
@@ -1113,7 +1310,7 @@ document.getElementById("feedList").addEventListener("click", function(e){
     if(likedPosts[i]) delete likedPosts[i]; else likedPosts[i] = true;
     renderFeed();
   }
-  if(com) toast("💬 Di aplikasi aslinya komentar terbuka di sini. Ini masih contoh.");
+  if(com) toast("💬 Di website aslinya komentar terbuka di sini. Ini masih contoh.");
 });
 
 function openProfile(id){
@@ -1124,43 +1321,55 @@ function openProfile(id){
       + g.items.map(function(it){
           return '<div class="prod-row"><div class="grow"><b>'+esc(it.name)+'</b>'
             + '<small>'+(it.price?rp(it.price):"Gratis")+' · </small>'
-            + '<span class="'+(it.ready?"st-ready":"st-habis")+'">'+(it.ready?"● Ready":"● Habis")+'</span></div>'
-            + '<button type="button" class="add-btn" data-addprod="'+it.key+'" '+(it.ready?"":"disabled")+'>'+(it.ready?"+ Keranjang":"Habis")+'</button></div>';
+            + '<span class="'+(it.ready&&isOrderable(l)?"st-ready":"st-habis")+'">'+(!isOrderable(l)?"● "+statusOf(l).label:(it.ready?"● Ada hari ini":"● Habis"))+'</span></div>'
+            + '<button type="button" class="add-btn" data-addprod="'+it.key+'" '+((it.ready&&isOrderable(l))?"":"disabled")+'>'+((it.ready&&isOrderable(l))?"+ Keranjang":statusOf(l).label)+'</button></div>';
         }).join("") + '</div>';
   }).join("");
   var reviews = [0,1].map(function(off){
     var r = REVIEWERS[(l.id+off*2) % REVIEWERS.length];
     return '<div class="review"><div class="profile-row" style="margin:0"><span class="avatar2" style="background:#5b8fb9;width:40px;height:40px;font-size:14px">'+esc(initials(r[0]))+'</span>'
-      + '<span class="who"><b>'+esc(r[0])+'</b><small>@'+esc(r[1])+' · Pembeli terverifikasi pesanan</small></span>'
+      + '<span class="who"><b>'+esc(r[0])+'</b><small>@'+esc(r[1])+' · Pembeli yang pesanannya selesai</small></span>'
       + '<span class="rating">'+"★".repeat(r[2])+'</span></div><p>'+esc(r[3])+'</p></div>';
   }).join("");
   var checks = l.verified
-    ? '<li>Nomor WhatsApp aktif terverifikasi</li><li>Foto lapak asli sudah diperiksa</li><li>Titik lokasi &amp; patokan jelas</li>'
-    : '<li>Nomor WhatsApp aktif terverifikasi</li><li class="pending">Foto lapak asli — menunggu pemeriksaan</li><li class="pending">Titik lokasi — menunggu pemeriksaan</li>';
+    ? '<li>Nomor WhatsApp aktif sudah diperiksa</li><li>Foto lapak asli sudah diperiksa</li><li>Titik lokasi &amp; patokan jelas</li>'
+    : '<li>Nomor WhatsApp aktif sudah diperiksa</li><li class="pending">Foto lapak asli — menunggu pemeriksaan</li><li class="pending">Titik lokasi — menunggu pemeriksaan</li>';
   openSheet("Profil lapak (contoh)",
     '<div class="profile-cover">'+artSVG(l.art)+'</div>'
     + '<div class="profile-head"><span class="avatar2" style="background:'+(l.color||"#0b7a4b")+'">'+esc(initials(l.name))+'</span>'
     + '<span class="who"><h4>'+esc(l.name)+blueCheck(l,true)+'</h4>'
     + '<small>@'+esc(l.user||"lapak.baru")+' · '+esc(l.loc)+'</small><br>'+verifiedBadge(l)
-    + (l.premium ? ' <span class="verified" style="background:#e1f0fd;color:#0b5fa5">✔ Promosi Rp30rb/bln</span>' : '')
+    + (l.premium ? ' <span class="verified" style="background:#e1f0fd;color:#0b5fa5">PROMOSI ✔ iklan berbayar Rp30rb/bln</span>' : '')
     + '</span>'+followBtn(l,false)+'</div>'
     + '<div class="profile-stats"><span><b data-followers-for="'+l.id+'">'+fmtNum(l.followers)+'</b>Pengikut</span>'
     + '<span><b>'+(l.reviews?"★ "+String(l.rating).replace(".",","):"Baru")+'</b>'+fmtNum(l.reviews)+' ulasan</span>'
-    + '<span><b>'+esc(l.status)+'</b>Status hari ini</span></div>'
+    + '<span><b>'+statusOf(l).icon+' '+statusOf(l).label+'</b>Kabar hari ini</span></div>'
+    + statusHTML(l)
     + '<p style="margin:14px 0 0">'+esc(l.desc)+'</p>'
-    + '<p style="margin:8px 0 0;color:var(--muted)">📍 <b>Titik lokasi:</b> '+esc(l.loc)+'<br>🧭 <b>Patokan:</b> '+esc(l.patokan||l.loc)
-    + '<br>🚶 Ambil sendiri gratis, atau 🛵 diantar ojek lokal mulai '+rp(5000)+'.</p>'
-    + '<h4 style="margin:20px 0 0;font-size:19px">🛡️ Pemeriksaan keaslian</h4><ul class="check-list">'+checks+'</ul>'
-    + '<h4 style="margin:22px 0 0;font-size:19px">🏪 Etalase — terurut per kelompok</h4>'+etalase
+    + '<p style="margin:10px 0 0">📍 <b>'+distText(l.distM)+'</b> · '+areaText(l)+'<br>🧭 <b>Patokan:</b> '+esc(l.patokan||l.loc)
+    + '<br>🏍️ <b>Ambil sendiri gratis</b> (pilihan utama), atau 🛵 diantar ojek pangkalan — contoh mulai '+rp(5000)+', tarif belum final.</p>'
+    + '<button class="btn btn-loc" type="button" data-location="'+l.id+'">📍 Lihat Lokasi Lapak</button>'
+    + '<h4 style="margin:20px 0 0;font-size:19px">🛡️ Sudah Diperiksa atau belum?</h4><ul class="check-list">'+checks+'</ul>'
+    + '<h4 style="margin:22px 0 0;font-size:19px">🏪 Daftar Jualan</h4><p style="color:var(--muted);font-size:14.5px;margin:6px 0 0">Ini semua yang dijual lapak ini, dikelompokkan supaya gampang dicari.</p>'+etalase
     + '<h4 style="margin:22px 0 0;font-size:19px">⭐ Ulasan pembeli</h4>'
-    + '<p style="color:var(--muted);font-size:14.5px;margin:6px 0 0">Hanya pembeli yang pesanannya selesai yang bisa menulis ulasan.</p>'+reviews
+    + '<p style="color:var(--muted);font-size:14.5px;margin:6px 0 0">Hanya pembeli yang pesanannya selesai yang bisa menulis ulasan. Satu pesanan, satu ulasan.</p>'+reviews
     + '<div class="danger-row"><button type="button" data-report="'+l.id+'">🚩 Laporkan lapak ini</button>'
     + '<button type="button" data-block="'+l.id+'">🚫 Blokir akun ini</button></div>');
+}
+function openLocation(id){
+  var l = LAPAK.filter(function(x){return x.id==id;})[0];
+  if(!l) return;
+  openSheet("📍 Lokasi "+l.name,
+    statusHTML(l)
+    + '<div class="msg-box">📍 <b>'+distText(l.distM)+'</b>\n🏘️ '+areaText(l)+'\n🧭 Patokan: '+esc(l.patokan||l.loc)+'\n🏪 Titik lapak: '+esc(l.loc)+'</div>'
+    + '<p style="color:var(--muted)">Di website aslinya, tombol di bawah membuka <b>titik lapak ini di peta</b> untuk yang mau datang ambil sendiri. Jarak dihitung hanya kalau pembeli mengizinkan lokasi HP-nya dipakai, dan lokasi pembeli tidak ditampilkan ke publik.</p>'
+    + '<button class="btn btn-green" type="button" onclick="closeSheet();toast(\'Ini contoh — titik peta aslinya belum dibuat\')">🗺️ Buka Titik di Peta (Contoh)</button>'
+    + '<button class="btn btn-soft" type="button" data-etalase="'+l.id+'">🏪 Lihat Daftar Jualan</button>');
 }
 function openReport(id){
   var l = LAPAK.filter(function(x){return x.id==id;})[0];
   openSheet("🚩 Laporkan "+l.name,
-    '<p style="color:var(--muted);margin-top:0">Pilih alasannya. Laporan masuk ke admin untuk diperiksa — lapak yang terbukti palsu/penipu dicabut tanda verifikasi dan centang birunya.</p>'
+    '<p style="color:var(--muted);margin-top:0">Pilih alasannya. Laporan masuk ke admin untuk diperiksa — lapak yang terbukti palsu/penipu dicabut tanda Sudah Diperiksa dan label PROMOSI-nya. Laporan diperiksa admin dulu.</p>'
     + ["Lapak palsu / tidak ada di lokasi","Harga tidak sesuai keterangan","Pesanan tidak dikirim","Kata-kata kasar / mengganggu","Lainnya"].map(function(r){
         return '<button class="btn btn-soft" type="button" data-reason="'+r+'">'+r+'</button>';
       }).join(""));
@@ -1172,15 +1381,20 @@ function syncFollowUI(id){
     b.textContent = following[id] ? "Mengikuti ✓" : "Ikuti";
   });
   document.querySelectorAll('[data-followers-for="'+id+'"]').forEach(function(el){ el.textContent = fmtNum(l.followers); });
-  document.getElementById("myFollowing").textContent = Object.keys(following).length;
+  var mf = document.getElementById("myFollowing"); if(mf) mf.textContent = Object.keys(following).length;
+  renderFollowed();
 }
 document.addEventListener("click", function(e){
   var f = e.target.closest("[data-follow]"), et = e.target.closest("[data-etalase]"), un = e.target.closest("[data-unblock]");
+  var loc = e.target.closest("[data-location]"), acct = e.target.closest("[data-account]"), stage = e.target.closest("[data-stage]");
+  if(loc && !loc.disabled) openLocation(loc.getAttribute("data-location"));
+  if(acct) openAccount(acct.getAttribute("data-account"));
+  if(stage) setApplicationStage(Number(stage.getAttribute("data-stage")));
   if(f && !f.disabled){
     var id = f.getAttribute("data-follow");
     var l = LAPAK.filter(function(x){return x.id==id;})[0];
     if(following[id]){ delete following[id]; l.followers--; toast("Berhenti mengikuti "+l.name); }
-    else { following[id] = true; l.followers++; toast("✓ Mengikuti "+l.name+" — kabar ready/promo akan muncul di berandamu"); }
+    else { following[id] = true; l.followers++; toast("✓ Mengikuti "+l.name+" — dikabari kalau buka atau ada promo"); }
     syncFollowUI(id);
   }
   if(et && !et.disabled) openProfile(et.getAttribute("data-etalase"));
@@ -1190,6 +1404,35 @@ document.addEventListener("click", function(e){
     toast("Blokir dibuka. Lapaknya tampil lagi.");
   }
 });
+function renderFollowed(){
+  var el = document.getElementById("followedList"); if(!el) return;
+  var ids = Object.keys(following);
+  el.innerHTML = ids.length ? ids.map(function(id){
+    var l = LAPAK.filter(function(x){return x.id==id;})[0];
+    if(!l) return "";
+    return '<div class="order-row"><div class="grow"><b>'+esc(l.name)+blueCheck(l)+'</b><small>'+statusOf(l).icon+' '+statusOf(l).label+' · '+distText(l.distM)+' · '+areaText(l)+'</small></div>'
+      + '<button type="button" class="btn btn-soft" data-etalase="'+l.id+'" style="padding:10px 16px;min-height:44px">Lihat Lapak</button></div>';
+  }).join("") : '<p style="color:var(--muted);margin:8px 0 0">Belum ada. Ketuk tombol “Ikuti” di lapak mana pun.</p>';
+}
+function openAccount(kind){
+  if(kind==="profil") openSheet("🙂 Profil Saya (contoh)",
+    '<div class="profile-row"><span class="avatar2" style="background:#5b8fb9">WE</span><span class="who"><b>Warga Ereke</b><small>@warga.ereke · Ereke, Kec. Kulisusu</small></span></div>'
+    + '<p style="color:var(--muted)">Di website aslinya di sini bisa ubah nama, foto, nomor WhatsApp, dan alamat antar. Alamat rumah hanya dilihat ojek yang mengantar pesananmu.</p>'
+    + '<p><b>🔒 Ingat:</b> Pasar Butur tidak pernah meminta kode OTP.</p>');
+  else if(kind==="lapak-saya") openSheet("🏪 Lapak Saya (contoh)",
+    '<p style="color:var(--muted);margin-top:0">Di sini penjual mengubah kabar hari ini cukup satu ketukan: 🟢 BUKA, 🟡 SEGERA BUKA, 🔴 TUTUP + alasan, atau ⚪ HABIS. Status pendaftaran juga kelihatan: Menunggu Pemeriksaan, Sedang Diperiksa, Disetujui, atau Ditolak + alasan.</p>'
+    + '<button class="btn btn-green" type="button" onclick="closeSheet();document.getElementById(\'daftar\').scrollIntoView({behavior:\'smooth\'})">📝 Daftar / Lihat Contoh Lapak Saya</button>');
+  else if(kind==="pesanan"){ closeSheet(); document.getElementById("orderHistory").scrollIntoView({behavior:"smooth"}); }
+  else if(kind==="diikuti"){ closeSheet(); document.getElementById("followedList").scrollIntoView({behavior:"smooth"}); }
+  else if(kind==="paket") openSheet("💳 Paket & Pembayaran (contoh)",
+    '<p style="color:var(--muted);margin-top:0">Paket penjual: <b>Gratis Terbatas</b>, <b>Promosi Rp30.000/bulan</b> dengan label PROMOSI dan centang biru, <b>Premium Rp49.000/bulan</b> yang dibantu foto dan posting.</p>'
+    + '<p>Uang hanya membeli promosi, tidak bisa membeli tanda Sudah Diperiksa.</p>'
+    + '<button class="btn btn-green" type="button" onclick="closeSheet();document.getElementById(\'harga\').scrollIntoView({behavior:\'smooth\'})">Lihat Paket</button>');
+  else if(kind==="bantuan") openSheet("🆘 Bantuan & Pengaduan (contoh)",
+    '<p style="color:var(--muted);margin-top:0">Di website aslinya di sini bisa tanya admin lokal, laporkan lapak/ojek, dan sampaikan keluhan. Laporan diperiksa admin dulu.</p>'
+    + '<ul><li>Ulasan hanya dari pesanan selesai — satu pesanan, satu ulasan.</li><li>Polling satu akun satu suara.</li><li><b>Pasar Butur tidak pernah meminta kode OTP.</b></li></ul>');
+  else if(kind==="keluar") toast("Ini contoh — belum ada akun asli yang masuk.");
+}
 function renderOrders(){
   document.getElementById("orderHistory").innerHTML = ORDERS.map(function(o){
     return '<div class="order-row"><div class="grow"><b>'+esc(o.title)+'</b><small>'+esc(o.detail)+'</small></div>'
@@ -1207,64 +1450,120 @@ function renderBlocked(){
     : '<p style="color:var(--muted);margin:8px 0 0">Belum ada. Blokir bisa dilakukan dari profil lapak mana pun.</p>';
 }
 
-/* ================= ojek ================= */
+/* ================= ojek pangkalan ================= */
+function ojekKm(){ return Math.max(0.1, Number(document.getElementById("ojekJarak").value) || 0.1); }
 function ojekTotal(){
-  return Number(document.getElementById("ojekJenis").value) + Number(document.getElementById("ojekTujuan").value);
+  var km = ojekKm();
+  return 5000 + Math.max(0, Math.ceil(km - 1)) * 2000;
 }
-function syncOjek(){ document.getElementById("ojekHarga").textContent = rp(ojekTotal()); }
-document.getElementById("ojekJenis").addEventListener("change", syncOjek);
-document.getElementById("ojekTujuan").addEventListener("change", syncOjek);
+function syncOjek(){
+  var km = ojekKm(), extra = Math.max(0, Math.ceil(km - 1));
+  document.getElementById("ojekHarga").textContent = rp(ojekTotal());
+  document.getElementById("ojekHitung").textContent = extra === 0
+    ? "Jarak " + km.toLocaleString("id-ID") + " km — sampai 1 km, tarif dasar contoh"
+    : "Rp5.000 + " + extra + " km × Rp2.000 — contoh, belum final";
+}
+document.getElementById("ojekJarak").addEventListener("input", syncOjek);
 document.getElementById("ojekBtn").addEventListener("click", function(){
-  var jenis = document.getElementById("ojekJenis").selectedOptions[0].textContent;
+  var jenis = document.getElementById("ojekJenis").value;
   var dari = document.getElementById("ojekDari").value.trim() || "—";
-  var tujuan = document.getElementById("ojekTujuan").selectedOptions[0].textContent.replace(/\s*\(.*\)/,"");
-  var msg = "Halo, saya mau pesan ojek lewat Pasar Butur:\n• Jenis: "+jenis+"\n• Dari: "+dari+"\n• Tujuan: "+tujuan+"\n• Perkiraan tarif: "+rp(ojekTotal());
-  openSheet("🛵 Pesanan ojek siap",
-    '<p style="color:var(--muted);margin-top:0">Di website aslinya pesanan ini masuk ke WhatsApp tukang ojek terdekat:</p>'
+  var pangkalan = /persimpangan/i.test(dari) ? "Pangkalan Persimpangan" : "Pangkalan Pasar Ereke";
+  var msg = "Halo, saya mau pesan ojek lewat Pasar Butur:\n• Jenis: "+jenis+"\n• Dari: "+dari+"\n• Jarak perkiraan: "+ojekKm().toLocaleString("id-ID")+" km\n• Tarif contoh (belum final): "+rp(ojekTotal());
+  openSheet("🛵 Pesanan ojek (contoh)",
+    '<p style="color:var(--muted);margin-top:0">Di website aslinya pesanan ini ditawarkan dulu ke <b>ojek siap terdekat di '+pangkalan+'</b>. Pembeli melihat nama ojeknya sebelum berangkat. Kalau tidak ada yang siap, website bilang apa adanya — tunggu, ambil sendiri, atau pangkalan lain.</p>'
     + '<div class="msg-box">'+esc(msg)+'</div>'
-    + '<button class="btn btn-green" type="button" onclick="closeSheet();toast(\'Ini demo — ojek aslinya belum terdaftar\')">Kirim ke Ojek (demo)</button>');
+    + '<p style="color:var(--muted);font-size:14.5px">⚠️ Tarif contoh belum final, menunggu survei ojek pangkalan.</p>'
+    + '<button class="btn btn-green" type="button" onclick="closeSheet();toast(\'Ini contoh — ojek aslinya belum terdaftar\')">Kirim ke Ojek Siap Terdekat (Contoh)</button>');
 });
 syncOjek();
 
-/* ================= daftar penjual + pratinjau ================= */
-var CAT_ART = {"Makanan":"nasi","Minuman":"cendol","Pasar Ikan":"ikan","Sayur":"sayur","Peralatan":"alat","Ojek":"ojek"};
-var CAT_ID = {"Makanan":"makanan","Minuman":"minuman","Pasar Ikan":"pasar-ikan","Sayur":"sayur","Peralatan":"peralatan","Ojek":"ojek"};
+/* ================= daftar penjual + masa tinjau ================= */
+var CAT_ART = {"Makanan":"nasi","Minuman":"cendol","Pasar Ikan":"ikan","Sayur & Buah":"sayur","Sembako":"beras","Peralatan":"alat","Toko & Jasa":"alat","Ojek":"ojek"};
+var CAT_ID = {"Makanan":"makanan","Minuman":"minuman","Pasar Ikan":"pasar-ikan","Sayur & Buah":"sayur","Sembako":"sembako","Peralatan":"peralatan","Toko & Jasa":"toko-jasa","Ojek":"ojek"};
 function previewData(){
   var kat = document.getElementById("fKategori").value;
+  var st = document.getElementById("fStatus").value;
+  var notes = {buka:"Silakan pesan atau datang", segera:"Lagi siap-siap, telat sedikit", habis:"Dagangan hari ini sudah habis", belum:"Penjual belum memberi kabar hari ini"};
   return {
     id: 999, cat: CAT_ID[kat], art: CAT_ART[kat],
     name: document.getElementById("fNama").value.trim() || "Nama Usaha Saya",
     menu: document.getElementById("fMenu").value.trim() || "Menu utama saya",
     loc: document.getElementById("fLokasi").value.trim() || "Ereke, Buton Utara",
-    status: document.getElementById("fJam").value.trim() || "Ready hari ini",
-    soon: false,
+    status: st, soon: st!=="buka", statusKey: st,
+    statusNote: notes[st] || "",
+    statusReason: document.getElementById("fAlasan").value,
+    statusNext: document.getElementById("fBesok").value,
+    updated: "baru saja (contoh)",
+    desa: document.getElementById("fDesa").value,
+    kec: document.getElementById("fKec").value,
+    distM: Number(document.getElementById("fJarak").value) || 800,
     price: Number(document.getElementById("fHarga").value) || 0,
     old: 0,
     promo: document.getElementById("fPromo").value.trim(),
     user: (document.getElementById("fUser").value.trim() || "lapak.baru").replace(/^@/,"").replace(/\s+/g,".").toLowerCase(),
-    followers: 0, rating: 0, reviews: 0, verified: false,
-    premium: document.getElementById("fPaket").value === "promosi",
+    followers: 0, rating: 0, reviews: 0, verified: false, pending: true,
+    premium: document.getElementById("fPaket").value !== "gratis",
     color: "#0b7a4b",
     patokan: document.getElementById("fPatokan").value.trim() || "Ereke, Buton Utara",
-    desc: "Lapak contoh buatanmu sendiri. Verifikasi WA, foto lapak, dan titik lokasi diperiksa admin sebelum tanda Terverifikasi diberikan."
+    desc: "Lapak contoh buatanmu sendiri. Belum tampil ke pembeli sebelum pendaftaran disetujui."
   };
 }
 function renderPreview(){
   document.getElementById("previewCard").innerHTML = cardHTML(previewData(), true);
 }
-["fNama","fKategori","fMenu","fHarga","fLokasi","fJam","fPromo","fUser","fPatokan","fPaket"].forEach(function(id){
+["fNama","fKategori","fMenu","fHarga","fDesa","fKec","fLokasi","fPatokan","fJarak","fStatus","fAlasan","fBesok","fPromo","fUser","fPaket"].forEach(function(id){
   document.getElementById(id).addEventListener("input", renderPreview);
   document.getElementById(id).addEventListener("change", renderPreview);
 });
+
+var application = null, applicationAdded = false;
+var STAGES = [
+  {icon:"📝", label:"Menunggu Pemeriksaan"},
+  {icon:"👀", label:"Sedang Diperiksa"},
+  {icon:"✅", label:"Disetujui"},
+  {icon:"↩️", label:"Ditolak + Alasan"}
+];
+function renderTracker(stage){
+  var box = document.getElementById("trackerBox");
+  if(!application){ box.innerHTML = ""; return; }
+  var msgs = [
+    "<b>Pendaftaran diterima (contoh).</b> Lapak <b>"+esc(application.name)+"</b> belum tampil ke pembeli. Ditinjau paling lama 1×24 jam.",
+    "<b>Sedang diperiksa admin lokal:</b> nomor WhatsApp aktif, foto lapak asli, titik lokasi dan patokan. Lapak masih belum tampil.",
+    "<b>Disetujui! 🎉</b> Lapak sekarang tampil di menu Lapak, dapat tanda 🛡️ Sudah Diperiksa, dan <b>uji coba gratis baru mulai dihitung dari sekarang</b>.",
+    "<b>Ditolak dengan alasan (contoh):</b> foto lapak belum jelas / titik lokasi belum terbukti. Perbaiki datanya, lalu daftar lagi. Lapak tidak tampil dan masa gratis tidak terpakai."
+  ];
+  box.innerHTML = '<div class="tracker"><h3 style="margin:0">🧾 Status pendaftaran lapak saya</h3>'
+    + '<div class="tracker-steps">' + STAGES.map(function(st,i){
+        var cls = i===stage ? (stage===3 ? "bad" : "now") : (i<stage && stage!==3 ? "done" : "");
+        return '<div class="tstep '+cls+'"><span class="ic">'+st.icon+'</span>'+st.label+'</div>';
+      }).join("") + '</div>'
+    + '<p style="margin:14px 0 0">'+msgs[stage]+'</p>'
+    + '<p style="color:var(--muted);font-size:14px;margin:10px 0 0">Tombol di bawah hanya untuk melihat contoh alurnya di halaman ini:</p>'
+    + '<div class="stage-btns">'
+    + '<button type="button" data-stage="1">👀 Contoh: Sedang Diperiksa</button>'
+    + '<button type="button" data-stage="2">✅ Contoh: Disetujui</button>'
+    + '<button type="button" data-stage="3">↩️ Contoh: Ditolak</button>'
+    + '</div></div>';
+}
+function setApplicationStage(stage){
+  if(!application) return;
+  if(stage===2 && !applicationAdded){
+    var d = JSON.parse(JSON.stringify(application));
+    d.id = LAPAK.length + 100; d.pending = false; d.verified = true;
+    LAPAK.unshift(d); applicationAdded = true;
+    renderLapak();
+    toast("🎉 Lapak disetujui (contoh) — sekarang tampil di menu Lapak. Uji coba gratis mulai dihitung.");
+  }
+  if(stage===3) toast("↩️ Contoh ditolak + alasan. Lapak tidak tampil, masa gratis tidak terpakai.");
+  renderTracker(stage);
+  document.getElementById("trackerBox").scrollIntoView({behavior:"smooth", block:"center"});
+}
 document.getElementById("daftarForm").addEventListener("submit", function(e){
   e.preventDefault();
-  var d = previewData();
-  d.id = LAPAK.length + 100;
-  LAPAK.unshift(d);
-  activeCat = d.cat; query = ""; document.getElementById("search").value = "";
-  renderLapak();
-  toast(d.premium ? "🎉 Lapakmu jadi dengan centang biru promosi! Tampil paling atas." : "🎉 Contoh lapakmu sudah jadi! Lihat di daftar lapak.");
-  document.getElementById("lapak").scrollIntoView({behavior:"smooth"});
+  application = previewData(); applicationAdded = false;
+  renderTracker(0);
+  toast("📝 Pendaftaran diterima (contoh) — Menunggu Pemeriksaan, lapak belum tampil.");
+  document.getElementById("trackerBox").scrollIntoView({behavior:"smooth", block:"center"});
 });
 renderPreview();
 
@@ -1298,6 +1597,7 @@ window.addEventListener("scroll", function(){
 renderLapak();
 renderFeed();
 renderOrders();
+renderFollowed();
 renderBlocked();
 syncCartBadges();
 </script>
