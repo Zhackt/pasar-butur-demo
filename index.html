@@ -119,6 +119,46 @@ label.f input,label.f select,label.f textarea{display:block;width:100%;margin-to
 .ad-strip:hover .ad-track,.ad-strip:active .ad-track,.ad-strip:focus-visible .ad-track{animation-play-state:paused}
 .ad-go{flex:none;font-weight:800;font-size:19px;line-height:1}
 .ad-strip[hidden],.badge-legend[hidden]{display:none}
+
+/* spanduk iklan gambar toko: geser kiri-kanan, bergilir sendiri, tanda IKLAN jelas */
+.iklan-geser{margin-top:16px}
+.iklan-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.iklan-head h2{font-size:clamp(20px,3.4vw,26px);font-weight:800}
+.iklan-head p{margin:3px 0 0;color:var(--muted);font-size:14.5px}
+.iklan-pasang{flex:none;border:2px solid var(--oranye);background:#FFF3D1;color:#7A4D00;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14.5px;min-height:48px}
+.iklan-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.iklan-track::-webkit-scrollbar{display:none}
+.iklan-track::after{content:"";flex:0 0 calc(100% - min(92%,560px) - 12px)}
+.iklan-slide{flex:0 0 min(92%,560px);scroll-snap-align:start;position:relative;display:block;width:min(92%,560px);padding:0;border:2.5px solid var(--kuning);border-radius:22px;overflow:hidden;background:#fff;color:var(--ink);text-align:left;box-shadow:0 8px 22px rgba(122,77,0,.14);font-family:inherit}
+.iklan-art{display:block;height:150px;overflow:hidden;line-height:0}
+.iklan-art svg{width:100%;height:auto;display:block;transform:translateY(-12%)}
+.iklan-tag{position:absolute;top:12px;left:12px;z-index:2;background:#7A4D00;color:#fff;font-size:13px;font-weight:900;letter-spacing:.1em;padding:7px 13px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.iklan-durasi{position:absolute;top:12px;right:12px;z-index:2;background:rgba(31,42,36,.82);color:#fff;font-size:12.5px;font-weight:800;padding:6px 11px;border-radius:999px}
+.iklan-isi{display:block;padding:14px 16px 16px;background:linear-gradient(180deg,#FFFDF4,#FFF3D1)}
+.iklan-jenis{display:block;font-size:13px;font-weight:900;letter-spacing:.04em;color:#9A6B00;text-transform:uppercase}
+.iklan-judul{display:block;font-size:clamp(20px,4.6vw,25px);font-weight:800;line-height:1.22;margin-top:3px;color:var(--hijau-tua)}
+.iklan-teks{display:block;margin-top:5px;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.iklan-bawah{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.iklan-harga{font-weight:900;color:var(--hijau);font-size:16px}
+.iklan-cta{background:var(--oranye);color:#3D2703;font-weight:900;font-size:14.5px;padding:10px 15px;border-radius:999px;white-space:nowrap}
+.iklan-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px}
+.iklan-arrow{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--hijau-tua);font-size:20px;font-weight:900;display:grid;place-items:center}
+.iklan-dots{display:flex;gap:8px;align-items:center}
+.iklan-dot{width:22px;height:46px;border:0;background:transparent;padding:0;position:relative;transition:width .2s ease}
+.iklan-dot::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:999px;background:#D8D2BC;transition:width .2s ease,background .2s ease}
+.iklan-dot.aktif{width:42px}
+.iklan-dot.aktif::before{width:34px;background:var(--oranye)}
+.iklan-note{margin:8px 2px 0;color:var(--muted);font-size:14px;line-height:1.5;text-align:center}
+@media (prefers-reduced-motion:reduce){.iklan-track{scroll-behavior:auto}.iklan-dot,.iklan-dot::before{transition:none}}
+@media (max-width:560px){.iklan-art{height:132px}.iklan-slide{flex-basis:92%}}
+/* menu penjual: pasang iklan gambar */
+.iklan-pilihan{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}
+.iklan-pilihan button{border:2.5px solid var(--line);background:#fff;border-radius:18px;padding:17px 14px;text-align:left;color:var(--ink);min-height:104px;font-family:inherit}
+.iklan-pilihan button.picked{border-color:var(--oranye);background:#FFF3D1}
+.iklan-pilihan b{display:block;font-size:18px}
+.iklan-pilihan .amt{display:block;font-size:24px;font-weight:900;color:var(--hijau);margin-top:4px}
+.iklan-pilihan small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.4}
+@media (max-width:560px){.iklan-pilihan{grid-template-columns:1fr}.iklan-pilihan button{min-height:0}}
 .badge-legend{margin-top:12px;background:var(--kartu);border:1.5px solid var(--line);border-radius:16px;padding:11px 14px;font-size:14.5px;line-height:1.5;color:var(--muted)}
 .badge-legend b{color:var(--ink)}
 .badge-legend .bl-item{display:inline-block;margin-right:14px}
@@ -719,7 +759,7 @@ button.lbl-kecil,button.perisai,button.label-promo{cursor:pointer;font-family:in
   <div class="head-in">
     <img class="logo" src="data:image/webp;base64,UklGRipBAABXRUJQVlA4IB5BAACwJgGdASoAAgACPj0ejESiIaGiotR7CFAHiU3Ng1HY/khjtQjurbS9vn2f9b2wch/CfyX5kf3n9lvoXuf91/Bv9t/ZT8MP6X/A8kvo/J25q/zf96/J35h/83/x/5T3e/n3/y/4n9//oA/i/86/y3+J/wv7HfRP/p/sl77P7J/2PUN/T/8t/3/9r+////+sD/ff8L/Ke6X/I/7L/sf2X/ZfID/Sf8p/5Pbz9TH0Bv2N/9nrtftx8L39S/3X7he0x//PYA///qAf/vrJ/K/2Q9UHmV+s82evRul15uCf8mfw/XF2Q/I7/B9Qj8h/ov+o9Pz6zuGtm8wj31+t/9T7ZfoU+880f7f1APy/9su/D/C+oH/P/8X/xvaN/zv/d/r/zQ+An1b/8P9L8CH67/9n1t///7rP3C///uxfsB//yZat7qd2IxPFhMB/g49FEUg8hiPLSqglv8ZYNmIaLDBQeMJxKH5au8Y5JP0hzDqTcSN9osxfjLBpTo5eYQN0jU9CVVzort9oPI9BjfLOdyVGgY5ZtViyC//s3//SATq7giHomz5YkhSIsU9O8RuqbaPQW5NPmA53HpGPO5J6KHqTiLQ7JdvvyPWiRKZ0toEO+72abzMcqfDX1qdhAVwTURMlnWJw3F6aEFZstT1kDc+7xML6IogFs/9BG92SadhvVQj6y5ar3gqQckN2OAjeitQj2GS7OaNzj9x1TokK0J3IImMHfeDviSxosAkrsLJnfhJvxLKeomOEbyVSxdqOOGX+BchNywpwkUxLeeNqDVP3uHe+Kjk9rBHL3lHH4gpOxV/iEjlgh9ZxojkuxqIENq3pBe+KjEB7qcFcboJ1+CIx1zl6wiTQuWoi9ZZFvnjtIJrU7sCMXcRLloOv2osdf14erjEook6ehVOoXvF0WkZvkGbucxdRT7utjpVUKA3cjCV8KrFo2V5XoZ5cLO+/j8PMsmDgqR7zvzBloUsN5mqfOEujPpdcH94yukUIRPNGvJoDvOMiCWh7P920laZP8//wu5/R68HOTypcSZkED7dV6305otfdIzxWT26NucarMOXdbWeZzy9OBKKelB/7h4p4YC4F84ItTEXuxAD2LctvKIf2/HUqTzGKsz5oJKLr6Jcea59Gp90bQgexPC15QAS/twigBNEJBtJ+k0Dj9sKuipCBl7BhdNeFEWnYikS04HpT+rE25GVKlkgDS4viuwCCxAuR6SOrX5TntfkE79MIhukYmLp8kTzPxASvEH+e654cabKxxfmZeTZEwjK+6Eo93nHApnNGE9ubvOI5fDblUqN5oDBL2UyF8Cl92jsMWhh0DJCLSfm3dvlzthzM7ktSy7r7KdBVBUZgPq1FALTFRqVOoQVzlokKGd2AqOYtpVRKFEYQKRqjtDNqYv5/KBVWaiastdxEg3xDndUTaCuxcc4XUvs+Pe21virfBbyPkaZS6UEI0aRIfk0Cs20rRrz61yNTQHat2SFd4ozF/eKyYE+kQ44uaOErY1oSC6vIx1cnlg+H0TXuBxBqPf35dCkaZAGh1959Zw3dnScnxJZuwYbaXsPhRgPrBCBabxtckhzLaYq4NtPR6psguylYmiedvTVc0emuTW2Yqe49CBRv1s+dmgr4L+KRtYkXVNKJ632uiyo9IDPca3RNW5TCN2rVpzyrBJa95HSTNZZAdzk+qisJO92Y5SL3MOtM01zOmrHmTwYXd1D0dDC9T0BwqFzms3Jr7nDNeOUpzv6hfkE/8/SbnSWgoYCyC01m3SCivl+mn8gIVAXCjwSsxgzRHBdEUHgiNXBKmzgcY2AXgA2Ja3gtcwSTi8vUZd3f/XKn5JzKmHPR8SCwWehx1f/MWE9LeByTbDM4XMvYcFmzIOEdZBC7p2q84ngAshpetRyKNb6kYJ7UNb5kJAMBoH04Pn/fyBQRl9CFU+kPIbyv1pKwyCoSGKNRnYW9En/37tn1Hwb5+VdcWYDLttXypGgkYvVRmvBb4Yf/gztlYBYSAu60hF0hH+xGY0Hvge9RpUMTBG5qoDAtDeFOrKUYQ9+e5iepTpT6UEzhWGKLyrRLI/8fFPoL4lkFOfQfpSHfVQrr01WHWTs3ANsRyTwZGTRArSP/7E4QPcMIekL03jsgYLTcEo29r+etN++xiJtDQSooH2D1PpLCxbrBZBdyLprUUAhF57WmMBl8ZVMq8gg9oLrzrpzKvUw0G5ZQFQ2DXHYg6Fw+6XinLRtaCORMqcMHgFF236Rte5cLrlb82j8sEzmCNASUZP83tLZYx7I59mWzTk529oduVbxd+nLkdTG0c4In7JPJolYqdc9Uk4QRHW0+fxLrGygXgUSVjSy7WuFcYUWcMYjlvchcC7+v1/8ZU/gUeKP8lTXxmje82Nd5SjTlQmdyaPxzx8vn07u9xjeNNtYISdLVmBgpqBEMyVpFfHxu38LGOG8K/LH4GgOVQOWDV1T8OvtZdAo2qUtO105X/3wXdpZsM+R//0y3iBzj8voIvq8AHQDjoNo1eyxTtibY6omsOHQ2u6oFFZyvbQeGZd3H3aCH+k9Ao7/yssbhzwzkz5icv7bE7uiGK8f+9FesHP/4YR6uclp///mE1AnTu/o5a75YPezpIo7ocCzrfff1penCnIP6+/ZYq+AWlxTdRBVxSMk+uaRXqkBk4zlpHtGEEBzD3SGX3jsO0oUWMrzN+iNe6TRBWxXzDbXadRKLyaqVR2bHjzQYyUAmW5V7cHsOyvEqGXv17oE/M2Q8OHrBaURtIQoOtYa47QpivvzxrCZOe9vefyI3f/Qjarro1WMLK9hrOkbuy2ML4ZDYIwVwycApsrDhuPFMR3nEzzfOU8r2uNy2/tRoi/XBWkyOb2sKC8zKS0rL9BbALisbzZwyl/GHTMevA6aUgID+tfc2FdynmaarwaqAy+EeanEvYhUmNfW1tRKzyG1AJ7dH4kBwiJRuvZi/bjmFadTJ3OB1/d38l7nqNANSCxbholbWe+VHfNoJSBdHvYZoO3evao3ko3m+IJ+KdqUB49tbOJc7xH2wxAERIzKhmjjhbolMv/+g9/nyh4+u0oU8OyUapBIiPO2BW1Uo4VUxNOLoM3Z00aMEnRUQh7fX4M1z3VAoIcB9n8JXwILYD+ZUO20aPZiNR08iQp4tx5m8nJMcOGYgAAD+/lXrcSwX50v4eqx0eF1+egMuoz9K9AyD5jvrpuSUdO+2Prf8WAfGboKnD3/C/YTnGC1mcSR8Y8ijCqt2zvFNuBVaHFyPQ+mIoHGr+zCkAbHBa4OBAe2+ZJ/X9MN6qAPBzbPjI2+A7ZBxTurDWHH3L75poAgoanv8AYMpHD4sPb2vKvq9HaI4i9uuYk53BoECi5a+Tgt0AAxkgvRCi+milIVLO8Bl9Wp8C35RDQILEG5mnZM6/cAf3OOuSEB5GPzR9WUf9IYKjDsuoUHEoEof1uQtjZWNsrIE/ToWDW77yxwVEXdLBIUnlMMmQ/4+j0AZUGNBb/bFGYLKbzDXXHoH/DT7fUS9Hlc5A+fumYOM3T5KGSB6gaOuZcQSAkoxBOdahrndnHzWCVFp5qRnCGdcQB4lCIKgy//+lWt7TstL4tNwzBc0uvWZ7TsxmM/ZeEWhfe7+dMVvAonQfx06Gik0xDwdARb97kbJfF7kx8MkZE+22S1Dori6YFu7kwe5BEJumnoteZXBA/MOIVFlv4H3RWvDqx0kheK31dd6Ws7K7Tw1XlkuP+Rx6vcXjv+umoVbFQlr2hH5ji8GywpqGm/A8XZFf84gPC3pna/hswPADaEkWv7XilVEB6k8x0XZtqJgGK/THvPvejVf5uowzSapu02t0XU3PQExRh9pmuWRLlvuTix+UOk1GUGeFWy8NoMHx/ByukfZFyb+Kn6vljwOKDEmgzNkdpvnuh3JScEPHbPuf0/YI3xUqfD88OTrJPxMUxufoy7ntnX8gPTEPW5MGsHIkaNXWeJSMqrMV9k5WqIB4DqLeMEm7JVZ0edEvjEnlVCu+4FnXzf+nhDI7K4Kl69pbiWnwXwU8urQOHymd5dQY/Z1swBr+XXD2wM2wCfOIMTdOypLzkEsGFzyCPsx8VgmEBg2cXD/Wk7zYv9z3uxNGA1Qu9F9bsw2IVghJQPUwouKQShaRL4fU0PFYRkcND864K++qkgAc0iWLwTiDZ7WJOQ5ivjlRdAiHUw9pgu3RycGu2P3unJvC13p4sjkDGRIIKicnaQmeHMjo7fNw69EBig1dpG5kKlHE3JL58dwpNCjNKRCc9moCnpQAq1oili8gn0hF590Bo3GXewf7nzPetQV3BrMNsrM/9rUDe24Tog+K/gg0qfs45z+iY3Ypqp+Oh5MxZm9lJhzqYpO1gpsTK2UJlbgtovk+n7lhoGlvAmD0iXGTahAmBZOgpe1xOxKyz1nvtgY5Cs+zFA1N082fvn9He2ArLmHrcBfyWhoL5b1pjQ9YmBKYq1F7n6KXHSCWd3RoGWGHP38V4v2R+kxGxnYkopT8fNCxRRlKtrEcWe76op3weo4WCZ9G2AS++mL3gQLMIUYo5LVAkHfUB4rTZGLRjfiTF/l4nKBWCwkJNnZlpCWWJ1ClHhF9H0ybCVIDiZrmmOIa/43BGkDbIqGNG2AXd/Nc0Kvqu1yKWQVG/7W568jEXMyHtpOlsQMVz1Si6hhVwP1ibRzaesHX9chRD+p87We7+3FUyC2hms9cvrYLEB0WV6MWW8XQG95/G56M0OvRAFGWh/EORYcf7MDJBxsdzm/HW4EPZE4M8ldEDbXfRA3K7msvgjlA5vzK+QIJgCxlu7pB+DWOh4J3Dlvk8i6+5zvRbHfqIKGQbOgCFn9cT099KTSvV0YzU41lkObjbmkrMijKVUfq2EuXS1oHeDl6N7mqmaeIjSANdjPcbLRA2lTd++xW+KoCK4pMcp6ZNUQGxmUVrYzg/ci8fi//4xcPJYcpYTvZpbms5eV4PebW0iSRUxSZVnSPN6jsWIbre1k4LPqoBuM8EwteozY2Q28K+HC8/5RYn1xDYsaCQfUoQ0wMCV0RbW8dIDSDLp6DT4ElS9qtdtU2pq0QdWS5lM+KtFs0K+RM5qZCevzFKV5AL3YkmHfvVc37MydBHaKH0P0wURi3ftAZvwbawzOxbA5+s9T3bi9Y4H+vGOv3YmwusEMp0dCfEggysT7llmE5+dOwApZnGZfTDJg5KDfWH8OvpsAwBJsYTLeeVkYDFge8cFlgWQrVKujVj0nuVjZsXulDYUyPLyrbVtcLN7tNWokasAdja/KJ5J3yCuyBnpUPpR1JE2EdbsICe/KbBFs2Jr6VRqtxlcE57IssNSs1xvmwc1hEdk6V0+dkMziWZqXam170CNMP92dmH4ioi4Hz0yCY6crK06XNbJqSBNXaH3FBsWKZ2y/ToSsdv3LPZZdmZfllvrldnlnD6ADAYlCjnK4ti/13gQaPcZomNRy1513mysIVoorG7XbpzkMzC+JSXUPRcUGNlDbq8yT6HMaTZXqLYbk/3u/anOjst1DmZGlqsos+w03IMVSjlSSo+TzcdCNUnjqwGk7ieteHTeeShJyNa7Ai0sCy8bD6EOSS9JyDHSkOgAuQEvAZtYA9EvrWqZS2AZ4DfweW6D0lNdvQdpW++TQJyrgzTiRik8puzNjvBfWkgxD2UYsfjjejbgesX5vuOu25bRkx8kfSFQanjRhvsYBsCbrdOFE1ZrG/A0WsweLZhnddS5RfuMDbSYy8Y+5D3VOih/XXzcghNvjlo6lKNemuhjQApgfBVqqk1fUFaRt0PEpsf7L4weyonIQ/857ubdY/f4evV2j2tNxvEMjPOkBsCniOF550SzfMLKiwU3gqdhvOIuFODr4LMDUi8KIj6xfAiqanSHU6YnfKy8mm34AVbIOAfn2TNIsuNamkaFxn/H0eautfUsPJe5PUm5+13Wg1NanDvVssVTwUIASke9b+0D1byazdJqXHYICrI236dyVRrz4Ux0l9veJ6KX7X6s5OMoCTbMknJuzjsYGK2XO4v6TcEvY6/8CRCt+bjAmw+WQNpVoSFy7ZVc4TRU0OD3MlceSzeQsYa6HHc5ykZ+2XgAPLqxrYr3HMUG7Bp2tzcTSmu+T4jNIjCMn/LBtwAHazHFw1guMj3ZQm+bNZegdmrSvmoig1C5cCEfVzSDsMy/5tVUB/sUR8S+FlkNW1tAtv14ouPF9k2B89gejunzRuBFEWArSYKgN+KJNM05A/PRm9LpTiyr0HV+KJ+WX/+Bm+j699dg/vnuUb/CH0t0p/i9dxcJGUU/c2G4ar6hP7HBElHq0IY0OpfuG7Spqo+SbOTLhbwxJOPVEtLSJg5jduMtbXIJ0EqMWxkpcZGQM0cY3Yej/xSeoygQYfRglczMlyETVB34TZzy34m9cIhFdNeUG0jR2r8+WMMKAgIPYmp1LXBO1Gw+ffzHuWNCcGcYP5tPhy6TIEMRT3u1nNy+VatMFNpmkhh75gMGcG/G4vzXgqNTos2/Ny2yZsZBDmjjDWAs0YvdgHJYboWOfWWt33Q36Vc2CJSZIzgf0XdSdgayQJ7wCTvFyjx4ceDncZhHND9YIo7h+ZXplyRkH8gusQOM/2DyUJYvnBAFB8Ij8ldQeCfEF4stZB53v4lr9V4pRxChYtdvnCtTcOh78msB1IIG0cjHJ8RklqSTfueeb1fNDzrBJoX838U6/W2jgbYCqKcR6+hq9YBeusfQIPV/zLZ1arX1FvC3gUGcJq+t46p8e+eayD3Ry6JzuxJPMU7frbRyCAEhNZPd5AOxM1EwAljChoATWK+9rvJnAJPM8AZQ8B3qmMYCn6PfYgytb1rUDtWOetXo+EC5Knf9tr+uf833TxrfYt/a1lXl68yBbaNxv0OoEuqG10D17meWeXd+XvA9/peJg6Qkxfn5nm4CTr5YuAv/nIxUEpdlTf5d+GyrUkng0JBI2U4EmrPaBhi/7Sh2HEUYYl1Uoz5PBMR2dyf2APHtZntIFM1l9b+IXtnMtJXkzzjBNoIO7wAHAkXx9fe29onwTUddRk2Gi4WMOtF8MQ8Tl//+PsUjMyzBhnvsFjwkVDplhV9SmM9GsWYxPoHaiHB1xVQG0FxasTtCQmkVvBUl+1HCvNy+letXoy2xwyduMo3tcogwAPyU7Jpt1kjBj2bCcPqF5iKEDRJ6uHTMN3VaJAAS6gAJGouvqmdNHev//D3l+lNX+fBr4kAVfL7HBOjLbasB9vSp4OglOi7eYJKsVhwq/vSFel53oiOftsDa1IrqZ7sjM9odb+aMZORheNdwCwd0SyjcACS3K2g/tK82o8M30leJ/PYOF/xMjlGiCDIAfpp3MPN1axTY0eB9n80zE+4lEY9tHXh83HwqW5SFd4QfLb5mABbjNkDPwONVivTRGVCUKGG8Aey8AW6I+U8KgxkbtbPhwbheAE6dNnMVJtwcRRZTl4M64tvuFnG0kUQv1YfxPEvZzwzZ18YmCNdmgcgEcQvPmOvVwjlAUkHqkGTUkttmgJtmFBap4L03Iszdj+JcYu2alGNicCVU5ZsUYEMZ9Fmgga1jZswQMzuzu4pRNSXnIwrSoVOqLq9RKtc7c09x+ZsE+2HeMz4k8JpAPqwb9VuyLrSf+vGxl5GKLJzxAPdjK585+2CxXRnFwd61FbUkL9aWTaBlaMV+OQhANmZGBnaFMmqnzLmF+2nLJeph8Xuga6+P9p682FEmLz5WfAYmboVKrGN6shYJB0B51RiMFxL0PAKcVjFP6DmKd+kKLWR1Bv462j8jGDIsCSb5sWZQWAy3ZeEH8eNlGPpY81kLmdaOQJ/A3BhU6kfaBFfNfP/fYvZ5HGtf2BNd9C5gMI0tD8VQOKkZ+d+jZcZKQvubpFKOo5v8ioaiff1TqTi5XK+uF202ULIiT1ko+m4bRD+ms+IQLcto8QcSKULno2501XYaOx+k3gMxBw/OJM3J3/CcfLUOWPP1R/MrCZiZvvUkD8v2DamcGwnIWOjE/ALVOKx5Wwvp2fMGRc0RCGU+X4SAYMSeaATOa7XebNJeUCSnKdMwXN8fZN76qkUetAFzDB9VZ8L4VYbgaZHmzBXBGGKFNkmYTyYEiVEf5lmove53A7kqM8Z0vgP7vOEToggzal3SzteXe56tw6jnK8lJZb2hF1ALyn/lVMJZhTOk/1fTjldixFzlxZB5O6TYRKgNA7rfWzkfleQOJ0BjrNFYIM5iPzQmHO5IyUAjFkDqJsMqwS3Wc/IJDVHnvJsVxJJMfNJMWeA7By0alqC5N/C8bTztXTndndXa5sKy8h5YaODFMh3BT4cT3MTEa5Qou93CoZLj1c2MVRQsw+x4TJozzzOEfhLl+h8KaGpgrDsqYRwTzmTUpbFMZZx8dDgN/b1hxaUQEr4aSs6Dw7tHAMaUC7bWN09csrsgyy5dpcxqyLgNg5H1XTwE2hYSYv/FsaADPEiuaBXrZDFuXmtNp5NHOP+pWpnXKrf3yOIDe3h3b6lh0OLzQg8Qbo/USWqPYaAGrL5xVmSL4A4dNLr06HGhC0yP6mzqB2QOI5VL4KtF1ct0GJwShxvq5cGHBcCAVO7wms+bS9ZC14FvK5OP8C89sXdm8qTYGtHYyrZZf1f3u56vc1R41uqHi6APHGPCGP/yCi+5EhsOZ+DZT3nieaJG48zu/yXUejjJ5Ett1H2rmUexxoyaJScxGcXmHInRXLubnAPNwy1HoMiYcm+ZVkSGmwdoBZkPuORliTfFGWrRZsTekvIqrTiHJI+Gcp+AHoENMdxIOvO2I5E0wWls/utK+j8Ho4E0k7YSQuw3LO7/zx78AQyolulTOvbnZ88XSdABH+jPGDqmJO5Ccl0pweA+NNWlbaiwNLCgAOXzGMxQqiqMc9EmgRRtsqwxkRLkJuEHfEr2EAcbeiTKiy7ETUgDcuxg084PuJzM8E27e/B4rt2IQQuqmaknfLnFR1rlOuUvQhV7sG7pFrKz5IUENeanX5QGa1W5kLEUu+/aZgljzC1doRsSXILZ2RDEMX41XcHrez5LkBfj+PqxvkwbouiwdoREH5NgtZfiSuXFd5jfW3JYZl0uqzSSWf2+f/IPDGOPmvIopH9o7pScHPvGZbBeO0IAtUIBAGuiEmDY2BBnYO6O0qfJXMuE75mkh+rf3RPrMtsKMuSrUBS06cww7+72XE9i5TC7cVD9dsPH+/kBlL5vowKJihM1bVwAHcPLEB9nhbihd625KS94RjkIpeWbId6fQhqAjZKQnlfwros72yUefVyYdRffeyJ6EjFSk5b69K74uKdl2CaY4nA/yxAjq9lmCfmr6Sk0V+cAKI+OAj+pzqAEaU+MTyineQtDf4GemqAcd3jIFg0yzCzkXumxLCSHhKimmAfF/0T/d8QyB0l4zaGWaHYVqR3UUM4Xx+xln+j091y/VFsQhKaw/vISG97SzlKZlZxTY5FLP6CIwas10nse2K7tJ+QhBpqgOHlxd9vo8aZBbIUlcE3GzaTyCMWhXruWnjQ9RlT8++Gqql5zDp0eEtK6TwOrQmiowyXzUcervBrHZ/ju3RK6Jakra6kO6gUz3opc3pfXMIEA33fpcqMNZWw2xgHTYyo83Dhg8w7FqJuzS4AihZFD1hWOJeujLX1PNi4dGgizs9THXdwtyOnPJty3NRUStlU+BTjZY3ffJ/zl5GzvwuPchIyeAC88yVwJokrTzUTjCpu3SOdZeiKgTmmdY9B55WX9h9+S3T38fB/yKZLonsVjfQWPNAuadVVkva/BKP8d64rg2IgJOvL14N+i70Egr3RBhnBLEsD/UWNEi4+lKCaDcwsE/rTsveemQxQ3+aWU3yiNsejmBJIMgrqG9yp8J1H2uOXHkNulZErui31U0dB4V2mY2WJixz0d3po7ibvO7JhanNtgickV+aiaVB5lGGOFABq/Bpz92ZMeTvKyOKLVv1Oiz97auBFtrEAfL1B1GGV/SyN2OfLsdRo+ufd/0BqkdWnmULbHPR8as3hnLHLKf/0ywcNvhApIRS44DLGeJg40JtgABv6n84Ealz6ebDqnStRyQdoEWYbdBEKo3309hIwy5/DWUNjA1apIgBSESVoQNddKY2ScT6G2a+txBsHo3uKWo4b7YRJbL7WFhyjC1VVQUZOWNY8PBogIfY+P2kSym4dURMbqnkAQw9JwdeDY+z3gPAU8U9360SnPPAu4mpweWcwTIxhH4t66C16lNRtwNKiUdYZ3UKJWvYI/23ZbPBO52YGcxJIZTHqunqgMvWoXdOpRfJTjRW0ahLqLV7oehSQbn4BntoW6EyR68GiTJGFWg218EnRjG0UkxrDONodeS6IHpWGcfJ+PxhuY37ltItB2DCVrIecJ0kdiKhsJa+A+U3ECSwpzCR954Kl41nhKl587+CJHNg3PBe9qHWgrAnpNV7g4PlsByxYTbSo/8NX41mQmRFB16zbGaXOdPTEr1O1iK9ewKaWwbs8aZhhoGIbVlUeUUdLLDdzQeaL4wTFY+MukOos+ZaVNzQbd68WPNTlTRGv65zCyDdEaCBVrML0pACayyvXJbxdk24PBElGC3AAAJVIhVS4/egu8RCdAqh5H5cAAGe0hVgQT50Qo6oxsrAfhVSl5VGtDGWtFbDYu6MH+4S6Vk5qMEnxAF3jR7jCfagSBgMrO5uExCWfTJEWscJI8QEarra+tTsEmb8/9spiIo89LPJIof1jtl+fV2ki2NLj44L89yIRzx8jEhckc8z6YN9Pc681wJzrII4YQ7M+DlSdn67zna8crh1JK4nYqSjOGqZdVjLvOANnNSabeDZBVfxYegr/W5n2GfOUm7+Kzzcys42flw+uTMagcz6039CFCOkw3An/wtL+Z9Y4OyH76J70t/zmdw4LYTOFQHBppZzRqunFSyssu4Y8DxdcABoE/GBFuDnTsMZ4+efRj9kFAzQ5wjbXrxGX20zGEze7FO7lL74IQjNzQaKb68I/fzbjOfDQk7r22HBsNCu+qfeIdQS2OYG10rC6THugj2ggJZIZTwlZiHuW3t1oBcf40o6EQojX6vtlvPLHdYISWIpXdsofYG1d/Oe8kI6GTqogquRbY6helLA4x2yL6Vwe0rKQ76HcJgh8n21GZdgHYD0o+vSTUqapTJpGsTOWf4/CjzTGI9QzeJAPUM5rKutuxVD4WuLEupbXlHmnrNcvz57ghgwRCOGvZ876JFw+qGe/GyTUB+MBJYOADJHMIwIucX1rNdhsRHgrmbqAyFfG9ELGzstjjAcaAguZ0ndxs4MQd0EzXDPm0sLUtdTAJ0tVhNJFQ++BK6tSxHr8c1RGETXvqW7fFYnHiJ1MhnK+sh5f3CgxqfJzyAbKkSAKmmaW6/2RHUIRqMlonqC6q1Uf4qCw4kZU8UWmKCYh2c0e11S6MpCPj1000zqu/m6njKFh2Q3LzaZ32O37qDxyIulwMp8LH+J1hj7a+zqfi9s+35I70s9NWRT94ugMV0fmuNX4sUd74Px+CUknaurdIpLuuN22mGvmRdXWSCjejTDZNp7OOGTzB5hGNwh7vuUU8OthsxbVVz+5TgMz05Y2Nya13N01ZY5u+YmmqGESH8iLSH3Po3XZSj+W/wDtqt/PB/6oG/bR8EYzQQDMEwTb2f3zFALfDtcqK22Obx3rit4TvLi9Xrwb9F3fsgbdeCkP3DNtExSqeC6r3aamOHHQ+StKHnxzRwpCV7DPJMtVXKqqPngwpa6wYOlrrQEYqbvMFZjpvhGJGNIUEYtLT7MWMF3k+M5UHl1OGKDeL7L21PNuXd/KTegc3BNVUYMt9+hSZPcgLYgheBhVloYY+s4AgRoV/J4Lo3mxo30zQPm+4GtyZakIodQ3qEJOqYSSGhTDEF5ziRIPfkwXMyt22u1ejdfUOFdJ9bBpJu+vq9Qh7sA2GNUKElYbzLXV8+zQ5i6l7WOgepIcnQpd0gxAoPTx8rsQmu1It4I4tBocTcjw8RgZwRBkoQT+ETKPAzwlOS8PJN2r9O+ztWb1A4iJeFVN3/burWNH4ukxUYRvOKoazSBEMh9k1ipyFyvE6OjOuDY/ih/c2QAd1OYHG4iFY+FaRU5fHcic67iHTa0TlQu9I878XJyuJilOpuohWE+DAjHEFWVTk4mPZIs3scFOJDVYiP01hXfoN33cfIksObp9ZJ5zX+aObOZB/RQ+i1u1bJ3HwsUBE5+vT67m0iCIXekIw5DKoZ9E7jzTQU5q4aVk9DR1JjRacFdomFYLs1/Hy4FVOJFu4GWCvjSjz+bkNbE43ToQHpOQ1LnetfBh1sh3fpC2iqKktxduncMHGGg8LPU0cG+0BYehSt0Wb5gMnippkBz4V4j9/+MSp5cpTdIF9LFeOAoj2Jvy/TWmmqRihtc3Ie9HGSGcatSRUIzy8CUKhs/mo1/TIAVwvJ5kgMgWZPb+fHbKrNP+E/OVBgiWFg1OvexclStqHzLHl7V1y0sQiYgcVgeFnp7GiSSK1PvssU6ECWYw4V41d1zsnuHdtBrnCYoF2K62NYF5U18YJrdB92qETX+pq3WZsUkIhSWOMkEtxfz9BQqpN6lGjKK7S5EKeCRg1UMP5T/PR1Kt0JqlldBvu/YDDre/RpkU/CriBmIczGuYGpKWDcuX6GEqJLIvlJV9d2WCElhL3V2JKKDHapb+JXe157RoiRNfBjMSdhAlxgRIKAjiMLa25YemBE3vqD1bfetXLuO2a7OteRncOt6DO4HpJ3Lui0CTw79xoZfyleLCnfDFazg8cTqsBphEd02TH3wCVq1M3oseFDQidWk89YhTsAFZOAvSf46cZCqPOwQGYTrK1Ja7NYsCMSiqEcsOEEIk6IdH5Eom6tEXao3btECx7t6QG9lXxaDMl52YU78zoDGQjLGNP0Ul+mj7Yml3JiSq7KDvIk5FK2Hm/wuyR/59/iZviLJkzse4eAiMKEvYXccCWPZKFbRG7+HQNugOugxf3UGrNC237335z3Rz/EBCz9LjTbUwqAr4LAGHJOCglpyLYkVfGOufwZ9aQxpoOdQorpRVlb4PxrQbqwX7418ktz+hTQ9daagWeXImrLpEFF1acmG/cTsiNLnYMwyQB1zjl1hWDXNhK/C4Px9zY1zWNTSHiODl6cznpo6ufWI+bLVkh2miCQGaRx80SLs/fiYeBGZVhJ0BL2euGE/TuxDg1YeeJRBp/caWa9Q7QRTztIvZ/5LttuIFzo+57Um+Xv0/CexGJs1gmojXwkArYB5Tnod9IcmoueXPrcqCj7XVETnJDhpy1piPJomV5osPq4N3YFM7y+wtrVbRDrwVWPcnnCShUNLIAoH4SO5UIAKFS95s9tEDLfUuAPUHxWpCQR0m0OVZDSh5QttP/JkgDRkYSSIBvjcgP7sow3MDEkOZzyqrXM86+nU8/1pOVir1bK+mlrEEU3CHSZlPL9N+DEHXQJuYyMz9wPIj2bNs1cb0uESIbD16zgVkAJyQ6SJ9j52+2LQpS+tR135yPa+8tMedX8lFuzP7zMoh3NdR/tAQRABPpC78Kev6J+Ty2krcnpEuAqdhS/kF0r9otwjHk1tenFKUnquKu4j8MDlNl1Em0WhT7OhymWjMkSAKXbRm+ek/3KyqKbbLAyNgsB/vKR5Vhg690CLT4yr1kkQGw5rzk+Qw+EG+8WC8+wJSh/izboaWRx908YEj9TZcgGYuNcaf/yF/ff1B9aqFpT4aQEsk/vXlmuWvOxcfxea0cGB09yx6K/tQpXrP1Qr3K+m8KU3ZaDmz5oLSmK5RWfBc+Go2WPhhCN/md+VXDZQxBPtMA2aenwNebY4/3N3UaW5IOcFMhLeDvic7I+iCxU3dxQ7ccNY7l9Y6CGyIj6/VXs2EOamlXgCNc9iV3AT+naABQtrpeMedPkrhCtNc4O9s9HVaXFQrU5ARCd9z0bzY2ggK0OMhTNuSzbBEpETF8fmb+Ie5tK7VBkPyunJTsiHs1E7CEkj5hYGxUKgh4GuXm7u2MUEHSVdPz4Go4A5nbb00kEA9lERGfo3miAqAYcco3DsKOIh+ZZrfHApJj12G/pzg8P0AY/YoNRFoV+DlcCNsrGejKAEny5JzUgub67c9eYDT4jq+37jtI0a2BUeEYRVFrsXWNcHiDtSK9/GT51lY1TB3REwjOW1Zs47npwdgpFJJ+UjvIMIJG6zdhS878EpARC3ealdgEWkKu4UFZ0qgQdlGr4zLqMa3+4PRYmU9rxuqxk/ibWLIm+L3nrqc4o9lEzyByEDnHeeS5Pvoh14S6/mFbo3d0v68E+0U7mY/84Zoc5e5lh02ySf7rEaU3a0krCFbRAV/jOYI8XK9Ona422h/j7jqq3gp+9SQ69b/bfB1q11f4E+O8d7HypY2K3V5j8b9thP0V+cDZvHiWXY+ZP7QoCs3JLbGW0ANDNuPr+EDyEw1sJNb7emOcJa/HtTwM7h4hZ74M8JIe0Ewo/Da37IZv5lvU8XWdL0WU606LaQdOdh2Zirc4rxiBuNsBLlirQ+RXLcxaLofWOggnkCV9ta6kRTGOPJY3gigEEsFiNVvdniS8BXUV/2/HdvKBGyEr5tRk1q6DyjTv/LCIFkg2TmcWsExHJ68sVQPfpJvc6M2OFPq/SoMvhvwrFcE0g5yUWxA3bRuHpLKc95dRpwbFi7KpTCltvhKAAAFe9DeVe9CevkxR3reMt9W8F7F77gJvw7NrAhCD9NTZncWFmkT0tJOFUkZxEVnBSfHdwAVKUbzYci20yhzC7dyoCdm+NtHygPDwrgGo/4y+NbsD7oXgMZo6FosV2rjZR0Akd7GbvKFg7QlmBs+wSUMKI8maET9Z5ozZ2QYIs/U6cB+N5MLUUL01IB/IXqP1EO/EsKqcnmNAQ93KLI9Fyc0wQWFQzApZLuoJ9lfa8b2evLBdPipe8dhixS6pNpvfrSpZeOnKfLfU6RCb5ozuWJj+SX0Lrjag0TqE+ks/ciJpOHrDj83IqeKeeByiuTh/c6oMQNwxcqb14b5FRHmR+YGXPJWH3LSeMrKo4wdVxB2ZMy5gkdAsyOYoJ9KQffnJG8k7sMiUgcQUfhEGe/Ujj+X2z50eET5KqTMSkVePongNT4Thn5VrnjoJQbkD0G60eltL/UEKvTAYSfVDMg8hQ47JfTfhkoueE60fL1/d9oeKce3uIT9+iGHIsRJjbztOljVY8eHMncF/MadiYyWuB94+cihteW1OwcVj0/3iRzzse/Rz0yvJRdzbgzoCD54nubpcaWfPIyo7H4KEHzD1ZV7e6QYtQ8xBjidlce6NZgwq+VGSD0YlQJs1vfb4LpC1DUrta2qOpMMZK0BVgmTr4y7aYMcZtBfEzJC6nt2AexkIuW7o58bjgPDIv1icqQqMABotFwHZFJQkEzHS3YFGWRhS6SJLVLeaqTwjhbqt22vqJpuwC9K9mRYKKO8SRs5DDiIf6kYoWbeXq0WD/d6MmRqHOmw4WZpgi5db55cVAjUoGKMBgUb8Q8T6FaoaHY2+Jm+Qu8qOwk7VEupumStMCLOa9dBYdIDrsGwGf9XpIMvGWyAcILND1vHBzI9K8c0EH94vtMH7lyl4k7Zv2jEYNJ9OU663IYs0WlK5Qbp5/HNKh1/OZT+J69rCyBl1iOi0SYK8VV6GqSlYIV1lMh2jTul8Ry3XyaEvHew3n32/7zyhcwSSC/W37d/fhSgc+SN072galLQbZgI06chgnYqhSXCpEyQfkQcyEauBrGIA/FAE7Qti3WHX3uen2xGKYDXTrF2VbYXUCwl8JH4/JbT51OGsTAZyX11FBA7JOltOCicb/xEUoyKp3CO+2SNsf9wtDHd7Iw07qtb4t+Z7jGCdkjMPvbi90vPTxVDteZ3dppyXQg+eSYSy/0rXAk+mOPxvW1fpedNEp6/3z001GOEwGhuCV29GdwD2eOwgY2EmxpO2Qju3Fh9hzkf4GCU1TDhZgVULtGyuODtAm71IaKLfdReHMpd+2oWxT1+PBQRM01hWCGzlp3gb+84VYOTsUF1BFudYSbVHwbaa2IbBrmsUdxWnV5e4cyyGEyyDQfPQvOKUl4YhA0NrafS4XtRj+e3KoWU/WdkVfnqTJdiaB/nVBST+4fTopRSMZerSnla2YuvEb0Z2kQsiWvtGM8bCD2E+WKK0gHc35+u2uxxv8gk+McClDnMoOjcihrR9LQgcUjY3UnGjefzQxfWDlBYneWeIaMqOdodyz0s2x0EoinWEYc2z2oDoZBTnj6ya9BxZv9G73CIeDKPV02N2fzev5o9hr94ilVaJAcSIRoEFcDrrFkODaycrS9K1pl3prOz6epd2EKagF9kaMM3vYC2ZCE6oJnK+GdTbCx/owfOChMIIj7rT7K/giSWhASaPk/b6eIzmEUJdVp5lXCm+sWTjaRbG/mpTePX8xeqRm+RbBdBf3ZOobJ5pbIOi1pRJLamoHVV0bHDl32UFPCH77y0xXTE8aMRABXjmH+PLd4SU7P5zQbcoghcQ3ncmL5kvFdsIYLVcXeyXHrxB40AdeYdSVEMufYgUaROR6mxIr2s53dY+HO3lsPH8iqHa3KIJYeTsgtCue8LiAXD/mFCuxBTRjBWomXlKZ2ui4PIuiqZGj+Kwe+eg7tvIN3n7zdFsOZIzdq+LB+nWpwjiP5dPdEZx+qcDiC7WCNRQUxs5lIPfqI+WVxW6YCTSSi8z7rtBsmx/Uey9V5w+gw/y4+p4MHamn4kV47dVEV3Dsoo/OIXNTX3PYsi2PlolpIm/Vhr6NxKyx54Pr8g3gRkJeo+6ZKZBONClEEPuiuspScJfyt5AswI2hNyCCJyaeGKt8vVte6ZCQ9scvWNq4rf11qh69IIp03vA3NfyfO4mA1VhvR0b1V/MaRIpm8s1tKL+7o95potODT5uEHTHkPOY+faco6su2WY3z0YiHtIFsTmfbcmyGTLkZU6alRiy5EqlrRDYokPp2lt3tJb9w7gDmqRTjlXF1AvkkN+WXDyZ/KNGORTHhbrXFZgFZCIe4qbBEWjnBEpPDXOK8T+NuNOa3VqDzNVWUaTonqT6xAQlQEPEBJDem2UR9VK1G+PBAGqn9aJf1/UDJy6maWndETqxAbV2JVG30MM8HDPJs4hLXsQ3tOZbchFmlQ0rVMWN77DyyQfsJwWaAk3SBiB5fvD2TaDVCm2A3EGFxidsz/XIfOIzw/O4IP+hUHnshnmZxSXKV9qV4pcdPWXkAj0tqR6KgUsiZc6vdoULm7WjCHSqIVOZ4oXBVT4VgNDr69H0DBwM7kI6xo2i9RqfuVrXppUU9SQnET2+FmU3TGr0pfc1KIwVyR2AvhIRkQzd2lR+YYPZ2HeYe7qw0gjLJqSSppufKcK6lC1zhjU9SQERrRSzsZ0d817x+Z/7T+1WB5Jan9IRIkwejzGkcc8tSQMKP4DPP8ZjpaPvrTzfJjIFvnvKSPZHvuS8la0S5YbAhKzR1H9mILs5L2JoWUjlW10P1yX5lGl7WpqnRyr4lciC0huT6TZ1pSQmOIMJPZ1dOY0MBjTgyo1UJQBjWcS2b8rXt8o/lJB0gYimFBGQYWOqjzNNDMZ9ndsTa2YVKrM27GtRBTBPQ5gUY7uXujpYF8Xmkl8F7rQlKm+BgM+LolxB38p4yLqs4OJX88p/aaZ4ow1JN0ApceYkuxC+TCbdfeojT3TK7RFT8HBqY3nQzemAdQm0OKWjfdZBhICuD6pQ5aVpUSUXYV7TTnnUXdd2kKNVppHzjqDABs6FisRDS0WjTQGaxSjK8R4zac34Jy1qSszR/lSnVcu4nimVyaswdvbsWGBOVSGhdsCXykZYn8yI0X9ppNnNvk3BLMpSzI9g48EQxMpeyDkLhj0K5nrls722G52EMy33+9FAnIuuXAOGIYMIEdeJzVIreiCOY9lShJ4avoYDUTFHrX6azXSNK8A7uVh+WGgvf9R94DezKlUfIvmgv5L5HzQkJfNsbg/vK5dDbtkXJ9iQ5u1JYY7bmYtJhx5l1y2d2dwoX4d4Pp63Xf1KEeAFQF+sY9S2seF5uTp8mNFRuH0RMu+F+7sYJhqBvW2hRABqiWVdS3/vXosyoRlIWucAcFZ7PPpLL9cqLEVirHT0lqJU9WKztgB4dHg0eYlPd1vk0wMXth5WMvzitgdoTYD+tCAS96wCbKAcBUsHjpWm5qbIdG8XSA5pTaUp0qauCLWgUSWcLokQwJ68TH2XM210kIJhSJVu+/z/XblIuovJDsFF9BhRqt4IbhitqSVDyLIKFfNG/4XmZTEdA3h4xgHc7A5pkV34D9vkMpfQQQ6HSYFa5D4EA9mI4OALkTn+efPtBSwwiW1LXFEDBTizN1EI3lfUYp5phVIv5Jx5C+6AIwsMrQSa574w5Tz4ery520gf4c+m+XlsNy5smjdpB6wTpkeor10bO69TX1p1gM8aUjJOsYwxirtcZ3XyoOlK8mk2Yn57BrrC42CURDNS5SbL2kgXHGgfbrfF9/yVY29nvUriUzdm6FQ7c3z8VfP8Ym9Bm+E7R+IBf5DKWc89brqqv6dOW5lLtYdjBmYaXFaScoXpxs2mI7tbQuMf6jRfV5OpEwVL+O6eFsNXW7VPN8MZ/V3TKtmsK/ImaxYSiYm+HDhR6ftEvSSSL+YvCyHx5w91WvvCvL/DGmhhzLMwvbjf+o2f4EFGfvjBsv0z3sjise700KfGBmh0O2FwGgPr5a08+AHon48KJKVBhOGtP/Gwn6oxZr5tExdLsaoDcytiAtuHlr8ALdTJTkLaOwyqDyP8deFxMmA45pND0REwWPm+iEYNgGqPxQi+rIvo9ZV8VPLHBreIlsWSvfUzGo5gw0kjV5fkQDAgGLYdAeWXAPIzqCqq10bKcCWJEs5Bek10iAmPNjJcoS9WfQJpMVcqry+t7ZZFzvAtYKQA3BJKfxU4WQx0LgBx7oh57sjVwo17C90K37uLB4xjgYhBuGv6CkvfG5qJO+KhglNcdQPDRERM0/j11O72nf3kjTWwglTH4N5LRPsZT23V2c5zCr/biEpkv12GaCzaSF2/hYkwwBc754ZcYBWGcu48SKFM9iahNATofaRiYf6WDetIrJRZ7QbQVfQx1yMWiOI/Iz7PPhAgKISntYVaiZosvj6RpSp5a+LPJaCnjoar90ohUaMEA6fmQaQgFkZWQE1RGKW2tdyR25SoSzR1WCOBpCNj8J16PYqaV+jYJb5lVgrMtdLHAjxT50aIkF+cymhwcWkH5yvgPk3JQ1LZ0l8QxueDmoYibv8J/M+gyDQrfxuou06qW0ZtWFHAi2P1hJdJUuwAAlYJ+3xG2AHNWhQp5am4t5vRUNEtur4hHqnMp3G2B/43fuo8KujWimIlheSGfaNnPgHfC+b5+L45Yjj4GToFWBD+90Q8Bl2N17lC1xy3S8QlAezIQrEMlDI4/5Yog2b+KxWGoZBHp792AD1un7GsjMfMEFdt82wUTLR15jUvA95U0YyEbGdFg8OpVQa0kz4cnloUZt6VbCC8IQBY8fNhzfiIJqUb7I3LMTvzmVKqczVGM8HZLVnppuSqe1rEb5+85Z8kFIatj9Y5iZgbBLA7DYqu0zKKAKkdgI61O+XaOfaufr5v4EXK4il4mj01/mD4BoTbRdNaeUyoEILRzEwILrBgJs6YhVtrz7oy0XG0AHpLWTgm08NO5j2nrguG3fEnLJLPPsa6Mg2bsrst9MA43H2nEaAkXXeuSpKMiQesNBrn+0w4RCuSqr6JrxW04GlmDure7Jk88l3YS2L0iX+rT8l4QlbUy6Bg7tUyldmdTZX+FOIFF7t9VwT89N6eYvM87qXKJ6uspJi92/R50YyCbbTWd/yHzCaTMgpLYnDHjEgtFvcHddJ5ilaoDdmG6t43fCgBebTFIuCRhj2mcAvTKQWYb8EVpWydL4gDWilqrgnnlCkNQN1jmVsFNdpG3vkjYX13dnIElE6vjepEym+KAHGB18Mocm0EGD/i4OZ5lwhusBLYC//a6yRW+W8TjUbLRiWVmcrOqUc9IZjiXJUgI7lclKZRVrrbz5YauiyTz1eaUHQ4AAAVa9yw1/OLf9lZzcpYGgJ8K3RygfS6tBMnrG9/DNsqhEt8f7fFS17jQbLvWx7/PgyWm/YtJ6AvE63PYrHjCtBF4fIHsbXKMtaAHG724t5Of2jrzLGLUirKZI7GsLvQw5tm0AhNmPegwVAsFtuUxUq/jnXJjIYNkhum64qp8GiSm3/SVJGbK6yKYkvZ2Ji9ptJ8uhqUvp2p0pYwAAAmFAZOy07sSMp4z4MrV088cehuOx7rC+cyepka523jzmG1cnhf576rcsV11vLOOZpezTzeHS5yh6kZNngaQJfqiHAdz99GG/jXsD87vNK9jVLCEx/1w9cuGfT+M1BukniDKMWPBOZPpr6Uv1QspA78KTerOBU6JE6pZB+HYXP/BSs92jG3PbxPhw/wY2gf9PRmhgabv/Q/Y30QrikPfFarD6yR/56Dacd+tK/aqrQPWFWHxrtcKICKb5PeDtX3eY3/xMSHS4bXFGWfVJf/SK/1xtAVQXy7FbxkOir79BCDPfv5nCd55+ircDmeolpXD8MDIsivtNoASEUYnDK8cH25wXyaRT+a2WNqFYAjzn8q6uvPLDqttWa3Ieal6GVOBILqobG3ac2yz2MFbtsVenzpQoLYpV2U7S4UxXhQ54LgHT8VOPu3rysc7y52rWXNWYwGOhIF6LcDoIIG0HX+byatmhumb1ZQEgCoAcfGRWEFv+kC4rohLe8VFumIRJ68rfApChdFHO1kY5szzVNeO9WJgRTM1BLwH6gqyo2/nX61D+QmR1rWmNnaEgTR7JLhLJ2BqOCwaR+W+ATGBvCaVxxcDPgmdYHrPop9b28XxL6XeMUYboa2IVtsM+1Xd95WboiyPDx7zoH/ce8wvkITwAw6T9YKe+t5jFgpbGh+lqDVosZgbTuiiYzFDLyh43LGxlq+eYG4HZcmDFCJANMp4akjK7tTZ1AP70CqcdrR1cKX85TnGMr0MERR9bWmDwY5ORRD2A1nwl6NvwaFbL8n5TW/k8WevnKhynWnIijN5JAW2PcQ3WE6C7GGMHPart6Ft3FY09ST+dAw7Ktivf7qlraD+9Uk92Oh7+GBuOYQTHspd+IPBqw24tjnqBu1UIFpzPAkDZBTv32jLvChbKdYaebwpfSATAOA3PBekeQ6vwW4hBnpFcHIr/3dz019m+xhxciLqrw89poo2II/rHNVOVDEdTGRDQqWZWdqmWc+ZhBNn2jaWOozp99OB8Gx3Sc64PNlPXZJNc8vrN/9PzFZdNvRYGWvYkiy+UraYk+/rkWHEi/nm1jopL1GkVVRxOB542l6MNxMOhdnD0ylaYZ+zZOnG69CcPbxJCt/UyMVkZoDe9eSMvOc1qqBRByMwCCXO1vRbEYuDN2lICV9Mmd30W6zjJvHORZCpBZ6oEpTfo9aDpqk7rhWmTz6peStMruStCaF74k2G04aD7ZDrhO9sazR4jXVzkwkINF8cTBOc33sMkXbRP7Cmx2BENr2lIWKSm9YxehUOANz/cAppB6j8JHemlPARudUtoiasvslgr1keuF7fgCWuO0m5uMAgQtQwUdCsI0V1vAXuXyFSfCBAvmnMYsODaRaSByKu7W5vCBBbWlGzbnxnTr+8aLKUPMW0r/clMXdfEIlFOOfxuRdMIBnwwzQFcBFVfxtEyqpWn2gObyvxAxxz+zrujQdvLPDDcn+3aWzS721Z+mwT0DW9CBRseFzk11nmVU/y3A0EXYqGglFXW0Ei3jhBXqp3FuG95Ws2Vz1BZsjkhRKdvL+w/dOp/ytRr+/4yg9LFrUl8fstnskZ0VVv0FIJoHBGnD5LUmhKnedX2piCVXigshaA++d7hoTzClSOcmc+0BcZ4NmAzKUAUrqODTU+BoQPpxUC7aADQCGDcQ9TX5KCcGBlT+NE2zr6n3sWoBGHAyWT0Xr37jeFDQOKF/ISGREGci2Ls7ctWhN9n5Ne4qVUd90+u3G1YmMc8VlVXDKuU2kA+Q/VjdOolISxthS3nOuamlup2A3RpK+gd7CHNlcmN4+hInCTusdW6hn9lVeHXPBSt/R69tKK61x8hWfw2+BpHMQQ4+6GJpcktZjt0q9Lzt90ZiFDrFrDhjU15Kdeaz6hVdg8hu0HFLnyN8XdNkN8LL/y29yZCnKpwXVeVsEHK33Oq5o78n+8SQB+5A7NkB6mrf2EXilk9x4M28f6l3cr5KRCPH2ih7EVX8ky0DR53Zr5sJ+3pa+xnbxgA2WAAA==" alt="Logo Pasar Butur">
     <div class="brand"><b>Pasar Butur</b><small>Ereke · Buton Utara · aplikasi bisa dibuka 24 jam</small></div>
-    <span class="demo-pill">DEMO v18</span>
+    <span class="demo-pill">DEMO v19</span>
     <button class="icon-btn" id="bellBtn" type="button" aria-label="Buka notifikasi">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
       <span class="cart-count" id="bellCount">12</span></button>
@@ -775,10 +815,30 @@ button.lbl-kecil,button.perisai,button.label-promo{cursor:pointer;font-family:in
     <span class="ad-go" aria-hidden="true">›</span>
   </button>
 
+  <section class="iklan-geser" id="iklanGeser" aria-roledescription="carousel" aria-label="Iklan gambar toko, bisa digeser kiri dan kanan">
+    <div class="iklan-head">
+      <div><h2>🖼️ Iklan Toko di Sekitar Kita</h2>
+      <p>Gambar iklan toko yang sedang promosi. Geser kiri–kanan, atau tunggu — gambarnya bergeser sendiri bergilir. Tap gambarnya untuk masuk ke lapak toko itu.</p></div>
+      <button class="iklan-pasang" type="button" data-sub-link="iklan-gambar">📣 Punya toko? Pasang Iklan Gambar ›</button>
+    </div>
+    <div class="iklan-track" id="iklanTrack" tabindex="0" aria-label="Daftar iklan gambar toko">
+      <button class="iklan-slide" type="button" data-profil="9"><span class="iklan-tag">IKLAN</span><span class="iklan-isi"><span class="iklan-jenis">🏪 Toko baru buka</span><span class="iklan-judul">Baru buka di Ereke!</span><span class="iklan-teks">Toko Peralatan Ereke — bola lampu, kabel, alat tukang.</span><span class="iklan-bawah"><span class="iklan-harga">Bola lampu LED mulai Rp18.000</span><span class="iklan-cta">Lihat Lapak ›</span></span></span></button>
+      <button class="iklan-slide" type="button" data-profil="1"><span class="iklan-tag">IKLAN</span><span class="iklan-isi"><span class="iklan-jenis">🍧 Promo menu</span><span class="iklan-judul">Beli 2 gratis 1</span><span class="iklan-teks">Es Cendol Ibu Sari — gula aren asli, santan segar.</span><span class="iklan-bawah"><span class="iklan-harga">Rp5.000 / gelas</span><span class="iklan-cta">Lihat Lapak ›</span></span></span></button>
+      <button class="iklan-slide" type="button" data-profil="15"><span class="iklan-tag">IKLAN</span><span class="iklan-isi"><span class="iklan-jenis">🎨 Jasa desain &amp; website</span><span class="iklan-judul">CJ Kreasi — semua beres di satu tempat</span><span class="iklan-teks">Jasa CV, desain poster &amp; brosur, sampai website.</span><span class="iklan-bawah"><span class="iklan-harga">CV mulai Rp50.000</span><span class="iklan-cta">Lihat Lapak ›</span></span></span></button>
+    </div>
+    <div class="iklan-nav">
+      <button class="iklan-arrow" type="button" id="iklanPrev" aria-label="Iklan sebelumnya">‹</button>
+      <span class="iklan-dots" id="iklanDots" role="group" aria-label="Pilih iklan"></span>
+      <button class="iklan-arrow" type="button" id="iklanNext" aria-label="Iklan berikutnya">›</button>
+    </div>
+    <p class="iklan-note">Tiap gambar bertanda <b>IKLAN</b> yang jelas — ini iklan berbayar toko, beda dari pengumuman <b>RESMI</b> Pasar Butur dan beda dari lapak biasa. Kalau yang mengiklankan banyak, gambarnya <b>tampil bergilir, tidak menumpuk</b>.</p>
+  </section>
+
   <p class="badge-legend" id="badgeLegend"><b>Arti tanda di lapak:</b>
     <span class="bl-item">🛡️ <b>Sudah Diperiksa</b> = lapak asli diperiksa admin, gratis.</span>
     <span class="bl-item"><span class="bluecheck" aria-hidden="true">✓</span> <b>PROMOSI</b> = bayar supaya tampil di depan, bukan jaminan lebih terpercaya.</span>
     <span class="bl-item">🛡️ <b>RESMI</b> = akun Pasar Butur.</span>
+    <span class="bl-item">🖼️ <b>IKLAN</b> = gambar iklan berbayar toko di spanduk geser beranda, tap masuk ke lapaknya.</span>
     <span class="bl-item">⭐ Angka bintang dan ulasan bertanda <b>SIMULASI — belum ada transaksi asli</b> — ulasan asli hanya dari pesanan selesai.</span>
   </p>
 
@@ -1225,7 +1285,8 @@ var LAPAK = [
  {id:11,pb:"PB-OJK-00045",cat:"ojek",art:"ojek",name:"Ojek Ereke — Bang Rian",user:"ojek.bang.rian",menu:"Antar makanan & antar-jemput",price:5000,old:0,promo:"",loc:"Pangkalan Pasar Ereke",patokan:"Pangkalan Pasar Ereke, dekat pintu pasar",desa:"Bangkudu (Ereke)",kec:"Kulisusu",distM:550,statusKey:"buka",statusNote:"Siap di Pangkalan Pasar",jam:"06.00–21.00",updated:"07.35",joined:"Jan 2026",followers:860,rating:4.8,reviews:120,orderSelesai:132,dibatalkanOjek:2,verified:true,premium:true,color:"#C2501E"},
  {id:12,pb:"PB-OJK-00048",cat:"ojek",art:"ojek2",name:"Ojek Loji — Bang Fajar",user:"ojek.bang.fajar",menu:"Antar-jemput & kirim barang",price:7000,old:0,promo:"",loc:"Loji Pantai – Ereke",patokan:"Loji Pantai, dekat balai desa",desa:"Loji (Loji Pantai)",kec:"Kulisusu",distM:2000,statusKey:"segera",statusNote:"Sedang antar dari Loji Pantai, segera kembali",jam:"06.00–20.00",updated:"07.25",joined:"Feb 2026",followers:390,rating:4.7,reviews:48,orderSelesai:54,dibatalkanOjek:2,verified:true,premium:false,color:"#176B45"},
  {id:13,pb:"PB-LPK-00135",cat:"sembako",art:"beras",name:"Sembako Ibu Mina",user:"sembako.ibu.mina",menu:"Beras 5 kg",price:72000,old:0,promo:"",loc:"Pinggir jalan Ereke",patokan:"Pinggir jalan Ereke, samping warung kopi",desa:"Bangkudu (Ereke)",kec:"Kulisusu",distM:1300,statusKey:"tutup",statusNote:"Hujan",statusNext:"Besok insyaAllah jualan",jam:"07.00–21.00",updated:"06.30",joined:"Apr 2026",followers:260,rating:4.7,reviews:31,verified:true,premium:false,color:"#8A6D1F"},
- {id:14,pb:"PB-LPK-00136",cat:"toko-jasa",art:"alat",name:"Bengkel & Toko Pak Anto",user:"bengkel.pak.anto",menu:"Tambal ban",price:15000,old:0,promo:"",loc:"Persimpangan Ereke",patokan:"Persimpangan Ereke, dekat pangkalan ojek",desa:"Bonegunu",kec:"Bonegunu",distM:6500,statusKey:"belum",statusNote:"Penjual belum memberi kabar hari ini",jam:"08.00–17.00",updated:"kemarin 17.10",joined:"Jun 2026",followers:150,rating:4.6,reviews:14,verified:true,premium:false,color:"#455A64"}
+ {id:14,pb:"PB-LPK-00136",cat:"toko-jasa",art:"alat",name:"Bengkel & Toko Pak Anto",user:"bengkel.pak.anto",menu:"Tambal ban",price:15000,old:0,promo:"",loc:"Persimpangan Ereke",patokan:"Persimpangan Ereke, dekat pangkalan ojek",desa:"Bonegunu",kec:"Bonegunu",distM:6500,statusKey:"belum",statusNote:"Penjual belum memberi kabar hari ini",jam:"08.00–17.00",updated:"kemarin 17.10",joined:"Jun 2026",followers:150,rating:4.6,reviews:14,verified:true,premium:false,color:"#455A64"},
+ {id:15,pb:"PB-LPK-00138",cat:"toko-jasa",art:"cj",name:"CJ Kreasi",user:"cj.kreasi",menu:"Jasa CV, desain & website",price:50000,old:0,promo:"CV mulai Rp50.000",loc:"Online — Sulawesi Tenggara",patokan:"Layanan online, pesan lewat WA — melayani seluruh Indonesia",desa:"Bangkudu (Ereke)",kec:"Kulisusu",distM:1000,statusKey:"buka",statusNote:"Siap terima pesanan CV, desain, dan website",jam:"08.00–22.00",updated:"08.00",joined:"Des 2026",followers:320,rating:4.9,reviews:23,verified:true,premium:false,color:"#7A4D00"}
 ];
 
 /* Barang: [nama, harga, stok ada?, kelompok, sering dicari (0–100), unggulan/foto?] */
@@ -1311,6 +1372,16 @@ var LAPAK_PRODUCTS = {
   ["Kampas rem motor",30000,false,"Sparepart",64],
   ["Rantai motor",90000,true,"Sparepart Lainnya",60],
   ["Aki motor",220000,true,"Sparepart Lainnya",58]
+ ] ,
+ 15:[ /* CJ Kreasi — jasa CV, desain & website */
+  ["Jasa CV",50000,true,"CV & Surat Lamaran",100,true],
+  ["CV + Surat Lamaran",75000,true,"CV & Surat Lamaran",92],
+  ["Paket Lengkap CV",100000,true,"CV & Surat Lamaran",88],
+  ["Poster / Spanduk Iklan",25000,true,"Desain",95,true],
+  ["Brosur",50000,true,"Desain",84],
+  ["Katalog Produk",199000,true,"Desain",76],
+  ["Website Landing Page",300000,true,"Website",90,true],
+  ["Website Company Profile",600000,true,"Website",82]
  ]
 };
 
@@ -1339,8 +1410,112 @@ var PAKET = [
  {bulan:12,harga:276000,label:"12 Bulan",catatan:"Hemat Rp84.000",best:false}
 ];
 
+
+/* Spanduk iklan gambar toko di beranda: contoh iklan yang sedang tampil.
+   Tiap gambar bertanda IKLAN, tap masuk ke lapak toko itu.
+   Banyak pengiklan = tampil bergilir (geser + bergeser sendiri), tidak menumpuk. */
+var IKLAN_GESER = [
+ {lapakId:9, jenis:"🏪 Toko baru buka", judul:"Baru buka di Ereke!",
+  teks:"Toko Peralatan Ereke — bola lampu, kabel, sampai alat tukang. Harga tertulis jelas.",
+  harga:"Bola lampu LED mulai Rp18.000", durasi:"Contoh tampil 1 minggu"},
+ {lapakId:1, jenis:"🍧 Promo menu", judul:"Beli 2 gratis 1",
+  teks:"Es Cendol Ibu Sari — gula aren asli, santan segar, depan masjid Ereke.",
+  harga:"Rp5.000 / gelas", durasi:"Contoh tampil 1 hari"},
+ {lapakId:15, jenis:"🎨 Jasa desain & website", judul:"CJ Kreasi — semua beres di satu tempat",
+  teks:"Jasa CV, desain poster & brosur, sampai website. Pesan dari HP lewat WA.",
+  harga:"CV mulai Rp50.000", durasi:"Contoh tampil 1 minggu"}
+];
+var iklanIdx=0, iklanPauseUntil=0, iklanHover=false, iklanTimerJalan=false;
+function iklanSlideHTML(ik,i){
+  var l=lapakById(ik.lapakId); if(!l) return "";
+  return '<button class="iklan-slide" type="button" data-profil="'+l.id+'" data-iklan-idx="'+i+'"'
+    +' aria-label="IKLAN: '+esc(ik.judul)+' — '+esc(l.name)+'. Tekan untuk masuk ke lapak '+esc(l.name)+'">'
+    +'<span class="iklan-tag">IKLAN</span><span class="iklan-durasi">'+esc(ik.durasi)+'</span>'
+    +'<span class="iklan-art" aria-hidden="true">'+artSVG(l.art)+'</span>'
+    +'<span class="iklan-isi"><span class="iklan-jenis">'+esc(ik.jenis)+' · '+esc(l.name)+'</span>'
+    +'<span class="iklan-judul">'+esc(ik.judul)+'</span>'
+    +'<span class="iklan-teks">'+esc(ik.teks)+'</span>'
+    +'<span class="iklan-bawah"><span class="iklan-harga">'+esc(ik.harga)+'</span>'
+    +'<span class="iklan-cta">Lihat Lapak ›</span></span></span></button>';
+}
+function iklanKe(i,halus){
+  var track=$("iklanTrack"); if(!track) return;
+  var slides=track.querySelectorAll(".iklan-slide"); if(!slides.length) return;
+  iklanIdx=((i%slides.length)+slides.length)%slides.length;
+  var target=slides[iklanIdx];
+  track.scrollTo({left:Math.max(0,target.offsetLeft-track.offsetLeft-2),behavior:halus===false?"auto":"smooth"});
+  iklanDotsSync();
+}
+function iklanDotsSync(){
+  var dots=$("iklanDots"); if(!dots) return;
+  dots.querySelectorAll(".iklan-dot").forEach(function(d,i){
+    d.classList.toggle("aktif",i===iklanIdx);
+    d.setAttribute("aria-current",i===iklanIdx?"true":"false");
+  });
+}
+function renderIklanGeser(){
+  var track=$("iklanTrack"), dots=$("iklanDots");
+  if(!track||!dots) return;
+  track.innerHTML=IKLAN_GESER.map(iklanSlideHTML).join("");
+  dots.innerHTML=IKLAN_GESER.map(function(ik,i){
+    var l=lapakById(ik.lapakId);
+    return '<button class="iklan-dot'+(i===0?" aktif":"")+'" type="button" data-iklan-dot="'+i+'" aria-label="Lihat iklan '+(i+1)+': '+esc(l?l.name:"")+'"></button>';
+  }).join("");
+  dots.querySelectorAll("[data-iklan-dot]").forEach(function(d){
+    d.addEventListener("click",function(){
+      iklanPauseUntil=Date.now()+9000;
+      iklanKe(+d.getAttribute("data-iklan-dot"));
+    });
+  });
+  var prev=$("iklanPrev"), next=$("iklanNext");
+  if(prev) prev.addEventListener("click",function(){ iklanPauseUntil=Date.now()+9000; iklanKe(iklanIdx-1); });
+  if(next) next.addEventListener("click",function(){ iklanPauseUntil=Date.now()+9000; iklanKe(iklanIdx+1); });
+  /* geser manual: titik mengikuti gambar yang sedang tampil */
+  var scrollTick=false;
+  track.addEventListener("scroll",function(){
+    if(scrollTick) return; scrollTick=true;
+    requestAnimationFrame(function(){
+      scrollTick=false;
+      var slides=track.querySelectorAll(".iklan-slide"), best=0, bestJarak=1e9;
+      slides.forEach(function(sl,i){
+        var jarak=Math.abs((sl.offsetLeft-track.offsetLeft-2)-track.scrollLeft);
+        if(jarak<bestJarak){ bestJarak=jarak; best=i; }
+      });
+      if(best!==iklanIdx){ iklanIdx=best; iklanDotsSync(); }
+    });
+  },{passive:true});
+  /* berhenti bergeser sendiri saat disentuh / diarahkan / difokuskan */
+  ["pointerdown","touchstart","wheel"].forEach(function(ev){
+    track.addEventListener(ev,function(){ iklanPauseUntil=Date.now()+9000; },{passive:true});
+  });
+  var box=$("iklanGeser");
+  if(box){
+    box.addEventListener("mouseenter",function(){ iklanHover=true; });
+    box.addEventListener("mouseleave",function(){ iklanHover=false; });
+    box.addEventListener("focusin",function(){ iklanHover=true; });
+    box.addEventListener("focusout",function(){ iklanHover=false; });
+  }
+  /* bergeser sendiri bergilir tiap 4,5 detik — hanya di beranda, layar terlihat,
+     dan tidak untuk yang memilih gerakan dikurangi */
+  var kurangiGerak=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!kurangiGerak && IKLAN_GESER.length>1 && !iklanTimerJalan){
+    iklanTimerJalan=true;
+    setInterval(function(){
+      if(document.hidden || iklanHover || Date.now()<iklanPauseUntil) return;
+      var beranda=$("page-beranda");
+      if(!beranda || !beranda.classList.contains("active")) return;
+      var b=$("iklanGeser");
+      if(!b || b.hidden) return;
+      var r=b.getBoundingClientRect();
+      if(r.bottom<0 || r.top>window.innerHeight) return; /* di luar layar: jangan jalan */
+      iklanKe(iklanIdx+1);
+    },4500);
+  }
+  iklanDotsSync();
+}
+
 function artSVG(kind){
-  var sky = {cendol:"#dff2e4",nasi:"#fff1d6",gorengan:"#ffe7de",ikanbakar:"#fdebd2",ikan:"#d9eef7",udang:"#ffe3e3",sayur:"#e2f4da",buah:"#fff3cf",alat:"#e6e9f5",dapur:"#f3e8f7",ojek:"#dff2e4",ojek2:"#fff1d6",kopi:"#f1e4d3",beras:"#fff3cf"}[kind] || "#dff2e4";
+  var sky = {cendol:"#dff2e4",nasi:"#fff1d6",gorengan:"#ffe7de",ikanbakar:"#fdebd2",ikan:"#d9eef7",udang:"#ffe3e3",sayur:"#e2f4da",buah:"#fff3cf",alat:"#e6e9f5",dapur:"#f3e8f7",ojek:"#dff2e4",ojek2:"#fff1d6",kopi:"#f1e4d3",beras:"#fff3cf",cj:"#fff3d1"}[kind] || "#dff2e4";
   var inner = "";
   if(kind==="cendol"){
     inner = '<rect x="150" y="52" width="100" height="150" rx="14" fill="#ffffff" opacity=".75"/>'
@@ -1416,6 +1591,17 @@ function artSVG(kind){
       + '<rect x="102" y="120" width="116" height="16" rx="8" fill="#607d8b"/><circle cx="160" cy="110" r="11" fill="#263238"/>'
       + '<path d="M236 202 a52 30 0 0 0 104 0 z" fill="#5b8fb9"/><rect x="330" y="188" width="44" height="13" rx="6" fill="#3f6f96"/>'
       + '<path d="M140 92 q8 -15 0 -28 M186 92 q8 -15 0 -28" stroke="#c9d6cc" stroke-width="8" fill="none" stroke-linecap="round"/>';
+  } else if(kind==="cj"){
+    inner = '<rect x="86" y="62" width="228" height="148" rx="16" fill="#1F2A24"/>'
+      + '<rect x="100" y="76" width="200" height="120" rx="8" fill="#FFFDF4"/>'
+      + '<rect x="118" y="94" width="86" height="15" rx="7" fill="#14663F"/>'
+      + '<rect x="118" y="120" width="132" height="10" rx="5" fill="#D8D2BC"/>'
+      + '<rect x="118" y="138" width="112" height="10" rx="5" fill="#D8D2BC"/>'
+      + '<rect x="118" y="162" width="74" height="22" rx="11" fill="#D98A1F"/>'
+      + '<circle cx="262" cy="106" r="21" fill="#E8C547"/><path d="M252 106 l7 7 l14 -15" stroke="#7A4D00" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<path d="M66 228 h268 l-18 18 H84 z" fill="#455A64"/>'
+      + '<circle cx="70" cy="86" r="24" fill="#14663F"/><path d="M60 86 h20 M70 76 v20" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'
+      + '<path d="M330 150 l14 -34 18 8 -12 34 z" fill="#e4572e"/><path d="M344 116 l6 -16 12 6 -8 14z" fill="#263238"/>';
   } else if(kind==="kopi"){
     inner = '<ellipse cx="200" cy="208" rx="104" ry="18" fill="#ffffff"/>'
       + '<path d="M128 118 h144 l-14 76 a16 16 0 0 1 -16 13 h-84 a16 16 0 0 1 -16 -13 z" fill="#ffffff"/>'
@@ -1977,8 +2163,9 @@ function renderIdHasil(){
 }
 function renderJualanIsi(){
   renderIdHasil();
-  var ad=$("adStrip"), bl=$("badgeLegend");
+  var ad=$("adStrip"), bl=$("badgeLegend"), ig=$("iklanGeser");
   if(ad) ad.hidden=!!query; /* iklan tidak mengganggu hasil pencarian */
+  if(ig) ig.hidden=!!query;
   if(bl) bl.hidden=!!query;
   renderBarang();
   var list=jualanList();
@@ -3456,6 +3643,7 @@ function renderAkun(){
       +menuItem("🔔","Lapak yang Diikuti","Dikabari kalau buka atau ada promo","diikuti")
       +(penjual
         ? menuItem("💳","Paket Promosi — Rp30.000/bulan","Pilihan tambahan untuk penjual & ojek. "+sisaPromosiText(),"paket")
+          +menuItem("🖼️","Pasang Iklan Gambar","Foto tokomu tampil bergilir di beranda, bertanda IKLAN. Per hari atau per minggu","iklan-gambar")
         : menuItem("🏪","Daftar Jualan — Gratis","Cukup 6 isian. Promosi hanya tambahan, bukan syarat","daftar-jualan"))
       +menuItem("🔔","Notifikasi","Pendaftaran, promosi, pesanan, pengumuman resmi","notifikasi")
       +menuItem("⚙️","Pengaturan","Nama, nomor WA, notifikasi, privasi","pengaturan")
@@ -3500,6 +3688,7 @@ function openSub(key){
   if(key==="terakhir") return subTerakhir();
   if(key==="diikuti") return subDiikuti();
   if(key==="paket") return subPaket();
+  if(key==="iklan-gambar") return subIklanGambar();
   if(key==="bantuan") return subBantuan();
   if(key==="kabar"){ go("kabar"); return; }
   if(key==="resmi") return subResmi();
@@ -4515,7 +4704,7 @@ function subPaket(){
       +'<button class="btn '+(p.best?"btn-oranye":"btn-lembut")+' btn-penuh" type="button" data-paket="'+i+'">Contoh Bayar '+p.label+'</button></div>';
   }).join("");
   var penjual=(user&&user.roles.jualan)||pendingRoles.jualan||(user&&user.roles.ojek)||pendingRoles.ojek;
-  setSub("Paket Promosi Penjual","Untuk penjual dan ojek. Di beranda hanya ada satu baris iklan berjalan berlabel IKLAN yang membuka halaman ini — harga jelas, manfaat jelas, tanpa janji laris.",
+  setSub("Paket Promosi Penjual","Untuk penjual dan ojek. Di beranda ada baris iklan berjalan dan spanduk iklan gambar toko yang bisa digeser, semuanya bertanda IKLAN — harga jelas, manfaat jelas, tanpa janji laris.",
     '<div class="panel"><h3 style="font-size:19px">Status paketmu sekarang</h3>'
     +'<div class="stat-rows"><div class="row"><span>Paket</span><b>'+promosiStatusText()+'</b></div>'
     +'<div class="row"><span>Sisa masa promosi</span><b>'+sisaPromosiText()+'</b></div></div>'
@@ -4533,6 +4722,9 @@ function subPaket(){
     +'<li>Label <b>PROMOSI</b> + centang biru '+blueCheck()+'</li>'
     +'<li>3 produk unggulan ditonjolkan</li><li>Laporan pengunjung mingguan + saran</li></ul></div>'
     +'</div>'
+    +'<div class="panel" style="margin-top:14px"><h3 style="font-size:19px">🖼️ Mau foto tokomu tampil di beranda?</h3>'
+    +'<p class="hint" style="font-size:15.5px">Selain paket promosi bulanan, ada <b>Iklan Gambar</b>: foto lapak atau menumu dibuatkan gambar iklannya oleh admin, tampil <b>bergilir dan bisa digeser</b> di beranda bertanda <b>IKLAN</b>, tap langsung masuk ke lapakmu. Bisa <b>per hari</b> atau <b>per minggu</b> — cocok untuk toko baru buka atau promo menu.</p>'
+    +'<button class="btn btn-oranye btn-penuh" type="button" data-sub-link="iklan-gambar" style="margin-top:12px">Pasang Iklan Gambar</button></div>'
     +'<div class="warn-box"><b>Gratis tetap bisa jualan.</b> Promosi Rp30.000/bulan hanya pilihan tambahan supaya daganganmu lebih terlihat — <b>bukan syarat</b> untuk jualan, bukan jaminan laris, dan bisa berhenti kapan saja kembali ke gratis.</div>'
     +'<div class="panel" style="margin-top:14px"><h3 style="font-size:19px">Manfaat promosi, lengkapnya</h3>'
     +'<ul class="check-list">'
@@ -4620,6 +4812,99 @@ function subPaket(){
         toast("Ini simulasi — promosi berbayar belum bisa dibayar. Coba gratis 7 hari dulu.");
       });
     });
+  });
+}
+
+
+/* ---------- menu penjual: pasang iklan gambar ---------- */
+var IKLAN_DURASI = [
+ {label:"1 Hari", harga:5000, catatan:"Buat promo menu hari ini atau pengumuman singkat"},
+ {label:"1 Minggu", harga:25000, catatan:"Buat toko baru buka — seminggu tampil bergilir di beranda"}
+];
+function subIklanGambar(){
+  var durasiIdx=1;
+  var durasiCards=IKLAN_DURASI.map(function(d,i){
+    return '<button type="button" data-iklan-durasi="'+i+'" class="'+(i===durasiIdx?"picked":"")+'" aria-pressed="'+(i===durasiIdx)+'">'
+      +'<b>🖼️ Tampil '+d.label+'</b><span class="amt">'+rp(d.harga)+'</span>'
+      +'<small>Harga contoh, belum final. '+d.catatan+'.</small></button>';
+  }).join("");
+  setSub("Pasang Iklan Gambar","Untuk penjual: foto tokomu tampil di beranda sebagai gambar iklan yang bisa digeser dan bergeser sendiri bergilir, bertanda IKLAN yang jelas.",
+    '<div class="panel"><h3 style="font-size:19px">Begini caranya</h3>'
+    +'<ol class="alur-ojek">'
+    +'<li><b>Kirim foto + penjelasan ke admin lewat WA.</b> Foto lapakmu, foto menu/barang unggulan, dan penjelasan singkatnya — mis. “toko baru buka”, “promo beli 2 gratis 1”, atau menu andalanmu. Isi formulir singkat di bawah, lalu lampirkan fotonya di chat WA yang sama.</li>'
+    +'<li><b>Admin buatkan gambar iklannya.</b> Kamu tidak perlu bisa desain — admin (dibantu <b>CJ Kreasi</b>) menyusun foto dan kata-katanya jadi gambar iklan yang rapi. Hasilnya ditunjukkan ke kamu dulu sebelum tampil.</li>'
+    +'<li><b>Tampil bergilir di beranda.</b> Gambar iklanmu tampil di spanduk geser beranda bertanda <b>IKLAN</b>. Pembeli bisa <b>menggeser kiri–kanan</b>, gambarnya juga <b>bergeser sendiri bergilir</b>, dan <b>tap gambarnya langsung masuk ke lapakmu</b>.</li>'
+    +'<li><b>Banyak yang mengiklankan? Tidak menumpuk.</b> Semua iklan gambar tampil <b>bergilir satu-satu</b> dalam spanduk yang sama — beranda tetap rapi, tiap toko kebagian tampil.</li>'
+    +'</ol>'
+    +'<p class="hint" style="font-size:15.5px">Beda dengan <b>Paket Promosi bulanan</b> (lapak tampil lebih depan di pencarian + label PROMOSI centang biru): <b>Iklan Gambar</b> itu spanduk gambar toko di beranda, bisa <b>per hari</b> atau <b>per minggu</b>. Boleh ambil salah satu, boleh dua-duanya. Gratis tetap bisa jualan tanpa iklan apa pun.</p>'
+    +'<button class="btn btn-lembut btn-penuh" type="button" data-sub-link="paket" style="margin-top:11px">Lihat Paket Promosi Bulanan</button></div>'
+
+    +'<div class="panel" style="margin-top:14px"><h3 style="font-size:19px">Pilih lama tampil</h3>'
+    +'<div class="iklan-pilihan" id="iklanDurasiPilihan">'+durasiCards+'</div>'
+    +'<div class="simulasi-banner">SIMULASI — BELUM BISA DIBAYAR</div>'
+    +'<p class="hint" style="margin-top:12px">Pembayaran iklan gambar <b>masih simulasi</b> karena <b>rekening khusus Pasar Butur belum ada</b>. Harga di atas <b>contoh, belum final</b>. Nanti pembayaran hanya ke <b>rekening/QRIS resmi atas nama Pasar Butur</b> yang diumumkan di akun <b>RESMI</b> (perisai emas), dengan nominal unik, dan iklan aktif setelah uangnya benar masuk di mutasi — bukan dari screenshot. <b>Jangan transfer ke rekening pribadi siapa pun yang mengaku admin.</b></p>'
+    +'<div class="pay-box"><b>Contoh nominal simulasi — jangan ditransfer:</b><div class="nominal" id="iklanNominalSimulasi">'+rp(IKLAN_DURASI[durasiIdx].harga+125)+'</div>'
+    +'<p style="margin:6px 0 0" id="iklanNominalKeterangan">Paket tampil '+IKLAN_DURASI[durasiIdx].label+' '+rp(IKLAN_DURASI[durasiIdx].harga)+', angka <b>125</b> di belakang contoh kode unik supaya admin tahu pembayaran itu milik siapa.</p></div></div>'
+
+    +'<div class="panel" style="margin-top:14px"><h3 style="font-size:19px">Isi singkat, lalu kirim ke admin</h3>'
+    +'<label class="f" style="margin-top:6px">Nama toko / lapakmu<input id="iklanNamaToko" type="text" placeholder="Mis. Warung Kopi Pak Dullah" autocomplete="off"></label>'
+    +'<label class="f">ID lapakmu (boleh kosong kalau belum tahu)<input id="iklanIdLapak" type="text" placeholder="Mis. PB-LPK-00125" autocomplete="off"></label>'
+    +'<label class="f">Penjelasan iklannya<textarea id="iklanPenjelasan" rows="3" placeholder="Mis. Toko baru buka di dekat pasar. Promo minggu ini: beli 2 gratis 1 untuk semua menu. Buka tiap hari 08.00–21.00."></textarea></label>'
+    +'<p class="hint" style="font-size:15px">📷 <b>Fotonya dikirim di WA:</b> setelah menekan tombol di bawah, WhatsApp terbuka dengan pesan yang sudah terisi — <b>lampirkan foto lapak / menu / barang unggulanmu di chat yang sama</b>. Foto harus foto tokomu sendiri, bukan foto orang lain.</p>'
+    +'<div class="err" id="iklanErr"></div>'
+    +'<button class="btn btn-wa btn-penuh" type="button" id="iklanKirimWa" style="margin-top:13px">Kirim ke Admin lewat WhatsApp</button>'
+    +'<button class="btn btn-garis btn-penuh" type="button" id="iklanSalin" style="margin-top:10px">Salin Pesannya Saja</button>'
+    +'<p class="hint">Admin memeriksa foto dan penjelasanmu dulu. Iklan yang menipu, foto bukan milik sendiri, atau harga tidak sesuai lapak akan ditolak. Iklan gambar adalah iklan berbayar — bertanda IKLAN, bukan tanda terpercaya, dan bukan jaminan laris.</p></div>');
+
+  function iklanMsg(){
+    var nama=$("iklanNamaToko").value.trim();
+    var idLapak=$("iklanIdLapak").value.trim();
+    var penjelasan=$("iklanPenjelasan").value.trim();
+    var d=IKLAN_DURASI[durasiIdx];
+    return "Halo Admin Pasar Butur, saya mau Pasang Iklan Gambar di beranda.\n"
+      +"Nama toko/lapak: "+(nama||"(belum diisi)")+"\n"
+      +(idLapak?("ID lapak: "+idLapak+"\n"):"")
+      +"Pilihan tampil: "+d.label+" (harga contoh "+rp(d.harga)+", pembayaran masih simulasi — saya paham rekening khusus Pasar Butur belum ada dan belum bisa dibayar).\n"
+      +"Penjelasan iklan: "+(penjelasan||"(belum diisi)")+"\n"
+      +"Foto lapak/menu saya lampirkan di chat ini. Tolong buatkan gambar iklannya, dan tunjukkan hasilnya ke saya sebelum tampil. Terima kasih.";
+  }
+  function iklanValid(){
+    var err=$("iklanErr");
+    if(!$("iklanNamaToko").value.trim() || !$("iklanPenjelasan").value.trim()){
+      err.textContent="Isi dulu nama toko dan penjelasan iklannya ya — supaya admin tahu iklan apa yang mau dibuatkan.";
+      err.classList.add("show");
+      ($("iklanNamaToko").value.trim()?$("iklanPenjelasan"):$("iklanNamaToko")).focus();
+      return false;
+    }
+    err.classList.remove("show");
+    return true;
+  }
+  $("iklanDurasiPilihan").querySelectorAll("[data-iklan-durasi]").forEach(function(b){
+    b.addEventListener("click",function(){
+      durasiIdx=+b.getAttribute("data-iklan-durasi");
+      $("iklanDurasiPilihan").querySelectorAll("button").forEach(function(x){
+        var aktif=+x.getAttribute("data-iklan-durasi")===durasiIdx;
+        x.classList.toggle("picked",aktif);
+        x.setAttribute("aria-pressed",aktif?"true":"false");
+      });
+      var d=IKLAN_DURASI[durasiIdx];
+      $("iklanNominalSimulasi").textContent=rp(d.harga+125);
+      $("iklanNominalKeterangan").innerHTML="Paket tampil "+d.label+" "+rp(d.harga)+", angka <b>125</b> di belakang contoh kode unik supaya admin tahu pembayaran itu milik siapa.";
+    });
+  });
+  $("iklanKirimWa").addEventListener("click",function(){
+    if(!iklanValid()) return;
+    openSheet("Chat Admin — Pasang Iklan Gambar",
+      '<p class="hint">WhatsApp terbuka dengan pesan yang sudah terisi. <b>Jangan lupa lampirkan foto lapak / menu / barang unggulanmu di chat yang sama</b> setelah pesan terkirim. Pembayaran masih simulasi — jangan transfer ke siapa pun.</p>'
+      +msgEditHTML("iklanMsgEdit",iklanMsg())
+      +'<button class="btn btn-wa" type="button" id="iklanWaKirim">Kirim Lewat WhatsApp</button>'
+      +'<button class="btn btn-garis" type="button" id="iklanWaSalin">Salin Pesan</button>');
+    $("iklanWaKirim").addEventListener("click",function(){ var t=ambilPesanEdit("iklanMsgEdit"); if(t) window.open("https://wa.me/?text="+encodeURIComponent(t),"","noopener"); });
+    $("iklanWaSalin").addEventListener("click",function(){ var t=ambilPesanEdit("iklanMsgEdit"); if(t) copyText(t); });
+  });
+  $("iklanSalin").addEventListener("click",function(){
+    if(!iklanValid()) return;
+    copyText(iklanMsg(),"Pesan iklan gambar sudah disalin ✓");
   });
 }
 
@@ -4748,6 +5033,7 @@ renderAreaFilter();
 renderOjekDrivers();
 renderPangkalanGrid();
 syncBell();
+renderIklanGeser();
 renderJualan();
 renderFeed();
 renderLapak();
