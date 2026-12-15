@@ -649,6 +649,30 @@ button.lbl-kecil,button.perisai,button.label-promo{cursor:pointer;font-family:in
 .zona-tetap-box{background:var(--buka-bg);border:2px solid var(--hijau);border-radius:16px;padding:15px 16px;margin-top:14px;font-size:15.5px;line-height:1.55}
 .zona-tetap-box p{margin:6px 0 0}
 .zona-tetap-box p:first-child{margin-top:0}
+/* menu tambahan harga oleh ojek: satu alasan, nominal aplikasi, maks Rp5.000 */
+.tambahan-info{background:#FFF8E1;border:2px solid var(--kuning);border-radius:16px;padding:15px 16px;margin-top:14px;font-size:15.5px;line-height:1.55}
+.tambahan-info h4{margin:0;font-size:17.5px;color:#7A4D00;line-height:1.3}
+.tambahan-info p{margin:7px 0 0}
+.tambahan-tabel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tambahan-tabel div{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:11px 13px;font-size:14.5px;line-height:1.45}
+.tambahan-tabel b{color:var(--hijau-tua)}
+.tambahan-tabel .amt{display:block;font-size:18px;font-weight:900;color:var(--hijau);margin-top:2px}
+@media (max-width:560px){.tambahan-tabel{grid-template-columns:1fr}}
+.tambahan-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.tambahan-grid button{border:2px solid var(--kuning);background:#fff;color:var(--ink);border-radius:15px;padding:13px 14px;text-align:left;font-family:inherit;min-height:76px}
+.tambahan-grid button:hover,.tambahan-grid button:active{background:#FFF3D1}
+.tambahan-grid b{display:block;font-size:16px;line-height:1.3}
+.tambahan-grid .amt{display:block;font-size:19px;font-weight:900;color:var(--hijau);margin-top:3px}
+.tambahan-grid small{display:block;color:var(--muted);font-size:13.5px;line-height:1.4;margin-top:3px}
+@media (max-width:560px){.tambahan-grid{grid-template-columns:1fr}.tambahan-grid button{min-height:0}}
+.tambahan-usulan{margin-top:14px;background:#FFF8E1;border:2.5px solid var(--oranye);border-radius:18px;padding:16px}
+.tambahan-usulan h4{margin:0;font-size:19px;color:#7A4D00;line-height:1.3}
+.tambahan-usulan p{margin:7px 0 0;font-size:15.5px;line-height:1.55}
+.tambahan-rincian{margin-top:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px}
+.tambahan-rincian .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 0}
+.tambahan-rincian .total{border-top:2px dashed var(--line);margin-top:7px;padding-top:10px;font-size:20px;font-weight:900;color:var(--hijau)}
+.tambahan-aksi{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.tambahan-aksi .btn{flex:1 1 200px}
 .sim-note{background:var(--segera-bg);color:#7A4D00;font-weight:700;font-size:13.5px;border-radius:11px;padding:8px 10px;margin-top:8px;line-height:1.45}
 @media (max-width:560px){.hero{padding:20px 17px}.card-actions .row2{grid-template-columns:1fr 1fr}}
 
@@ -939,7 +963,7 @@ input.kode-input{text-align:center;font-size:27px!important;font-weight:900!impo
   <div class="head-in">
     <img class="logo" src="data:image/webp;base64,UklGRipBAABXRUJQVlA4IB5BAACwJgGdASoAAgACPj0ejESiIaGiotR7CFAHiU3Ng1HY/khjtQjurbS9vn2f9b2wch/CfyX5kf3n9lvoXuf91/Bv9t/ZT8MP6X/A8kvo/J25q/zf96/J35h/83/x/5T3e/n3/y/4n9//oA/i/86/y3+J/wv7HfRP/p/sl77P7J/2PUN/T/8t/3/9r+////+sD/ff8L/Ke6X/I/7L/sf2X/ZfID/Sf8p/5Pbz9TH0Bv2N/9nrtftx8L39S/3X7he0x//PYA///qAf/vrJ/K/2Q9UHmV+s82evRul15uCf8mfw/XF2Q/I7/B9Qj8h/ov+o9Pz6zuGtm8wj31+t/9T7ZfoU+880f7f1APy/9su/D/C+oH/P/8X/xvaN/zv/d/r/zQ+An1b/8P9L8CH67/9n1t///7rP3C///uxfsB//yZat7qd2IxPFhMB/g49FEUg8hiPLSqglv8ZYNmIaLDBQeMJxKH5au8Y5JP0hzDqTcSN9osxfjLBpTo5eYQN0jU9CVVzort9oPI9BjfLOdyVGgY5ZtViyC//s3//SATq7giHomz5YkhSIsU9O8RuqbaPQW5NPmA53HpGPO5J6KHqTiLQ7JdvvyPWiRKZ0toEO+72abzMcqfDX1qdhAVwTURMlnWJw3F6aEFZstT1kDc+7xML6IogFs/9BG92SadhvVQj6y5ar3gqQckN2OAjeitQj2GS7OaNzj9x1TokK0J3IImMHfeDviSxosAkrsLJnfhJvxLKeomOEbyVSxdqOOGX+BchNywpwkUxLeeNqDVP3uHe+Kjk9rBHL3lHH4gpOxV/iEjlgh9ZxojkuxqIENq3pBe+KjEB7qcFcboJ1+CIx1zl6wiTQuWoi9ZZFvnjtIJrU7sCMXcRLloOv2osdf14erjEook6ehVOoXvF0WkZvkGbucxdRT7utjpVUKA3cjCV8KrFo2V5XoZ5cLO+/j8PMsmDgqR7zvzBloUsN5mqfOEujPpdcH94yukUIRPNGvJoDvOMiCWh7P920laZP8//wu5/R68HOTypcSZkED7dV6305otfdIzxWT26NucarMOXdbWeZzy9OBKKelB/7h4p4YC4F84ItTEXuxAD2LctvKIf2/HUqTzGKsz5oJKLr6Jcea59Gp90bQgexPC15QAS/twigBNEJBtJ+k0Dj9sKuipCBl7BhdNeFEWnYikS04HpT+rE25GVKlkgDS4viuwCCxAuR6SOrX5TntfkE79MIhukYmLp8kTzPxASvEH+e654cabKxxfmZeTZEwjK+6Eo93nHApnNGE9ubvOI5fDblUqN5oDBL2UyF8Cl92jsMWhh0DJCLSfm3dvlzthzM7ktSy7r7KdBVBUZgPq1FALTFRqVOoQVzlokKGd2AqOYtpVRKFEYQKRqjtDNqYv5/KBVWaiastdxEg3xDndUTaCuxcc4XUvs+Pe21virfBbyPkaZS6UEI0aRIfk0Cs20rRrz61yNTQHat2SFd4ozF/eKyYE+kQ44uaOErY1oSC6vIx1cnlg+H0TXuBxBqPf35dCkaZAGh1959Zw3dnScnxJZuwYbaXsPhRgPrBCBabxtckhzLaYq4NtPR6psguylYmiedvTVc0emuTW2Yqe49CBRv1s+dmgr4L+KRtYkXVNKJ632uiyo9IDPca3RNW5TCN2rVpzyrBJa95HSTNZZAdzk+qisJO92Y5SL3MOtM01zOmrHmTwYXd1D0dDC9T0BwqFzms3Jr7nDNeOUpzv6hfkE/8/SbnSWgoYCyC01m3SCivl+mn8gIVAXCjwSsxgzRHBdEUHgiNXBKmzgcY2AXgA2Ja3gtcwSTi8vUZd3f/XKn5JzKmHPR8SCwWehx1f/MWE9LeByTbDM4XMvYcFmzIOEdZBC7p2q84ngAshpetRyKNb6kYJ7UNb5kJAMBoH04Pn/fyBQRl9CFU+kPIbyv1pKwyCoSGKNRnYW9En/37tn1Hwb5+VdcWYDLttXypGgkYvVRmvBb4Yf/gztlYBYSAu60hF0hH+xGY0Hvge9RpUMTBG5qoDAtDeFOrKUYQ9+e5iepTpT6UEzhWGKLyrRLI/8fFPoL4lkFOfQfpSHfVQrr01WHWTs3ANsRyTwZGTRArSP/7E4QPcMIekL03jsgYLTcEo29r+etN++xiJtDQSooH2D1PpLCxbrBZBdyLprUUAhF57WmMBl8ZVMq8gg9oLrzrpzKvUw0G5ZQFQ2DXHYg6Fw+6XinLRtaCORMqcMHgFF236Rte5cLrlb82j8sEzmCNASUZP83tLZYx7I59mWzTk529oduVbxd+nLkdTG0c4In7JPJolYqdc9Uk4QRHW0+fxLrGygXgUSVjSy7WuFcYUWcMYjlvchcC7+v1/8ZU/gUeKP8lTXxmje82Nd5SjTlQmdyaPxzx8vn07u9xjeNNtYISdLVmBgpqBEMyVpFfHxu38LGOG8K/LH4GgOVQOWDV1T8OvtZdAo2qUtO105X/3wXdpZsM+R//0y3iBzj8voIvq8AHQDjoNo1eyxTtibY6omsOHQ2u6oFFZyvbQeGZd3H3aCH+k9Ao7/yssbhzwzkz5icv7bE7uiGK8f+9FesHP/4YR6uclp///mE1AnTu/o5a75YPezpIo7ocCzrfff1penCnIP6+/ZYq+AWlxTdRBVxSMk+uaRXqkBk4zlpHtGEEBzD3SGX3jsO0oUWMrzN+iNe6TRBWxXzDbXadRKLyaqVR2bHjzQYyUAmW5V7cHsOyvEqGXv17oE/M2Q8OHrBaURtIQoOtYa47QpivvzxrCZOe9vefyI3f/Qjarro1WMLK9hrOkbuy2ML4ZDYIwVwycApsrDhuPFMR3nEzzfOU8r2uNy2/tRoi/XBWkyOb2sKC8zKS0rL9BbALisbzZwyl/GHTMevA6aUgID+tfc2FdynmaarwaqAy+EeanEvYhUmNfW1tRKzyG1AJ7dH4kBwiJRuvZi/bjmFadTJ3OB1/d38l7nqNANSCxbholbWe+VHfNoJSBdHvYZoO3evao3ko3m+IJ+KdqUB49tbOJc7xH2wxAERIzKhmjjhbolMv/+g9/nyh4+u0oU8OyUapBIiPO2BW1Uo4VUxNOLoM3Z00aMEnRUQh7fX4M1z3VAoIcB9n8JXwILYD+ZUO20aPZiNR08iQp4tx5m8nJMcOGYgAAD+/lXrcSwX50v4eqx0eF1+egMuoz9K9AyD5jvrpuSUdO+2Prf8WAfGboKnD3/C/YTnGC1mcSR8Y8ijCqt2zvFNuBVaHFyPQ+mIoHGr+zCkAbHBa4OBAe2+ZJ/X9MN6qAPBzbPjI2+A7ZBxTurDWHH3L75poAgoanv8AYMpHD4sPb2vKvq9HaI4i9uuYk53BoECi5a+Tgt0AAxkgvRCi+milIVLO8Bl9Wp8C35RDQILEG5mnZM6/cAf3OOuSEB5GPzR9WUf9IYKjDsuoUHEoEof1uQtjZWNsrIE/ToWDW77yxwVEXdLBIUnlMMmQ/4+j0AZUGNBb/bFGYLKbzDXXHoH/DT7fUS9Hlc5A+fumYOM3T5KGSB6gaOuZcQSAkoxBOdahrndnHzWCVFp5qRnCGdcQB4lCIKgy//+lWt7TstL4tNwzBc0uvWZ7TsxmM/ZeEWhfe7+dMVvAonQfx06Gik0xDwdARb97kbJfF7kx8MkZE+22S1Dori6YFu7kwe5BEJumnoteZXBA/MOIVFlv4H3RWvDqx0kheK31dd6Ws7K7Tw1XlkuP+Rx6vcXjv+umoVbFQlr2hH5ji8GywpqGm/A8XZFf84gPC3pna/hswPADaEkWv7XilVEB6k8x0XZtqJgGK/THvPvejVf5uowzSapu02t0XU3PQExRh9pmuWRLlvuTix+UOk1GUGeFWy8NoMHx/ByukfZFyb+Kn6vljwOKDEmgzNkdpvnuh3JScEPHbPuf0/YI3xUqfD88OTrJPxMUxufoy7ntnX8gPTEPW5MGsHIkaNXWeJSMqrMV9k5WqIB4DqLeMEm7JVZ0edEvjEnlVCu+4FnXzf+nhDI7K4Kl69pbiWnwXwU8urQOHymd5dQY/Z1swBr+XXD2wM2wCfOIMTdOypLzkEsGFzyCPsx8VgmEBg2cXD/Wk7zYv9z3uxNGA1Qu9F9bsw2IVghJQPUwouKQShaRL4fU0PFYRkcND864K++qkgAc0iWLwTiDZ7WJOQ5ivjlRdAiHUw9pgu3RycGu2P3unJvC13p4sjkDGRIIKicnaQmeHMjo7fNw69EBig1dpG5kKlHE3JL58dwpNCjNKRCc9moCnpQAq1oili8gn0hF590Bo3GXewf7nzPetQV3BrMNsrM/9rUDe24Tog+K/gg0qfs45z+iY3Ypqp+Oh5MxZm9lJhzqYpO1gpsTK2UJlbgtovk+n7lhoGlvAmD0iXGTahAmBZOgpe1xOxKyz1nvtgY5Cs+zFA1N082fvn9He2ArLmHrcBfyWhoL5b1pjQ9YmBKYq1F7n6KXHSCWd3RoGWGHP38V4v2R+kxGxnYkopT8fNCxRRlKtrEcWe76op3weo4WCZ9G2AS++mL3gQLMIUYo5LVAkHfUB4rTZGLRjfiTF/l4nKBWCwkJNnZlpCWWJ1ClHhF9H0ybCVIDiZrmmOIa/43BGkDbIqGNG2AXd/Nc0Kvqu1yKWQVG/7W568jEXMyHtpOlsQMVz1Si6hhVwP1ibRzaesHX9chRD+p87We7+3FUyC2hms9cvrYLEB0WV6MWW8XQG95/G56M0OvRAFGWh/EORYcf7MDJBxsdzm/HW4EPZE4M8ldEDbXfRA3K7msvgjlA5vzK+QIJgCxlu7pB+DWOh4J3Dlvk8i6+5zvRbHfqIKGQbOgCFn9cT099KTSvV0YzU41lkObjbmkrMijKVUfq2EuXS1oHeDl6N7mqmaeIjSANdjPcbLRA2lTd++xW+KoCK4pMcp6ZNUQGxmUVrYzg/ci8fi//4xcPJYcpYTvZpbms5eV4PebW0iSRUxSZVnSPN6jsWIbre1k4LPqoBuM8EwteozY2Q28K+HC8/5RYn1xDYsaCQfUoQ0wMCV0RbW8dIDSDLp6DT4ElS9qtdtU2pq0QdWS5lM+KtFs0K+RM5qZCevzFKV5AL3YkmHfvVc37MydBHaKH0P0wURi3ftAZvwbawzOxbA5+s9T3bi9Y4H+vGOv3YmwusEMp0dCfEggysT7llmE5+dOwApZnGZfTDJg5KDfWH8OvpsAwBJsYTLeeVkYDFge8cFlgWQrVKujVj0nuVjZsXulDYUyPLyrbVtcLN7tNWokasAdja/KJ5J3yCuyBnpUPpR1JE2EdbsICe/KbBFs2Jr6VRqtxlcE57IssNSs1xvmwc1hEdk6V0+dkMziWZqXam170CNMP92dmH4ioi4Hz0yCY6crK06XNbJqSBNXaH3FBsWKZ2y/ToSsdv3LPZZdmZfllvrldnlnD6ADAYlCjnK4ti/13gQaPcZomNRy1513mysIVoorG7XbpzkMzC+JSXUPRcUGNlDbq8yT6HMaTZXqLYbk/3u/anOjst1DmZGlqsos+w03IMVSjlSSo+TzcdCNUnjqwGk7ieteHTeeShJyNa7Ai0sCy8bD6EOSS9JyDHSkOgAuQEvAZtYA9EvrWqZS2AZ4DfweW6D0lNdvQdpW++TQJyrgzTiRik8puzNjvBfWkgxD2UYsfjjejbgesX5vuOu25bRkx8kfSFQanjRhvsYBsCbrdOFE1ZrG/A0WsweLZhnddS5RfuMDbSYy8Y+5D3VOih/XXzcghNvjlo6lKNemuhjQApgfBVqqk1fUFaRt0PEpsf7L4weyonIQ/857ubdY/f4evV2j2tNxvEMjPOkBsCniOF550SzfMLKiwU3gqdhvOIuFODr4LMDUi8KIj6xfAiqanSHU6YnfKy8mm34AVbIOAfn2TNIsuNamkaFxn/H0eautfUsPJe5PUm5+13Wg1NanDvVssVTwUIASke9b+0D1byazdJqXHYICrI236dyVRrz4Ux0l9veJ6KX7X6s5OMoCTbMknJuzjsYGK2XO4v6TcEvY6/8CRCt+bjAmw+WQNpVoSFy7ZVc4TRU0OD3MlceSzeQsYa6HHc5ykZ+2XgAPLqxrYr3HMUG7Bp2tzcTSmu+T4jNIjCMn/LBtwAHazHFw1guMj3ZQm+bNZegdmrSvmoig1C5cCEfVzSDsMy/5tVUB/sUR8S+FlkNW1tAtv14ouPF9k2B89gejunzRuBFEWArSYKgN+KJNM05A/PRm9LpTiyr0HV+KJ+WX/+Bm+j699dg/vnuUb/CH0t0p/i9dxcJGUU/c2G4ar6hP7HBElHq0IY0OpfuG7Spqo+SbOTLhbwxJOPVEtLSJg5jduMtbXIJ0EqMWxkpcZGQM0cY3Yej/xSeoygQYfRglczMlyETVB34TZzy34m9cIhFdNeUG0jR2r8+WMMKAgIPYmp1LXBO1Gw+ffzHuWNCcGcYP5tPhy6TIEMRT3u1nNy+VatMFNpmkhh75gMGcG/G4vzXgqNTos2/Ny2yZsZBDmjjDWAs0YvdgHJYboWOfWWt33Q36Vc2CJSZIzgf0XdSdgayQJ7wCTvFyjx4ceDncZhHND9YIo7h+ZXplyRkH8gusQOM/2DyUJYvnBAFB8Ij8ldQeCfEF4stZB53v4lr9V4pRxChYtdvnCtTcOh78msB1IIG0cjHJ8RklqSTfueeb1fNDzrBJoX838U6/W2jgbYCqKcR6+hq9YBeusfQIPV/zLZ1arX1FvC3gUGcJq+t46p8e+eayD3Ry6JzuxJPMU7frbRyCAEhNZPd5AOxM1EwAljChoATWK+9rvJnAJPM8AZQ8B3qmMYCn6PfYgytb1rUDtWOetXo+EC5Knf9tr+uf833TxrfYt/a1lXl68yBbaNxv0OoEuqG10D17meWeXd+XvA9/peJg6Qkxfn5nm4CTr5YuAv/nIxUEpdlTf5d+GyrUkng0JBI2U4EmrPaBhi/7Sh2HEUYYl1Uoz5PBMR2dyf2APHtZntIFM1l9b+IXtnMtJXkzzjBNoIO7wAHAkXx9fe29onwTUddRk2Gi4WMOtF8MQ8Tl//+PsUjMyzBhnvsFjwkVDplhV9SmM9GsWYxPoHaiHB1xVQG0FxasTtCQmkVvBUl+1HCvNy+letXoy2xwyduMo3tcogwAPyU7Jpt1kjBj2bCcPqF5iKEDRJ6uHTMN3VaJAAS6gAJGouvqmdNHev//D3l+lNX+fBr4kAVfL7HBOjLbasB9vSp4OglOi7eYJKsVhwq/vSFel53oiOftsDa1IrqZ7sjM9odb+aMZORheNdwCwd0SyjcACS3K2g/tK82o8M30leJ/PYOF/xMjlGiCDIAfpp3MPN1axTY0eB9n80zE+4lEY9tHXh83HwqW5SFd4QfLb5mABbjNkDPwONVivTRGVCUKGG8Aey8AW6I+U8KgxkbtbPhwbheAE6dNnMVJtwcRRZTl4M64tvuFnG0kUQv1YfxPEvZzwzZ18YmCNdmgcgEcQvPmOvVwjlAUkHqkGTUkttmgJtmFBap4L03Iszdj+JcYu2alGNicCVU5ZsUYEMZ9Fmgga1jZswQMzuzu4pRNSXnIwrSoVOqLq9RKtc7c09x+ZsE+2HeMz4k8JpAPqwb9VuyLrSf+vGxl5GKLJzxAPdjK585+2CxXRnFwd61FbUkL9aWTaBlaMV+OQhANmZGBnaFMmqnzLmF+2nLJeph8Xuga6+P9p682FEmLz5WfAYmboVKrGN6shYJB0B51RiMFxL0PAKcVjFP6DmKd+kKLWR1Bv462j8jGDIsCSb5sWZQWAy3ZeEH8eNlGPpY81kLmdaOQJ/A3BhU6kfaBFfNfP/fYvZ5HGtf2BNd9C5gMI0tD8VQOKkZ+d+jZcZKQvubpFKOo5v8ioaiff1TqTi5XK+uF202ULIiT1ko+m4bRD+ms+IQLcto8QcSKULno2501XYaOx+k3gMxBw/OJM3J3/CcfLUOWPP1R/MrCZiZvvUkD8v2DamcGwnIWOjE/ALVOKx5Wwvp2fMGRc0RCGU+X4SAYMSeaATOa7XebNJeUCSnKdMwXN8fZN76qkUetAFzDB9VZ8L4VYbgaZHmzBXBGGKFNkmYTyYEiVEf5lmove53A7kqM8Z0vgP7vOEToggzal3SzteXe56tw6jnK8lJZb2hF1ALyn/lVMJZhTOk/1fTjldixFzlxZB5O6TYRKgNA7rfWzkfleQOJ0BjrNFYIM5iPzQmHO5IyUAjFkDqJsMqwS3Wc/IJDVHnvJsVxJJMfNJMWeA7By0alqC5N/C8bTztXTndndXa5sKy8h5YaODFMh3BT4cT3MTEa5Qou93CoZLj1c2MVRQsw+x4TJozzzOEfhLl+h8KaGpgrDsqYRwTzmTUpbFMZZx8dDgN/b1hxaUQEr4aSs6Dw7tHAMaUC7bWN09csrsgyy5dpcxqyLgNg5H1XTwE2hYSYv/FsaADPEiuaBXrZDFuXmtNp5NHOP+pWpnXKrf3yOIDe3h3b6lh0OLzQg8Qbo/USWqPYaAGrL5xVmSL4A4dNLr06HGhC0yP6mzqB2QOI5VL4KtF1ct0GJwShxvq5cGHBcCAVO7wms+bS9ZC14FvK5OP8C89sXdm8qTYGtHYyrZZf1f3u56vc1R41uqHi6APHGPCGP/yCi+5EhsOZ+DZT3nieaJG48zu/yXUejjJ5Ett1H2rmUexxoyaJScxGcXmHInRXLubnAPNwy1HoMiYcm+ZVkSGmwdoBZkPuORliTfFGWrRZsTekvIqrTiHJI+Gcp+AHoENMdxIOvO2I5E0wWls/utK+j8Ho4E0k7YSQuw3LO7/zx78AQyolulTOvbnZ88XSdABH+jPGDqmJO5Ccl0pweA+NNWlbaiwNLCgAOXzGMxQqiqMc9EmgRRtsqwxkRLkJuEHfEr2EAcbeiTKiy7ETUgDcuxg084PuJzM8E27e/B4rt2IQQuqmaknfLnFR1rlOuUvQhV7sG7pFrKz5IUENeanX5QGa1W5kLEUu+/aZgljzC1doRsSXILZ2RDEMX41XcHrez5LkBfj+PqxvkwbouiwdoREH5NgtZfiSuXFd5jfW3JYZl0uqzSSWf2+f/IPDGOPmvIopH9o7pScHPvGZbBeO0IAtUIBAGuiEmDY2BBnYO6O0qfJXMuE75mkh+rf3RPrMtsKMuSrUBS06cww7+72XE9i5TC7cVD9dsPH+/kBlL5vowKJihM1bVwAHcPLEB9nhbihd625KS94RjkIpeWbId6fQhqAjZKQnlfwros72yUefVyYdRffeyJ6EjFSk5b69K74uKdl2CaY4nA/yxAjq9lmCfmr6Sk0V+cAKI+OAj+pzqAEaU+MTyineQtDf4GemqAcd3jIFg0yzCzkXumxLCSHhKimmAfF/0T/d8QyB0l4zaGWaHYVqR3UUM4Xx+xln+j091y/VFsQhKaw/vISG97SzlKZlZxTY5FLP6CIwas10nse2K7tJ+QhBpqgOHlxd9vo8aZBbIUlcE3GzaTyCMWhXruWnjQ9RlT8++Gqql5zDp0eEtK6TwOrQmiowyXzUcervBrHZ/ju3RK6Jakra6kO6gUz3opc3pfXMIEA33fpcqMNZWw2xgHTYyo83Dhg8w7FqJuzS4AihZFD1hWOJeujLX1PNi4dGgizs9THXdwtyOnPJty3NRUStlU+BTjZY3ffJ/zl5GzvwuPchIyeAC88yVwJokrTzUTjCpu3SOdZeiKgTmmdY9B55WX9h9+S3T38fB/yKZLonsVjfQWPNAuadVVkva/BKP8d64rg2IgJOvL14N+i70Egr3RBhnBLEsD/UWNEi4+lKCaDcwsE/rTsveemQxQ3+aWU3yiNsejmBJIMgrqG9yp8J1H2uOXHkNulZErui31U0dB4V2mY2WJixz0d3po7ibvO7JhanNtgickV+aiaVB5lGGOFABq/Bpz92ZMeTvKyOKLVv1Oiz97auBFtrEAfL1B1GGV/SyN2OfLsdRo+ufd/0BqkdWnmULbHPR8as3hnLHLKf/0ywcNvhApIRS44DLGeJg40JtgABv6n84Ealz6ebDqnStRyQdoEWYbdBEKo3309hIwy5/DWUNjA1apIgBSESVoQNddKY2ScT6G2a+txBsHo3uKWo4b7YRJbL7WFhyjC1VVQUZOWNY8PBogIfY+P2kSym4dURMbqnkAQw9JwdeDY+z3gPAU8U9360SnPPAu4mpweWcwTIxhH4t66C16lNRtwNKiUdYZ3UKJWvYI/23ZbPBO52YGcxJIZTHqunqgMvWoXdOpRfJTjRW0ahLqLV7oehSQbn4BntoW6EyR68GiTJGFWg218EnRjG0UkxrDONodeS6IHpWGcfJ+PxhuY37ltItB2DCVrIecJ0kdiKhsJa+A+U3ECSwpzCR954Kl41nhKl587+CJHNg3PBe9qHWgrAnpNV7g4PlsByxYTbSo/8NX41mQmRFB16zbGaXOdPTEr1O1iK9ewKaWwbs8aZhhoGIbVlUeUUdLLDdzQeaL4wTFY+MukOos+ZaVNzQbd68WPNTlTRGv65zCyDdEaCBVrML0pACayyvXJbxdk24PBElGC3AAAJVIhVS4/egu8RCdAqh5H5cAAGe0hVgQT50Qo6oxsrAfhVSl5VGtDGWtFbDYu6MH+4S6Vk5qMEnxAF3jR7jCfagSBgMrO5uExCWfTJEWscJI8QEarra+tTsEmb8/9spiIo89LPJIof1jtl+fV2ki2NLj44L89yIRzx8jEhckc8z6YN9Pc681wJzrII4YQ7M+DlSdn67zna8crh1JK4nYqSjOGqZdVjLvOANnNSabeDZBVfxYegr/W5n2GfOUm7+Kzzcys42flw+uTMagcz6039CFCOkw3An/wtL+Z9Y4OyH76J70t/zmdw4LYTOFQHBppZzRqunFSyssu4Y8DxdcABoE/GBFuDnTsMZ4+efRj9kFAzQ5wjbXrxGX20zGEze7FO7lL74IQjNzQaKb68I/fzbjOfDQk7r22HBsNCu+qfeIdQS2OYG10rC6THugj2ggJZIZTwlZiHuW3t1oBcf40o6EQojX6vtlvPLHdYISWIpXdsofYG1d/Oe8kI6GTqogquRbY6helLA4x2yL6Vwe0rKQ76HcJgh8n21GZdgHYD0o+vSTUqapTJpGsTOWf4/CjzTGI9QzeJAPUM5rKutuxVD4WuLEupbXlHmnrNcvz57ghgwRCOGvZ876JFw+qGe/GyTUB+MBJYOADJHMIwIucX1rNdhsRHgrmbqAyFfG9ELGzstjjAcaAguZ0ndxs4MQd0EzXDPm0sLUtdTAJ0tVhNJFQ++BK6tSxHr8c1RGETXvqW7fFYnHiJ1MhnK+sh5f3CgxqfJzyAbKkSAKmmaW6/2RHUIRqMlonqC6q1Uf4qCw4kZU8UWmKCYh2c0e11S6MpCPj1000zqu/m6njKFh2Q3LzaZ32O37qDxyIulwMp8LH+J1hj7a+zqfi9s+35I70s9NWRT94ugMV0fmuNX4sUd74Px+CUknaurdIpLuuN22mGvmRdXWSCjejTDZNp7OOGTzB5hGNwh7vuUU8OthsxbVVz+5TgMz05Y2Nya13N01ZY5u+YmmqGESH8iLSH3Po3XZSj+W/wDtqt/PB/6oG/bR8EYzQQDMEwTb2f3zFALfDtcqK22Obx3rit4TvLi9Xrwb9F3fsgbdeCkP3DNtExSqeC6r3aamOHHQ+StKHnxzRwpCV7DPJMtVXKqqPngwpa6wYOlrrQEYqbvMFZjpvhGJGNIUEYtLT7MWMF3k+M5UHl1OGKDeL7L21PNuXd/KTegc3BNVUYMt9+hSZPcgLYgheBhVloYY+s4AgRoV/J4Lo3mxo30zQPm+4GtyZakIodQ3qEJOqYSSGhTDEF5ziRIPfkwXMyt22u1ejdfUOFdJ9bBpJu+vq9Qh7sA2GNUKElYbzLXV8+zQ5i6l7WOgepIcnQpd0gxAoPTx8rsQmu1It4I4tBocTcjw8RgZwRBkoQT+ETKPAzwlOS8PJN2r9O+ztWb1A4iJeFVN3/burWNH4ukxUYRvOKoazSBEMh9k1ipyFyvE6OjOuDY/ih/c2QAd1OYHG4iFY+FaRU5fHcic67iHTa0TlQu9I878XJyuJilOpuohWE+DAjHEFWVTk4mPZIs3scFOJDVYiP01hXfoN33cfIksObp9ZJ5zX+aObOZB/RQ+i1u1bJ3HwsUBE5+vT67m0iCIXekIw5DKoZ9E7jzTQU5q4aVk9DR1JjRacFdomFYLs1/Hy4FVOJFu4GWCvjSjz+bkNbE43ToQHpOQ1LnetfBh1sh3fpC2iqKktxduncMHGGg8LPU0cG+0BYehSt0Wb5gMnippkBz4V4j9/+MSp5cpTdIF9LFeOAoj2Jvy/TWmmqRihtc3Ie9HGSGcatSRUIzy8CUKhs/mo1/TIAVwvJ5kgMgWZPb+fHbKrNP+E/OVBgiWFg1OvexclStqHzLHl7V1y0sQiYgcVgeFnp7GiSSK1PvssU6ECWYw4V41d1zsnuHdtBrnCYoF2K62NYF5U18YJrdB92qETX+pq3WZsUkIhSWOMkEtxfz9BQqpN6lGjKK7S5EKeCRg1UMP5T/PR1Kt0JqlldBvu/YDDre/RpkU/CriBmIczGuYGpKWDcuX6GEqJLIvlJV9d2WCElhL3V2JKKDHapb+JXe157RoiRNfBjMSdhAlxgRIKAjiMLa25YemBE3vqD1bfetXLuO2a7OteRncOt6DO4HpJ3Lui0CTw79xoZfyleLCnfDFazg8cTqsBphEd02TH3wCVq1M3oseFDQidWk89YhTsAFZOAvSf46cZCqPOwQGYTrK1Ja7NYsCMSiqEcsOEEIk6IdH5Eom6tEXao3btECx7t6QG9lXxaDMl52YU78zoDGQjLGNP0Ul+mj7Yml3JiSq7KDvIk5FK2Hm/wuyR/59/iZviLJkzse4eAiMKEvYXccCWPZKFbRG7+HQNugOugxf3UGrNC237335z3Rz/EBCz9LjTbUwqAr4LAGHJOCglpyLYkVfGOufwZ9aQxpoOdQorpRVlb4PxrQbqwX7418ktz+hTQ9daagWeXImrLpEFF1acmG/cTsiNLnYMwyQB1zjl1hWDXNhK/C4Px9zY1zWNTSHiODl6cznpo6ufWI+bLVkh2miCQGaRx80SLs/fiYeBGZVhJ0BL2euGE/TuxDg1YeeJRBp/caWa9Q7QRTztIvZ/5LttuIFzo+57Um+Xv0/CexGJs1gmojXwkArYB5Tnod9IcmoueXPrcqCj7XVETnJDhpy1piPJomV5osPq4N3YFM7y+wtrVbRDrwVWPcnnCShUNLIAoH4SO5UIAKFS95s9tEDLfUuAPUHxWpCQR0m0OVZDSh5QttP/JkgDRkYSSIBvjcgP7sow3MDEkOZzyqrXM86+nU8/1pOVir1bK+mlrEEU3CHSZlPL9N+DEHXQJuYyMz9wPIj2bNs1cb0uESIbD16zgVkAJyQ6SJ9j52+2LQpS+tR135yPa+8tMedX8lFuzP7zMoh3NdR/tAQRABPpC78Kev6J+Ty2krcnpEuAqdhS/kF0r9otwjHk1tenFKUnquKu4j8MDlNl1Em0WhT7OhymWjMkSAKXbRm+ek/3KyqKbbLAyNgsB/vKR5Vhg690CLT4yr1kkQGw5rzk+Qw+EG+8WC8+wJSh/izboaWRx908YEj9TZcgGYuNcaf/yF/ff1B9aqFpT4aQEsk/vXlmuWvOxcfxea0cGB09yx6K/tQpXrP1Qr3K+m8KU3ZaDmz5oLSmK5RWfBc+Go2WPhhCN/md+VXDZQxBPtMA2aenwNebY4/3N3UaW5IOcFMhLeDvic7I+iCxU3dxQ7ccNY7l9Y6CGyIj6/VXs2EOamlXgCNc9iV3AT+naABQtrpeMedPkrhCtNc4O9s9HVaXFQrU5ARCd9z0bzY2ggK0OMhTNuSzbBEpETF8fmb+Ie5tK7VBkPyunJTsiHs1E7CEkj5hYGxUKgh4GuXm7u2MUEHSVdPz4Go4A5nbb00kEA9lERGfo3miAqAYcco3DsKOIh+ZZrfHApJj12G/pzg8P0AY/YoNRFoV+DlcCNsrGejKAEny5JzUgub67c9eYDT4jq+37jtI0a2BUeEYRVFrsXWNcHiDtSK9/GT51lY1TB3REwjOW1Zs47npwdgpFJJ+UjvIMIJG6zdhS878EpARC3ealdgEWkKu4UFZ0qgQdlGr4zLqMa3+4PRYmU9rxuqxk/ibWLIm+L3nrqc4o9lEzyByEDnHeeS5Pvoh14S6/mFbo3d0v68E+0U7mY/84Zoc5e5lh02ySf7rEaU3a0krCFbRAV/jOYI8XK9Ona422h/j7jqq3gp+9SQ69b/bfB1q11f4E+O8d7HypY2K3V5j8b9thP0V+cDZvHiWXY+ZP7QoCs3JLbGW0ANDNuPr+EDyEw1sJNb7emOcJa/HtTwM7h4hZ74M8JIe0Ewo/Da37IZv5lvU8XWdL0WU606LaQdOdh2Zirc4rxiBuNsBLlirQ+RXLcxaLofWOggnkCV9ta6kRTGOPJY3gigEEsFiNVvdniS8BXUV/2/HdvKBGyEr5tRk1q6DyjTv/LCIFkg2TmcWsExHJ68sVQPfpJvc6M2OFPq/SoMvhvwrFcE0g5yUWxA3bRuHpLKc95dRpwbFi7KpTCltvhKAAAFe9DeVe9CevkxR3reMt9W8F7F77gJvw7NrAhCD9NTZncWFmkT0tJOFUkZxEVnBSfHdwAVKUbzYci20yhzC7dyoCdm+NtHygPDwrgGo/4y+NbsD7oXgMZo6FosV2rjZR0Akd7GbvKFg7QlmBs+wSUMKI8maET9Z5ozZ2QYIs/U6cB+N5MLUUL01IB/IXqP1EO/EsKqcnmNAQ93KLI9Fyc0wQWFQzApZLuoJ9lfa8b2evLBdPipe8dhixS6pNpvfrSpZeOnKfLfU6RCb5ozuWJj+SX0Lrjag0TqE+ks/ciJpOHrDj83IqeKeeByiuTh/c6oMQNwxcqb14b5FRHmR+YGXPJWH3LSeMrKo4wdVxB2ZMy5gkdAsyOYoJ9KQffnJG8k7sMiUgcQUfhEGe/Ujj+X2z50eET5KqTMSkVePongNT4Thn5VrnjoJQbkD0G60eltL/UEKvTAYSfVDMg8hQ47JfTfhkoueE60fL1/d9oeKce3uIT9+iGHIsRJjbztOljVY8eHMncF/MadiYyWuB94+cihteW1OwcVj0/3iRzzse/Rz0yvJRdzbgzoCD54nubpcaWfPIyo7H4KEHzD1ZV7e6QYtQ8xBjidlce6NZgwq+VGSD0YlQJs1vfb4LpC1DUrta2qOpMMZK0BVgmTr4y7aYMcZtBfEzJC6nt2AexkIuW7o58bjgPDIv1icqQqMABotFwHZFJQkEzHS3YFGWRhS6SJLVLeaqTwjhbqt22vqJpuwC9K9mRYKKO8SRs5DDiIf6kYoWbeXq0WD/d6MmRqHOmw4WZpgi5db55cVAjUoGKMBgUb8Q8T6FaoaHY2+Jm+Qu8qOwk7VEupumStMCLOa9dBYdIDrsGwGf9XpIMvGWyAcILND1vHBzI9K8c0EH94vtMH7lyl4k7Zv2jEYNJ9OU663IYs0WlK5Qbp5/HNKh1/OZT+J69rCyBl1iOi0SYK8VV6GqSlYIV1lMh2jTul8Ry3XyaEvHew3n32/7zyhcwSSC/W37d/fhSgc+SN072galLQbZgI06chgnYqhSXCpEyQfkQcyEauBrGIA/FAE7Qti3WHX3uen2xGKYDXTrF2VbYXUCwl8JH4/JbT51OGsTAZyX11FBA7JOltOCicb/xEUoyKp3CO+2SNsf9wtDHd7Iw07qtb4t+Z7jGCdkjMPvbi90vPTxVDteZ3dppyXQg+eSYSy/0rXAk+mOPxvW1fpedNEp6/3z001GOEwGhuCV29GdwD2eOwgY2EmxpO2Qju3Fh9hzkf4GCU1TDhZgVULtGyuODtAm71IaKLfdReHMpd+2oWxT1+PBQRM01hWCGzlp3gb+84VYOTsUF1BFudYSbVHwbaa2IbBrmsUdxWnV5e4cyyGEyyDQfPQvOKUl4YhA0NrafS4XtRj+e3KoWU/WdkVfnqTJdiaB/nVBST+4fTopRSMZerSnla2YuvEb0Z2kQsiWvtGM8bCD2E+WKK0gHc35+u2uxxv8gk+McClDnMoOjcihrR9LQgcUjY3UnGjefzQxfWDlBYneWeIaMqOdodyz0s2x0EoinWEYc2z2oDoZBTnj6ya9BxZv9G73CIeDKPV02N2fzev5o9hr94ilVaJAcSIRoEFcDrrFkODaycrS9K1pl3prOz6epd2EKagF9kaMM3vYC2ZCE6oJnK+GdTbCx/owfOChMIIj7rT7K/giSWhASaPk/b6eIzmEUJdVp5lXCm+sWTjaRbG/mpTePX8xeqRm+RbBdBf3ZOobJ5pbIOi1pRJLamoHVV0bHDl32UFPCH77y0xXTE8aMRABXjmH+PLd4SU7P5zQbcoghcQ3ncmL5kvFdsIYLVcXeyXHrxB40AdeYdSVEMufYgUaROR6mxIr2s53dY+HO3lsPH8iqHa3KIJYeTsgtCue8LiAXD/mFCuxBTRjBWomXlKZ2ui4PIuiqZGj+Kwe+eg7tvIN3n7zdFsOZIzdq+LB+nWpwjiP5dPdEZx+qcDiC7WCNRQUxs5lIPfqI+WVxW6YCTSSi8z7rtBsmx/Uey9V5w+gw/y4+p4MHamn4kV47dVEV3Dsoo/OIXNTX3PYsi2PlolpIm/Vhr6NxKyx54Pr8g3gRkJeo+6ZKZBONClEEPuiuspScJfyt5AswI2hNyCCJyaeGKt8vVte6ZCQ9scvWNq4rf11qh69IIp03vA3NfyfO4mA1VhvR0b1V/MaRIpm8s1tKL+7o95potODT5uEHTHkPOY+faco6su2WY3z0YiHtIFsTmfbcmyGTLkZU6alRiy5EqlrRDYokPp2lt3tJb9w7gDmqRTjlXF1AvkkN+WXDyZ/KNGORTHhbrXFZgFZCIe4qbBEWjnBEpPDXOK8T+NuNOa3VqDzNVWUaTonqT6xAQlQEPEBJDem2UR9VK1G+PBAGqn9aJf1/UDJy6maWndETqxAbV2JVG30MM8HDPJs4hLXsQ3tOZbchFmlQ0rVMWN77DyyQfsJwWaAk3SBiB5fvD2TaDVCm2A3EGFxidsz/XIfOIzw/O4IP+hUHnshnmZxSXKV9qV4pcdPWXkAj0tqR6KgUsiZc6vdoULm7WjCHSqIVOZ4oXBVT4VgNDr69H0DBwM7kI6xo2i9RqfuVrXppUU9SQnET2+FmU3TGr0pfc1KIwVyR2AvhIRkQzd2lR+YYPZ2HeYe7qw0gjLJqSSppufKcK6lC1zhjU9SQERrRSzsZ0d817x+Z/7T+1WB5Jan9IRIkwejzGkcc8tSQMKP4DPP8ZjpaPvrTzfJjIFvnvKSPZHvuS8la0S5YbAhKzR1H9mILs5L2JoWUjlW10P1yX5lGl7WpqnRyr4lciC0huT6TZ1pSQmOIMJPZ1dOY0MBjTgyo1UJQBjWcS2b8rXt8o/lJB0gYimFBGQYWOqjzNNDMZ9ndsTa2YVKrM27GtRBTBPQ5gUY7uXujpYF8Xmkl8F7rQlKm+BgM+LolxB38p4yLqs4OJX88p/aaZ4ow1JN0ApceYkuxC+TCbdfeojT3TK7RFT8HBqY3nQzemAdQm0OKWjfdZBhICuD6pQ5aVpUSUXYV7TTnnUXdd2kKNVppHzjqDABs6FisRDS0WjTQGaxSjK8R4zac34Jy1qSszR/lSnVcu4nimVyaswdvbsWGBOVSGhdsCXykZYn8yI0X9ppNnNvk3BLMpSzI9g48EQxMpeyDkLhj0K5nrls722G52EMy33+9FAnIuuXAOGIYMIEdeJzVIreiCOY9lShJ4avoYDUTFHrX6azXSNK8A7uVh+WGgvf9R94DezKlUfIvmgv5L5HzQkJfNsbg/vK5dDbtkXJ9iQ5u1JYY7bmYtJhx5l1y2d2dwoX4d4Pp63Xf1KEeAFQF+sY9S2seF5uTp8mNFRuH0RMu+F+7sYJhqBvW2hRABqiWVdS3/vXosyoRlIWucAcFZ7PPpLL9cqLEVirHT0lqJU9WKztgB4dHg0eYlPd1vk0wMXth5WMvzitgdoTYD+tCAS96wCbKAcBUsHjpWm5qbIdG8XSA5pTaUp0qauCLWgUSWcLokQwJ68TH2XM210kIJhSJVu+/z/XblIuovJDsFF9BhRqt4IbhitqSVDyLIKFfNG/4XmZTEdA3h4xgHc7A5pkV34D9vkMpfQQQ6HSYFa5D4EA9mI4OALkTn+efPtBSwwiW1LXFEDBTizN1EI3lfUYp5phVIv5Jx5C+6AIwsMrQSa574w5Tz4ery520gf4c+m+XlsNy5smjdpB6wTpkeor10bO69TX1p1gM8aUjJOsYwxirtcZ3XyoOlK8mk2Yn57BrrC42CURDNS5SbL2kgXHGgfbrfF9/yVY29nvUriUzdm6FQ7c3z8VfP8Ym9Bm+E7R+IBf5DKWc89brqqv6dOW5lLtYdjBmYaXFaScoXpxs2mI7tbQuMf6jRfV5OpEwVL+O6eFsNXW7VPN8MZ/V3TKtmsK/ImaxYSiYm+HDhR6ftEvSSSL+YvCyHx5w91WvvCvL/DGmhhzLMwvbjf+o2f4EFGfvjBsv0z3sjise700KfGBmh0O2FwGgPr5a08+AHon48KJKVBhOGtP/Gwn6oxZr5tExdLsaoDcytiAtuHlr8ALdTJTkLaOwyqDyP8deFxMmA45pND0REwWPm+iEYNgGqPxQi+rIvo9ZV8VPLHBreIlsWSvfUzGo5gw0kjV5fkQDAgGLYdAeWXAPIzqCqq10bKcCWJEs5Bek10iAmPNjJcoS9WfQJpMVcqry+t7ZZFzvAtYKQA3BJKfxU4WQx0LgBx7oh57sjVwo17C90K37uLB4xjgYhBuGv6CkvfG5qJO+KhglNcdQPDRERM0/j11O72nf3kjTWwglTH4N5LRPsZT23V2c5zCr/biEpkv12GaCzaSF2/hYkwwBc754ZcYBWGcu48SKFM9iahNATofaRiYf6WDetIrJRZ7QbQVfQx1yMWiOI/Iz7PPhAgKISntYVaiZosvj6RpSp5a+LPJaCnjoar90ohUaMEA6fmQaQgFkZWQE1RGKW2tdyR25SoSzR1WCOBpCNj8J16PYqaV+jYJb5lVgrMtdLHAjxT50aIkF+cymhwcWkH5yvgPk3JQ1LZ0l8QxueDmoYibv8J/M+gyDQrfxuou06qW0ZtWFHAi2P1hJdJUuwAAlYJ+3xG2AHNWhQp5am4t5vRUNEtur4hHqnMp3G2B/43fuo8KujWimIlheSGfaNnPgHfC+b5+L45Yjj4GToFWBD+90Q8Bl2N17lC1xy3S8QlAezIQrEMlDI4/5Yog2b+KxWGoZBHp792AD1un7GsjMfMEFdt82wUTLR15jUvA95U0YyEbGdFg8OpVQa0kz4cnloUZt6VbCC8IQBY8fNhzfiIJqUb7I3LMTvzmVKqczVGM8HZLVnppuSqe1rEb5+85Z8kFIatj9Y5iZgbBLA7DYqu0zKKAKkdgI61O+XaOfaufr5v4EXK4il4mj01/mD4BoTbRdNaeUyoEILRzEwILrBgJs6YhVtrz7oy0XG0AHpLWTgm08NO5j2nrguG3fEnLJLPPsa6Mg2bsrst9MA43H2nEaAkXXeuSpKMiQesNBrn+0w4RCuSqr6JrxW04GlmDure7Jk88l3YS2L0iX+rT8l4QlbUy6Bg7tUyldmdTZX+FOIFF7t9VwT89N6eYvM87qXKJ6uspJi92/R50YyCbbTWd/yHzCaTMgpLYnDHjEgtFvcHddJ5ilaoDdmG6t43fCgBebTFIuCRhj2mcAvTKQWYb8EVpWydL4gDWilqrgnnlCkNQN1jmVsFNdpG3vkjYX13dnIElE6vjepEym+KAHGB18Mocm0EGD/i4OZ5lwhusBLYC//a6yRW+W8TjUbLRiWVmcrOqUc9IZjiXJUgI7lclKZRVrrbz5YauiyTz1eaUHQ4AAAVa9yw1/OLf9lZzcpYGgJ8K3RygfS6tBMnrG9/DNsqhEt8f7fFS17jQbLvWx7/PgyWm/YtJ6AvE63PYrHjCtBF4fIHsbXKMtaAHG724t5Of2jrzLGLUirKZI7GsLvQw5tm0AhNmPegwVAsFtuUxUq/jnXJjIYNkhum64qp8GiSm3/SVJGbK6yKYkvZ2Ji9ptJ8uhqUvp2p0pYwAAAmFAZOy07sSMp4z4MrV088cehuOx7rC+cyepka523jzmG1cnhf576rcsV11vLOOZpezTzeHS5yh6kZNngaQJfqiHAdz99GG/jXsD87vNK9jVLCEx/1w9cuGfT+M1BukniDKMWPBOZPpr6Uv1QspA78KTerOBU6JE6pZB+HYXP/BSs92jG3PbxPhw/wY2gf9PRmhgabv/Q/Y30QrikPfFarD6yR/56Dacd+tK/aqrQPWFWHxrtcKICKb5PeDtX3eY3/xMSHS4bXFGWfVJf/SK/1xtAVQXy7FbxkOir79BCDPfv5nCd55+ircDmeolpXD8MDIsivtNoASEUYnDK8cH25wXyaRT+a2WNqFYAjzn8q6uvPLDqttWa3Ieal6GVOBILqobG3ac2yz2MFbtsVenzpQoLYpV2U7S4UxXhQ54LgHT8VOPu3rysc7y52rWXNWYwGOhIF6LcDoIIG0HX+byatmhumb1ZQEgCoAcfGRWEFv+kC4rohLe8VFumIRJ68rfApChdFHO1kY5szzVNeO9WJgRTM1BLwH6gqyo2/nX61D+QmR1rWmNnaEgTR7JLhLJ2BqOCwaR+W+ATGBvCaVxxcDPgmdYHrPop9b28XxL6XeMUYboa2IVtsM+1Xd95WboiyPDx7zoH/ce8wvkITwAw6T9YKe+t5jFgpbGh+lqDVosZgbTuiiYzFDLyh43LGxlq+eYG4HZcmDFCJANMp4akjK7tTZ1AP70CqcdrR1cKX85TnGMr0MERR9bWmDwY5ORRD2A1nwl6NvwaFbL8n5TW/k8WevnKhynWnIijN5JAW2PcQ3WE6C7GGMHPart6Ft3FY09ST+dAw7Ktivf7qlraD+9Uk92Oh7+GBuOYQTHspd+IPBqw24tjnqBu1UIFpzPAkDZBTv32jLvChbKdYaebwpfSATAOA3PBekeQ6vwW4hBnpFcHIr/3dz019m+xhxciLqrw89poo2II/rHNVOVDEdTGRDQqWZWdqmWc+ZhBNn2jaWOozp99OB8Gx3Sc64PNlPXZJNc8vrN/9PzFZdNvRYGWvYkiy+UraYk+/rkWHEi/nm1jopL1GkVVRxOB542l6MNxMOhdnD0ylaYZ+zZOnG69CcPbxJCt/UyMVkZoDe9eSMvOc1qqBRByMwCCXO1vRbEYuDN2lICV9Mmd30W6zjJvHORZCpBZ6oEpTfo9aDpqk7rhWmTz6peStMruStCaF74k2G04aD7ZDrhO9sazR4jXVzkwkINF8cTBOc33sMkXbRP7Cmx2BENr2lIWKSm9YxehUOANz/cAppB6j8JHemlPARudUtoiasvslgr1keuF7fgCWuO0m5uMAgQtQwUdCsI0V1vAXuXyFSfCBAvmnMYsODaRaSByKu7W5vCBBbWlGzbnxnTr+8aLKUPMW0r/clMXdfEIlFOOfxuRdMIBnwwzQFcBFVfxtEyqpWn2gObyvxAxxz+zrujQdvLPDDcn+3aWzS721Z+mwT0DW9CBRseFzk11nmVU/y3A0EXYqGglFXW0Ei3jhBXqp3FuG95Ws2Vz1BZsjkhRKdvL+w/dOp/ytRr+/4yg9LFrUl8fstnskZ0VVv0FIJoHBGnD5LUmhKnedX2piCVXigshaA++d7hoTzClSOcmc+0BcZ4NmAzKUAUrqODTU+BoQPpxUC7aADQCGDcQ9TX5KCcGBlT+NE2zr6n3sWoBGHAyWT0Xr37jeFDQOKF/ISGREGci2Ls7ctWhN9n5Ne4qVUd90+u3G1YmMc8VlVXDKuU2kA+Q/VjdOolISxthS3nOuamlup2A3RpK+gd7CHNlcmN4+hInCTusdW6hn9lVeHXPBSt/R69tKK61x8hWfw2+BpHMQQ4+6GJpcktZjt0q9Lzt90ZiFDrFrDhjU15Kdeaz6hVdg8hu0HFLnyN8XdNkN8LL/y29yZCnKpwXVeVsEHK33Oq5o78n+8SQB+5A7NkB6mrf2EXilk9x4M28f6l3cr5KRCPH2ih7EVX8ky0DR53Zr5sJ+3pa+xnbxgA2WAAA==" alt="Logo Pasar Butur">
     <div class="brand"><b>Pasar Butur</b><small>Ereke · Buton Utara · aplikasi bisa dibuka 24 jam</small></div>
-    <span class="demo-pill">DEMO v30</span>
+    <span class="demo-pill">DEMO v31</span>
     <button class="icon-btn" id="bellBtn" type="button" aria-label="Buka notifikasi">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
       <span class="cart-count" id="bellCount">12</span></button>
@@ -1115,7 +1139,7 @@ input.kode-input{text-align:center;font-size:27px!important;font-weight:900!impo
 <div class="page" id="page-ojek">
   <div class="ojek-hero">
     <h2>Ojek pangkalan kita sendiri</h2>
-    <p>Ambil sendiri tetap pilihan utama, dan banyak penjual juga bisa antar sendiri (gratis atau Rp3.000). Ojek buat yang motornya dipakai, hujan, barang banyak, atau tidak bisa keluar — <b>tarif ojek contoh: antar pesanan sangat dekat Rp3.000 · dalam Ereke Rp5.000 · desa dekat Rp10.000 · desa tengah Rp15.000 · desa jauh kesepakatan</b>. Tiap ojek menulis sendiri titik mangkalnya — Ereke luas, kami tidak membatasi hanya dua pangkalan.</p>
+    <p>Ambil sendiri tetap pilihan utama, dan banyak penjual juga bisa antar sendiri (gratis atau Rp3.000). Ojek buat yang motornya dipakai, hujan, barang banyak, atau tidak bisa keluar — <b>tarif ojek contoh: antar pesanan sangat dekat Rp3.000 · dalam Ereke Rp5.000 · desa dekat Rp10.000 · desa tengah Rp15.000 · desa jauh tarif dasar contoh awal Rp20.000</b>. Tambahan kondisi hanya lewat Menu Tambahan Harga oleh Ojek, maksimal +Rp5.000 dan disetujui pelanggan dulu. Tiap ojek menulis sendiri titik mangkalnya — Ereke luas, kami tidak membatasi hanya dua pangkalan.</p>
     <div class="pangkalan-grid" id="pangkalanGrid"></div>
   </div>
 
@@ -1130,7 +1154,7 @@ input.kode-input{text-align:center;font-size:27px!important;font-weight:900!impo
     <p class="hint" style="font-size:15.5px">Tidak perlu mengetik jarak. Pilih <b>titik jemput</b> dan <b>tujuan</b> dari daftar titik umum dan desa — <b>tarifnya langsung tampil sebelum kamu pesan</b>. Tarif desa dihitung sampai patokan/balai desa itu.</p>
     <div class="zona-tetap-box">
       <p>📍 <b>Zona tetap: Ereke dan sekitarnya.</b> titik umum di Ereke (Zona 1) dan desa dekat — <b>Loji Pantai, Malalanda, Lantagi, Bonelipu, dan Lipu</b> (Zona 2) — tarifnya <b>tetap</b>: tampil sebelum pesan, tidak ditawar, dan ojek tidak mengubahnya. <b>Antar pesanan sangat dekat Rp3.000, dalam Ereke Rp5.000, Ereke ↔ desa dekat Rp10.000.</b></p>
-      <p>🤝 <b>Di luar zona tetap</b> (desa zona tengah/jauh, rumah jauh masuk dari patokan, barang berat, atau tujuan di luar daftar), <b>harga tambahan adalah kesepakatan antara pelanggan dan ojek</b> — <b>tertulis dan disetujui pelanggan sebelum berangkat</b>. Tidak setuju? Batal tanpa biaya. Tidak ada tambahan yang muncul tiba-tiba saat sampai.</p>
+      <p>🤝 <b>Kalau kondisinya khusus</b> (rumah jauh masuk dari patokan, barang berat/besar, hujan deras, malam, atau menunggu lama), ojek boleh mengusulkan <b>satu tambahan saja lewat Menu Tambahan Harga</b> — nominalnya ditentukan aplikasi, <b>maksimal Rp5.000 per pesanan</b>, dan <b>hanya berlaku kalau kamu menyetujui total barunya sebelum ojek berangkat</b>. Tidak setuju? Batal tanpa biaya. Sesudah kamu Setuju, harga terkunci dan tidak berubah di jalan.</p>
     </div>
     <label class="f">Titik jemput / ambil
       <select id="ojekDari" aria-label="Pilih titik jemput atau ambil">
@@ -1197,32 +1221,38 @@ input.kode-input{text-align:center;font-size:27px!important;font-weight:900!impo
       </select></label>
     <label class="f">Patokan detail / nama penerima (boleh kosong)
       <input id="ojekPatokan" type="text" placeholder="Mis. rumah dekat balai desa, atas nama Sari"></label>
-    <label class="f">Rumah jauh masuk dari patokan desa? (tambahan di luar zona tetap — kesepakatan)
-      <select id="ojekJalanMasuk" aria-label="Pilih tambahan jalan masuk jauh dari patokan">
-        <option value="0" selected>Tidak — dekat patokan, tanpa tambahan</option>
-        <option value="1">Ya, jalan masuk ±1 km — usulan tambahan contoh Rp3.000, disepakati dulu</option>
-        <option value="2">Ya, jalan masuk ±2 km — usulan tambahan contoh Rp6.000, disepakati dulu</option>
-        <option value="3">Ya, jalan masuk ±3 km — usulan tambahan contoh Rp9.000, disepakati dulu</option>
-      </select></label>
+    <div class="tambahan-info" aria-label="Menu tambahan harga oleh ojek">
+      <h4>➕ Menu Tambahan Harga oleh Ojek — adil untuk dua pihak</h4>
+      <p>Tarif zona di bawah ini adalah <b>tarif dasar</b> dan tampil sebelum kamu pesan. Ojek <b>tidak mengetik harga sendiri</b>. Kalau lokasinya atau kondisinya memang khusus, ojek hanya bisa memilih <b>satu alasan</b> dari menu ini — tidak bisa ditumpuk, dan <b>total tambahan maksimal Rp5.000</b> per pesanan, jadi tidak terlalu murah untuk ojek dan tidak bisa jadi terlalu mahal untukmu.</p>
+      <div class="tambahan-tabel">
+        <div><b>🏠 Jalan masuk jauh dari patokan</b><span class="amt">+Rp3.000</span>Rumah jauh masuk dari patokan/balai desa tujuan.</div>
+        <div><b>📦 Barang agak berat</b><span class="amt">+Rp3.000</span>Barang berat atau agak besar, masih aman dibawa motor.</div>
+        <div><b>🧺 Barang sangat berat / besar</b><span class="amt">+Rp5.000</span>Muatan besar yang membuat perjalanan jauh lebih berat.</div>
+        <div><b>🌧️ Hujan deras</b><span class="amt">+Rp2.000</span>Hanya saat hujan benar-benar turun, bukan sekadar mendung.</div>
+        <div><b>🌙 Malam hari</b><span class="amt">+Rp2.000</span>Hanya pada jam malam yang ditentukan, contoh 19.00–05.00.</div>
+        <div><b>⏳ Menunggu lama</b><span class="amt">+Rp2.000</span>5 menit pertama di titik jemput gratis; tambahan hanya kalau menunggu lebih lama.</div>
+      </div>
+      <p><b>Contoh sederhana:</b> dalam Ereke tarif dasar Rp5.000 tetap Rp5.000 kalau normal. Jalan masuk jauh, ojek mengusulkan +Rp3.000 jadi <b>Rp8.000</b>. Barang sangat berat, ojek mengusulkan +Rp5.000 jadi <b>Rp10.000</b>. Usulan itu tampil ke kamu <b>sebelum ojek berangkat</b>: tap <b>Setuju</b> kalau cocok, atau <b>Batal tanpa biaya</b> kalau tidak. Sesudah Setuju, totalnya <b>terkunci tertulis di pesanan</b> — ojek tidak boleh minta lagi di tengah jalan. Aturan yang sama berlaku kalau ojek mengantar pesanan lapak.</p>
+    </div>
     <div class="estimate" aria-live="polite">
       <span><small id="ojekHitung">✅ Zona tetap Ereke &amp; sekitarnya — tarif tetap contoh: Pasar Ereke (Zona 1) → Loji (Loji Pantai) (Zona 2)</small><span class="big" id="ojekHarga">Rp10.000</span><small id="ojekRincian">Tarif tetap zona ini. Bayar tunai sesuai tarif ini saat sampai.</small></span>
       <button class="btn btn-oranye" id="ojekBtn" type="button">Pesan Ojek</button>
     </div>
-    <p class="hint"><b>Tarif contoh: antar pesanan sangat dekat Rp3.000 · dalam Ereke Rp5.000 · desa dekat Rp10.000 · desa tengah Rp15.000 · desa jauh kesepakatan (contoh awal Rp20.000). Angka di sini contoh, belum tarif asli.</b> Tarif Rp3.000 hanya untuk antar pesanan sangat dekat — satu deretan atau sebelah pasar; antar-jemput orang di dalam Ereke mulai Rp5.000 seperti hasil kalkulator titik umum di atas. Tarif zona tetap aslinya nanti disurvei dan disepakati bersama ojek pangkalan, lalu tabelnya diperbarui di sini. Di <b>zona tetap Ereke dan sekitarnya</b>, ojek yang menerima orderan <b>menerima tarif tetap yang tampil — ojek tidak mengetik atau mengubah harga sendiri</b>, jadi tidak ada tawar-menawar atau harga kaget di tengah jalan.</p>
+    <p class="hint"><b>Tarif contoh: antar pesanan sangat dekat Rp3.000 · dalam Ereke Rp5.000 · desa dekat Rp10.000 · desa tengah Rp15.000 · desa jauh tarif dasar contoh awal Rp20.000. Angka di sini contoh, belum tarif asli.</b> Tarif Rp3.000 hanya untuk antar pesanan sangat dekat — satu deretan atau sebelah pasar; antar-jemput orang di dalam Ereke mulai Rp5.000 seperti hasil kalkulator titik umum di atas. Tarif zona tetap aslinya nanti disurvei dan disepakati bersama ojek pangkalan, lalu tabelnya diperbarui di sini. Di <b>zona tetap Ereke dan sekitarnya</b>, ojek yang menerima orderan <b>menerima tarif dasar yang tampil — ojek tidak mengetik atau mengubah harga sendiri</b>; tambahan kondisi hanya lewat Menu Tambahan Harga dan disetujui pelanggan dulu, jadi tidak ada tawar-menawar atau harga kaget di tengah jalan.</p>
     <div class="zona-tabel" aria-label="Contoh tabel tarif zona">
       <div><b>✅ ZONA TETAP — Antar pesanan sangat dekat</b><br><b>Rp3.000</b> contoh, tarif minimum ojek — satu deretan / sebelah pasar saja</div>
       <div><b>✅ ZONA TETAP — Dalam Ereke (Zona 1 → 1)</b><br><b>Rp5.000</b> contoh, tarif tetap</div>
       <div><b>✅ ZONA TETAP — Ereke ↔ desa dekat (Zona 2)</b><br><b>Rp10.000</b> contoh, tarif tetap</div>
-      <div><b>🤝 Di luar zona tetap — Ereke ↔ desa tengah (Zona 3)</b><br>Rp15.000 contoh awal, harga akhir kesepakatan tertulis</div>
-      <div><b>🤝 Di luar zona tetap — Ereke ↔ desa jauh (Zona 4)</b><br>Kesepakatan — contoh awal Rp20.000, harga akhir disepakati tertulis sebelum berangkat</div>
+      <div><b>🤝 Di luar zona tetap — Ereke ↔ desa tengah (Zona 3)</b><br><b>Rp15.000</b> tarif dasar contoh awal; tambahan kondisi hanya lewat Menu Tambahan Harga, maksimal +Rp5.000 dan disetujui sebelum berangkat</div>
+      <div><b>🤝 Di luar zona tetap — Ereke ↔ desa jauh (Zona 4)</b><br><b>Rp20.000</b> tarif dasar contoh awal; tambahan kondisi hanya lewat Menu Tambahan Harga, maksimal +Rp5.000 dan disetujui sebelum berangkat</div>
     </div>
-    <p class="hint">Antar desa mengikuti selisih zonanya. <b>Harga tambahan di luar zona tetap</b> — misalnya rumah jauh masuk dari patokan (patokan contoh <b>Rp3.000 per km jalan masuk</b>), barang berat, atau tujuan di luar daftar — adalah <b>kesepakatan pelanggan dan ojek</b>: ojek mengusulkan, <b>tertulis di pesan, dan hanya berlaku kalau pelanggan menyetujui sebelum berangkat</b>. Kalau tidak setuju, tap <b>Batal</b> tanpa biaya atau cari ojek lain.</p>
+    <p class="hint">Antar desa mengikuti selisih zonanya. <b>Tambahan harga hanya lewat Menu Tambahan Harga oleh Ojek</b> di atas: ojek wajib memilih <b>satu alasan</b>, nominalnya dari aplikasi (bukan diketik bebas), <b>maksimal +Rp5.000 per pesanan</b>, tertulis di pesanan, dan <b>hanya berlaku kalau pelanggan menyetujui total barunya sebelum ojek berangkat</b>. Kalau tidak setuju, tap <b>Batal</b> tanpa biaya. Ojek yang terlalu sering mengusulkan tambahan tanpa alasan yang sesuai kondisi bisa dilaporkan lewat Bantuan.</p>
     <h3 style="font-size:18px;margin-top:20px">Begini alur contohnya</h3>
     <ol class="alur-ojek">
-      <li><b>Tarif tampil</b> sebelum pesan — di <b>zona tetap Ereke dan sekitarnya</b> angkanya tetap; di luar zona tetap, angka contoh awal tampil dan harga tambahannya disepakati tertulis. Kamu lihat dulu, baru memutuskan.</li>
+      <li><b>Tarif dasar tampil</b> sebelum pesan — di <b>zona tetap Ereke dan sekitarnya</b> angkanya tetap; di luar zona tetap, angka contoh awal tampil. Tambahan kondisi apa pun hanya lewat <b>Menu Tambahan Harga</b> dan kamu menyetujui total barunya dulu. Kamu lihat dulu, baru memutuskan.</li>
       <li><b>Kamu pesan.</b> Notifikasi orderan masuk ke <b>WA ojek</b> berstatus Siap terdekat, dan <b>Pasar Butur mencatat pesananmu</b> supaya admin bisa memantau.</li>
       <li><b>Status 1 — Mencari ojek.</b> Orderan ditawarkan ke ojek Siap terdekat lewat WA. Ojek menekan <b>Terima Orderan</b> untuk menerima tarif itu (di zona tetap ojek tidak mengetik harga sendiri), atau <b>Lewati</b> dan orderan diteruskan ke ojek berikutnya. Status di web: <b>Mencari ojek</b>.</li>
-      <li><b>Status 2 — Ojek menerima, dalam penjemputan.</b> Nama, foto, motor, plat, reputasi ojek, dan <b>perkiraan sampai titik jemput</b> tampil di layar pelanggan. Pelanggan tap <b>Setuju</b> atau <b>Batal</b> — ojek baru berangkat menjemput setelah Setuju, termasuk menyetujui harga tambahan apa pun di luar zona tetap. Pelanggan tidak perlu bertanya-tanya ojeknya di mana.</li>
+      <li><b>Status 2 — Ojek menerima, dalam penjemputan.</b> Nama, foto, motor, plat, reputasi ojek, dan <b>perkiraan sampai titik jemput</b> tampil di layar pelanggan. Kalau ada kondisi khusus, ojek mengusulkan <b>satu tambahan dari Menu Tambahan Harga</b> (maksimal +Rp5.000) dan pelanggan melihat rincian tarif dasar + tambahan = total baru. Pelanggan tap <b>Setuju</b> atau <b>Batal tanpa biaya</b> — ojek baru berangkat menjemput setelah Setuju, dan sesudah itu harga terkunci. Pelanggan tidak perlu bertanya-tanya ojeknya di mana.</li>
       <li><b>Status 3 — Ojek sampai di titik jemput.</b> Sampai di titik jemput, ojek menekan <b>Sudah Sampai</b>. Pelanggan langsung dapat pemberitahuan: siap-siap keluar.</li>
       <li><b>Status 4 — Mengantar ke tujuan.</b> Pelanggan sudah naik / barang sudah diambil, ojek menekan <b>Mengantar ke Tujuan</b>. Perkiraan sampai tujuan tampil. Selama tahap ini status ojek <b>Sedang Antar</b> — dia <b>tidak bisa menerima orderan baru</b> sampai pengantaran ini selesai.</li>
       <li><b>Di setiap tahap</b> ada <b>perkiraan waktu</b> dan tombol <b>Hubungi Ojek lewat WA</b>. Kalau ojek terlalu lama di satu tahap, <b>Bot Penjaga mengingatkan ojek</b> dan <b>memberi tahu pelanggan</b> — tidak ada pesanan menggantung diam-diam.</li>
@@ -1243,7 +1273,7 @@ input.kode-input{text-align:center;font-size:27px!important;font-weight:900!impo
   </div>
   <div class="panel" style="margin-top:16px">
     <h3 style="font-size:19px">🗺️ Wilayah layanan ojek</h3>
-    <p class="hint" style="font-size:16px">Ojek Pasar Butur melayani <b>Ereke (Bangkudu), Loji Pantai, Malalanda, Lantagi, Bonelipu, dan Lipu</b>. Desa lain di Buton Utara boleh ditanyakan dulu — tergantung ojek yang siap. Tiap ojek menulis sendiri wilayah yang dia sanggupi di profilnya di bawah ini. <b>Wilayah ini adalah zona tetap Ereke dan sekitarnya</b>: tarifnya tetap dan tampil sebelum pesan, ojek yang menerima orderan menerima tarif tetap itu. Desa lain di luar zona tetap: harga tambahan adalah <b>kesepakatan pelanggan dan ojek, tertulis dan disetujui sebelum berangkat</b>. Tarif tetap asli disurvei ke pangkalan dulu sebelum dipakai.</p>
+    <p class="hint" style="font-size:16px">Ojek Pasar Butur melayani <b>Ereke (Bangkudu), Loji Pantai, Malalanda, Lantagi, Bonelipu, dan Lipu</b>. Desa lain di Buton Utara boleh ditanyakan dulu — tergantung ojek yang siap. Tiap ojek menulis sendiri wilayah yang dia sanggupi di profilnya di bawah ini. <b>Wilayah ini adalah zona tetap Ereke dan sekitarnya</b>: tarifnya tetap dan tampil sebelum pesan, ojek yang menerima orderan menerima tarif tetap itu. Tambahan kondisi (jalan masuk jauh, barang berat/besar, hujan deras, malam, menunggu lama) hanya lewat <b>Menu Tambahan Harga oleh Ojek</b>: satu alasan, nominal aplikasi, maksimal +Rp5.000, tertulis dan disetujui pelanggan sebelum ojek berangkat. Tarif tetap asli disurvei ke pangkalan dulu sebelum dipakai.</p>
   </div>
   <div class="sec-head"><div><h2>Ojek dan titik mangkalnya</h2><p>Nama, foto, merek motor, warna, dan nomor plat tampil sebelum berangkat, supaya penumpang tidak salah naik. Di demo ini foto ojek contoh diganti inisial — ojek asli wajib memasang foto wajah bersama motornya. Tekan nama untuk lihat profilnya.</p></div></div>
   <div class="panel" style="margin-bottom:4px">
@@ -1488,7 +1518,7 @@ var EXTRA_PRODUCTS = {
  "sembako":[["Beras /kg",14000,true,"Beras & Gula",90],["Minyak goreng 1L",18000,true,"Minyak & Telur",88],["Telur /butir",2500,false,"Minyak & Telur",86]],
  "toko-jasa":[["Tambal ban",15000,true,"Servis",95],["Ganti oli (jasa)",10000,true,"Servis",85],["Servis ringan",35000,false,"Servis",78]],
  "peralatan":[["Ember plastik",18000,true,"Alat Tukang",67],["Sapu lidi",15000,true,"Alat Tukang",50],["Bola Lampu LED 9 watt",18000,true,"Lampu & Listrik",92]],
- "ojek":[["Antar pesanan sangat dekat — satu deretan / sebelah pasar",3000,true,"Layanan Ojek",90],["Antar-jemput / kirim barang Ereke ↔ desa dekat",10000,true,"Layanan Ojek",82],["Antar-jemput / kirim barang Ereke ↔ desa tengah (contoh awal, kesepakatan)",15000,true,"Layanan Ojek",74],["Antar-jemput / kirim barang Ereke ↔ desa jauh (kesepakatan, contoh awal)",20000,true,"Layanan Ojek",66]]
+ "ojek":[["Antar pesanan sangat dekat — satu deretan / sebelah pasar",3000,true,"Layanan Ojek",90],["Antar-jemput / kirim barang Ereke ↔ desa dekat",10000,true,"Layanan Ojek",82],["Antar-jemput / kirim barang Ereke ↔ desa tengah (tarif dasar contoh awal)",15000,true,"Layanan Ojek",74],["Antar-jemput / kirim barang Ereke ↔ desa jauh (tarif dasar contoh awal)",20000,true,"Layanan Ojek",66]]
 };
 
 /* Lapak toko barangnya banyak: tidak mungkin difoto satu-satu.
@@ -2088,7 +2118,7 @@ function namaBersih(p){ return String(p.name||"").replace(/\s*\/\s*(kg|ons|ikat|
 function hargaUnit(l,p){ return rp(p.price)+' <span class="unit">'+unitOf(l,p)+'</span>'; }
 /* Tarif ojek contoh yang masuk akal: antar pesanan sangat dekat
    (satu deretan / sebelah pasar) Rp3.000, dalam Ereke Rp5.000,
-   desa dekat Rp10.000, desa tengah Rp15.000, desa jauh kesepakatan
+   desa dekat Rp10.000, desa tengah Rp15.000, desa jauh tarif dasar contoh awal Rp20.000
    (lihat tabel zona di menu Ojek). Tarif asli disurvei ke pangkalan.
    Penjual juga bisa antar sendiri: ongkirnya penjual yang menentukan
    — gratis atau Rp3.000 — dan tampil sebelum pesan. */
@@ -2106,7 +2136,7 @@ var ANTAR_KHUSUS={
   14:"Datang sendiri ke bengkel — motor dikerjakan di tempat, tidak diantar."
 };
 function antarInfo(l){
-  if(l.cat==="ojek") return "🛵 Wilayah layanan: Ereke, Loji Pantai, dan desa sekitar — tarif contoh mulai "+rp(ONGKIR_OJEK_MULAI)+" untuk antar pesanan sangat dekat, dalam Ereke "+rp(5000)+", desa dekat "+rp(10000)+", naik sesuai zona, tetap dan tampil sebelum pesan. Di luar zona tetap, harga tambahan adalah kesepakatan pelanggan dan ojek, tertulis dan disetujui sebelum berangkat.";
+  if(l.cat==="ojek") return "🛵 Wilayah layanan: Ereke, Loji Pantai, dan desa sekitar — tarif contoh mulai "+rp(ONGKIR_OJEK_MULAI)+" untuk antar pesanan sangat dekat, dalam Ereke "+rp(5000)+", desa dekat "+rp(10000)+", naik sesuai zona, tetap dan tampil sebelum pesan. Tambahan kondisi hanya lewat Menu Tambahan Harga oleh Ojek: satu alasan, nominal aplikasi, maksimal +Rp5.000, disetujui pelanggan sebelum ojek berangkat.";
   if(ANTAR_KHUSUS[l.id]) return "🚶 "+ANTAR_KHUSUS[l.id];
   if(l.cat==="lainnya"){
     if(bisaAntarPenjual(l)) return "🏍️ Bisa antar-jemput sendiri oleh penjual (ongkir "+ongkirPenjualText(l)+", penjual yang menentukan) atau datang langsung ke tempat usahanya.";
@@ -3758,11 +3788,28 @@ document.addEventListener("click",function(e){
    Tarif zona contoh tampil sebelum pesan; ojek menerima tarif itu dan
    tidak mengetik harga sendiri. Tarif asli disurvei ke pangkalan. */
 var TARIF_ZONA_CONTOH=[5000,10000,15000,20000]; /* selisih zona 0,1,2,3 — dalam Ereke/zona sama Rp5.000, desa dekat Rp10.000, desa tengah Rp15.000, desa jauh contoh awal Rp20.000 (kesepakatan). Antar pesanan sangat dekat Rp3.000 adalah tarif minimum terpisah. */
-/* Zona tetap = Ereke (Zona 1) dan desa sekitarnya (Zona 2): tarif tetap.
-   Di luar zona tetap, harga tambahan = kesepakatan pelanggan & ojek,
-   tertulis dan disetujui sebelum berangkat. */
+/* Zona tetap = Ereke (Zona 1) dan desa sekitarnya (Zona 2): tarif dasar tetap.
+   MENU TAMBAHAN HARGA OLEH OJEK: lokasi/kondisi tiap pesanan beda, jadi
+   ojek boleh mengusulkan tambahan — tapi hanya SATU alasan, nominalnya
+   ditentukan aplikasi (ojek tidak mengetik harga bebas), maksimal
+   +Rp5.000 per pesanan, pelanggan Setuju total barunya atau Batal tanpa
+   biaya SEBELUM ojek berangkat, dan sesudah Setuju harga terkunci tidak
+   berubah di jalan. Menunggu lama: 5 menit pertama gratis, diusulkan
+   ojek di titik jemput. Tarif contoh, aslinya disurvei ke pangkalan. */
 var ZONA_TETAP_MAKS=2;
-var TAMBAHAN_JALAN_MASUK_PER_KM=3000; /* patokan contoh untuk kesepakatan, disetujui pelanggan sebelum berangkat */
+var TAMBAHAN_MAKS=5000;
+var TAMBAHAN_OJEK=[
+  {id:"jalan-masuk",label:"Jalan masuk jauh dari patokan",nominal:3000,ket:"Rumah jauh masuk dari patokan/balai desa tujuan",kapan:"diterima"},
+  {id:"barang-agak-berat",label:"Barang agak berat",nominal:3000,ket:"Barang berat atau agak besar, masih aman dibawa motor",kapan:"diterima"},
+  {id:"barang-sangat-berat",label:"Barang sangat berat / besar",nominal:5000,ket:"Muatan besar yang membuat perjalanan jauh lebih berat",kapan:"diterima"},
+  {id:"hujan",label:"Hujan deras",nominal:2000,ket:"Hanya saat hujan benar-benar turun, bukan sekadar mendung",kapan:"diterima"},
+  {id:"malam",label:"Malam hari",nominal:2000,ket:"Hanya pada jam malam yang ditentukan, contoh 19.00–05.00",kapan:"diterima"},
+  {id:"menunggu",label:"Menunggu lama",nominal:2000,ket:"5 menit pertama di titik jemput gratis; ini hanya kalau menunggu lebih lama",kapan:"sampai-jemput"}
+];
+function tambahanById(id){
+  for(var i=0;i<TAMBAHAN_OJEK.length;i++) if(TAMBAHAN_OJEK[i].id===id) return TAMBAHAN_OJEK[i];
+  return null;
+}
 var ojekOrderNo=125;
 function titikOjek(id){
   var s=$(id), o=s.options[s.selectedIndex];
@@ -3773,29 +3820,24 @@ function tarifZona(z1,z2){
 }
 function hitungOjek(){
   var dari=titikOjek("ojekDari"), tujuan=titikOjek("ojekTujuan");
-  var tambahanKm=parseInt($("ojekJalanMasuk").value,10)||0;
   var zona=tarifZona(dari.zona,tujuan.zona);
-  var tambahan=tambahanKm*TAMBAHAN_JALAN_MASUK_PER_KM;
   var sama=dari.nama===tujuan.nama;
   var tetap=dari.zona<=ZONA_TETAP_MAKS && tujuan.zona<=ZONA_TETAP_MAKS;
   if(sama){
     $("ojekHarga").textContent="—";
     $("ojekHitung").textContent="Titik jemput dan tujuan masih sama";
-    $("ojekRincian").textContent="Pilih tujuan yang berbeda, tarif zonanya langsung tampil.";
+    $("ojekRincian").textContent="Pilih tujuan yang berbeda, tarif dasar zonanya langsung tampil.";
     $("ojekBtn").disabled=true;
   } else {
-    $("ojekHarga").textContent=rp(zona+tambahan);
-    $("ojekHitung").textContent=(tetap?"✅ Zona tetap Ereke & sekitarnya — tarif tetap contoh: ":"🤝 Di luar zona tetap — angka contoh awal: ")
-      +dari.nama+" (Zona "+dari.zona+") → "+tujuan.nama+" (Zona "+tujuan.zona+") = "+rp(zona)
-      +(tambahan?" + usulan tambahan jalan masuk "+tambahanKm+" km "+rp(tambahan):"");
-    $("ojekRincian").textContent=tetap && !tambahan
-      ? "Tarif tetap zona ini, tidak berubah. Bayar tunai sesuai tarif ini saat sampai."
-      : "Harga tambahan di luar zona tetap adalah kesepakatan pelanggan dan ojek — tertulis dan disetujui sebelum berangkat. Bayar tunai sesuai kesepakatan itu saat sampai.";
+    $("ojekHarga").textContent=rp(zona);
+    $("ojekHitung").textContent=(tetap?"✅ Zona tetap Ereke & sekitarnya — tarif dasar contoh: ":"🤝 Di luar zona tetap — tarif dasar contoh awal: ")
+      +dari.nama+" (Zona "+dari.zona+") → "+tujuan.nama+" (Zona "+tujuan.zona+")";
+    $("ojekRincian").textContent="Ini tarif dasarnya. Kalau ada kondisi khusus, ojek boleh mengusulkan satu tambahan lewat Menu Tambahan Harga (maksimal +"+rp(TAMBAHAN_MAKS)+") — kamu menyetujui total barunya dulu sebelum ojek berangkat, atau Batal tanpa biaya. Tanpa usulan tambahan, bayar tunai sesuai tarif dasar ini saat sampai.";
     $("ojekBtn").disabled=false;
   }
-  return {dari:dari,tujuan:tujuan,zona:zona,tetap:tetap,tambahanKm:tambahanKm,tambahan:tambahan,total:zona+tambahan,sama:sama};
+  return {dari:dari,tujuan:tujuan,zona:zona,tetap:tetap,tambahan:0,total:zona,sama:sama};
 }
-["ojekDari","ojekTujuan","ojekJalanMasuk"].forEach(function(id){
+["ojekDari","ojekTujuan"].forEach(function(id){
   $(id).addEventListener("change",hitungOjek);
 });
 $("ojekTukar").addEventListener("click",function(){
@@ -3810,10 +3852,48 @@ $("ojekLayanan").addEventListener("click",function(e){
   this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("picked",x===b); });
 });
 function rincianTarifOjek(o){
-  return (o.tetap?"✅ tarif tetap zona Ereke &amp; sekitarnya (contoh) <b>"+rp(o.zona)+"</b>"
-                 :"🤝 di luar zona tetap, angka contoh awal <b>"+rp(o.zona)+"</b> — harga akhir kesepakatan tertulis sebelum berangkat")
-    +(o.tambahan?" + usulan tambahan jalan masuk "+o.tambahanKm+" km <b>"+rp(o.tambahan)+"</b> (kesepakatan)":"")
-    +" · total bayar tunai <b>"+rp(o.total)+"</b>";
+  var dasar=(o.tetap?"✅ tarif dasar zona tetap Ereke &amp; sekitarnya (contoh) <b>"+rp(o.zona)+"</b>"
+                 :"🤝 tarif dasar contoh awal di luar zona tetap <b>"+rp(o.zona)+"</b>");
+  if(o.tambahanStatus==="ditolak" && o.tambahan){
+    return dasar+" · usulan tambahan <b>"+esc(o.tambahanAlasan)+" +"+rp(o.tambahan)+"</b> tidak disetujui — pesanan batal tanpa biaya";
+  }
+  if(o.tambahanStatus==="diusulkan" && o.tambahan){
+    return dasar+" · ➕ usulan tambahan ojek: <b>"+esc(o.tambahanAlasan)+" +"+rp(o.tambahan)+"</b> — menunggu persetujuanmu, total kalau kamu Setuju <b>"+rp(o.zona+o.tambahan)+"</b>";
+  }
+  if(o.tambahanStatus==="disetujui" && o.tambahan){
+    return dasar+" + tambahan <b>"+esc(o.tambahanAlasan)+" "+rp(o.tambahan)+"</b> (sudah kamu setujui, harga terkunci) · total bayar tunai <b>"+rp(o.total)+"</b>";
+  }
+  return dasar+" · total bayar tunai <b>"+rp(o.total)+"</b>";
+}
+/* Kartu persetujuan tambahan untuk pelanggan: rincian jelas, Setuju/Batal. */
+function tambahanUsulanHTML(o){
+  if(o.tambahanStatus!=="diusulkan" || !o.tambahan) return "";
+  var totalBaru=o.zona+o.tambahan;
+  var diJemput=o.status==="sampai-jemput";
+  return '<div class="tambahan-usulan" id="tambahanUsulan" role="status">'
+    +'<h4>➕ Ojek mengusulkan tambahan harga</h4>'
+    +'<p><b>'+esc(o.driverObj?o.driverObj.nama:"Ojek")+'</b> mengusulkan satu tambahan dengan alasan <b>'+esc(o.tambahanAlasan)+'</b>. Nominalnya dari aplikasi, bukan diketik ojek sendiri, dan tambahan per pesanan maksimal '+rp(TAMBAHAN_MAKS)+'.</p>'
+    +'<div class="tambahan-rincian">'
+    +'<div class="row"><span>Tarif dasar zona</span><b>'+rp(o.zona)+'</b></div>'
+    +'<div class="row"><span>Tambahan: '+esc(o.tambahanAlasan)+'</span><b>+'+rp(o.tambahan)+'</b></div>'
+    +'<div class="row total"><span>Total bayar tunai</span><span>'+rp(totalBaru)+'</span></div></div>'
+    +'<p>'+(diJemput
+      ? 'Ojek sudah menunggu lebih dari 5 menit gratis di titik jemput. Tap <b>Setuju</b> kalau cocok — total ini terkunci dan ojek lanjut mengantar. Tap <b>Tolak Tambahan</b> kalau tidak cocok — perjalanan tetap lanjut dengan tarif dasar '+rp(o.zona)+'.'
+      : 'Tap <b>Setuju</b> kalau cocok — total ini terkunci tertulis di pesanan dan ojek baru berangkat menjemput. Tap <b>Batal</b> kalau tidak cocok — pesanan batal <b>tanpa biaya</b>, ojek tidak berangkat.')+'</p>'
+    +'<div class="tambahan-aksi">'
+    +'<button class="btn btn-hijau" type="button" id="tambahanSetuju">👍 Setuju Total '+rp(totalBaru)+(diJemput?" — Lanjut Mengantar":" — Ojek Berangkat Menjemput")+'</button>'
+    +'<button class="btn btn-garis" type="button" id="tambahanTolak" style="color:var(--tutup);border-color:var(--tutup)">'+(diJemput?"Tolak Tambahan — Tetap "+rp(o.zona):"Batal (Tanpa Biaya)")+'</button>'
+    +'</div></div>';
+}
+/* Menu alasan di layar HP ojek: satu alasan saja, nominal aplikasi. */
+function tambahanMenuHTML(o,kapan){
+  if(o.tambahanStatus) return "";
+  var pilihan=TAMBAHAN_OJEK.filter(function(x){ return x.kapan===kapan; });
+  if(!pilihan.length) return "";
+  return '<p style="margin-top:13px"><b>➕ Menu Tambahan Harga</b> — hanya kalau kondisinya memang khusus. Pilih <b>satu alasan saja</b>; nominalnya ditentukan aplikasi, maksimal +'+rp(TAMBAHAN_MAKS)+' per pesanan. Usulanmu tampil ke pelanggan dan <b>kamu baru berangkat setelah pelanggan Setuju total barunya</b>. Tidak ada kondisi khusus? Jangan usulkan apa-apa.</p>'
+    +'<div class="tambahan-grid">'+pilihan.map(function(x){
+      return '<button type="button" data-tambahan="'+x.id+'"><b>'+esc(x.label)+'</b><span class="amt">+'+rp(Math.min(x.nominal,TAMBAHAN_MAKS))+'</span><small>'+esc(x.ket)+'</small></button>';
+    }).join("")+'</div>';
 }
 /* Reputasi ojek: bintang hanya dari orderan yang benar-benar selesai,
    satu orderan satu nilai, ojek tidak bisa menilai dirinya sendiri.
@@ -4068,7 +4148,7 @@ function bindRatingOjek(scope,cariOrder,sesudah){
    Terlalu lama di satu tahap: bot mengingatkan ojek + kabari pelanggan
    (di contoh ini dipercepat 45 detik; aslinya sekitar 5 menit). */
 function etaJemputMenit(o){ return 5; }
-function etaAntarMenit(o){ return 6+Math.abs((o.zonaTujuan||1)-(o.zonaDari||1))*6+(o.tambahanKm||0)*2; }
+function etaAntarMenit(o){ return 6+Math.abs((o.zonaTujuan||1)-(o.zonaDari||1))*6+(o.tambahanId==="jalan-masuk"&&o.tambahanStatus==="disetujui"?3:0); }
 function tahapLabel(o){
   return {menunggu:"🔎 Mencari ojek",diterima:"✅ Ojek menerima — menunggu kamu Setuju",
     penjemputan:"🛵 Ojek dalam penjemputan","sampai-jemput":"📍 Ojek sampai di titik jemput",
@@ -4104,22 +4184,36 @@ function layarOjekHTML(o){
   var isi="";
   if(o.status==="menunggu"){
     if(o.ditawari){
-      isi='<p>Orderan baru masuk ke WA-mu: <b>'+esc(o.jenis)+'</b>. Jemput/ambil: <b>'+esc(o.dari)+'</b>. Tujuan: <b>'+esc(o.tujuan)+'</b>'+(o.patokan?'. Patokan: '+esc(o.patokan):'')+'. '+(o.tetap?'Tarif tetap zona Ereke &amp; sekitarnya: ':'Di luar zona tetap, angka contoh awal: ')+'<b>'+rp(o.total)+'</b> bayar tunai. Menerima berarti menerima tarif itu.</p>'
+      isi='<p>Orderan baru masuk ke WA-mu: <b>'+esc(o.jenis)+'</b>. Jemput/ambil: <b>'+esc(o.dari)+'</b>. Tujuan: <b>'+esc(o.tujuan)+'</b>'+(o.patokan?'. Patokan: '+esc(o.patokan):'')+'. '+(o.tetap?'Tarif dasar zona tetap Ereke &amp; sekitarnya: ':'Tarif dasar contoh awal di luar zona tetap: ')+'<b>'+rp(o.zona)+'</b> bayar tunai. Menerima berarti menerima tarif dasar itu. Kalau lokasinya/kondisinya khusus, sesudah menerima kamu boleh mengusulkan <b>satu tambahan lewat Menu Tambahan Harga</b> (nominal aplikasi, maksimal +'+rp(TAMBAHAN_MAKS)+') — pelanggan menyetujui total barunya dulu sebelum kamu berangkat.</p>'
         +'<div class="btns"><button class="btn btn-hijau" type="button" id="ojekTerima">✅ Terima Orderan</button>'
         +'<button class="btn btn-garis" type="button" id="ojekLewati">Lewati — Teruskan ke Ojek Berikutnya</button></div>';
     } else {
       isi='<p>Belum ada ojek Siap yang bisa ditawari — semua sedang antar atau istirahat. Begitu ada yang kembali Siap, orderan ini langsung ditawarkan kepadanya.</p>';
     }
   } else if(o.status==="diterima"){
-    isi='<p>Kamu sudah menekan <b>Terima Orderan</b>. Pelanggan sedang melihat nama, foto, motor, plat, dan perkiraan sampaimu. <b>Jangan berangkat dulu</b> — tunggu pelanggan tap <b>Setuju</b>.</p>';
+    if(o.tambahanStatus==="diusulkan"){
+      isi='<p>Usulan tambahanmu terkirim ke pelanggan: <b>'+esc(o.tambahanAlasan)+' +'+rp(o.tambahan)+'</b>, total baru <b>'+rp(o.zona+o.tambahan)+'</b>. <b>Jangan berangkat dulu</b> — tunggu pelanggan tap <b>Setuju Total</b>. Kalau pelanggan Batal, pesanan selesai tanpa biaya dan kamu tidak berangkat.</p>'
+        +'<div class="btns"><button class="btn btn-garis" type="button" data-tarik-tambahan>Tarik Usulan Tambahan</button></div>';
+    } else {
+      isi='<p>Kamu sudah menekan <b>Terima Orderan</b> dengan tarif dasar <b>'+rp(o.zona)+'</b>. Pelanggan sedang melihat nama, foto, motor, plat, dan perkiraan sampaimu. <b>Jangan berangkat dulu</b> — tunggu pelanggan tap <b>Setuju</b>.</p>'
+        +tambahanMenuHTML(o,"diterima");
+    }
   } else if(o.status==="penjemputan"){
     isi='<p>Pelanggan sudah Setuju. Kamu sedang menuju titik jemput <b>'+esc(o.dari)+'</b>. Sudah tiba di titik jemput? Tekan tombol ini supaya pelanggan tahu dan siap-siap keluar.</p>'
       +'<div class="btns"><button class="btn btn-hijau" type="button" id="ojekSudahSampai">📍 Sudah Sampai</button></div>';
   } else if(o.status==="sampai-jemput"){
-    isi='<p>Kamu sudah di titik jemput dan pelanggan sudah diberi tahu. Pelanggan sudah naik / barang sudah diambil? Tekan tombol ini, status pelanggan berubah <b>Mengantar ke tujuan</b>.</p>'
-      +'<div class="btns"><button class="btn btn-hijau" type="button" id="ojekMengantar">🧭 Mengantar ke Tujuan</button></div>';
+    if(o.tambahanStatus==="diusulkan"){
+      isi='<p>Usulan tambahan menunggu lama terkirim ke pelanggan: <b>'+esc(o.tambahanAlasan)+' +'+rp(o.tambahan)+'</b>, total baru <b>'+rp(o.zona+o.tambahan)+'</b>. Tunggu pelanggan tap <b>Setuju</b> atau <b>Tolak Tambahan</b> sebelum lanjut mengantar.</p>'
+        +'<div class="btns"><button class="btn btn-garis" type="button" data-tarik-tambahan>Tarik Usulan Tambahan</button></div>';
+    } else {
+      isi='<p>Kamu sudah di titik jemput dan pelanggan sudah diberi tahu. Pelanggan sudah naik / barang sudah diambil? Tekan tombol ini, status pelanggan berubah <b>Mengantar ke tujuan</b>.</p>'
+        +'<div class="btns"><button class="btn btn-hijau" type="button" id="ojekMengantar">🧭 Mengantar ke Tujuan</button></div>'
+        +(o.tambahanStatus==="disetujui"
+          ? '<p>Tambahan <b>'+esc(o.tambahanAlasan)+' +'+rp(o.tambahan)+'</b> sudah disetujui pelanggan — total terkunci <b>'+rp(o.total)+'</b>, tidak ada tambahan lain.</p>'
+          : tambahanMenuHTML(o,"sampai-jemput"));
+    }
   } else if(o.status==="jalan"){
-    isi='<p>Kamu sedang mengantar ke <b>'+esc(o.tujuan)+'</b>. Sampai tujuan dan pelanggan sudah bayar tunai <b>'+rp(o.total)+'</b>? Tekan <b>Selesai Pengantaran</b> di Menu Selesai di bawah — statusmu <b>langsung kembali Siap</b>, tidak menunggu pelanggan. Pelanggan diingatkan lewat WA; kalau lupa menekan Selesai, pesanan selesai otomatis setelah beberapa jam.</p>';
+    isi='<p>Kamu sedang mengantar ke <b>'+esc(o.tujuan)+'</b>. Harga sudah terkunci <b>'+rp(o.total)+'</b>'+(o.tambahanStatus==="disetujui"?' (tarif dasar '+rp(o.zona)+' + tambahan '+esc(o.tambahanAlasan)+' '+rp(o.tambahan)+' yang sudah disetujui pelanggan)':'')+' — <b>tidak boleh minta tambahan lagi di jalan</b>. Sampai tujuan dan pelanggan sudah bayar tunai <b>'+rp(o.total)+'</b>? Tekan <b>Selesai Pengantaran</b> di Menu Selesai di bawah — statusmu <b>langsung kembali Siap</b>, tidak menunggu pelanggan. Pelanggan diingatkan lewat WA; kalau lupa menekan Selesai, pesanan selesai otomatis setelah beberapa jam.</p>';
   } else if(o.status==="selesai"){
     isi='<p>Pengantaran tercatat selesai'+(o.selesaiOtomatis?" otomatis karena pelanggan belum menekan Selesai":"")+'. Statusmu <b>Siap</b> dan bisa menerima orderan berikutnya.</p>';
   } else { return ""; }
@@ -4155,10 +4249,10 @@ function renderOjekStatus(){
       eta="⏱️ Perkiraan: biasanya ojek menerima dalam 1–3 menit (contoh). Belum ada yang menerima? Bot meneruskan ke ojek berikutnya.";
     } else if(o.status==="diterima"){
       tahapJudul="✅ "+esc(d.nama)+" menerima — dalam penjemputan setelah kamu Setuju";
-      tahapIsi="<b>"+esc(d.nama)+"</b> menekan <b>Terima Orderan</b> dan menerima tarif <b>"+rp(o.total)+"</b> itu. Cocokkan nama, foto, motor, dan platnya di bawah, lalu tap <b>Setuju</b> — ojek baru berangkat menjemput setelah kamu Setuju."
-        +(o.tetap && !o.tambahan?" Ini <b>tarif tetap zona Ereke dan sekitarnya</b> — tidak berubah di jalan.":"")
-        +(o.tambahan?" Total itu sudah termasuk usulan tambahan jalan masuk "+o.tambahanKm+" km sebesar "+rp(o.tambahan)+" — tambahan di luar zona tetap ini berlaku hanya karena kamu menyetujuinya di sini, tertulis sebelum berangkat.":"")
-        +(!o.tetap?" Rute ini <b>di luar zona tetap</b>, jadi harga akhirnya adalah <b>kesepakatanmu dengan ojek, tertulis dan disetujui sebelum berangkat</b> — tap Setuju hanya kalau angkanya cocok.":"");
+      tahapIsi="<b>"+esc(d.nama)+"</b> menekan <b>Terima Orderan</b> dan menerima tarif dasar <b>"+rp(o.zona)+"</b> itu. Cocokkan nama, foto, motor, dan platnya di bawah, lalu tap <b>Setuju</b> — ojek baru berangkat menjemput setelah kamu Setuju."
+        +(o.tambahanStatus==="diusulkan"
+          ? " Ojek mengusulkan <b>satu tambahan: "+esc(o.tambahanAlasan)+" +"+rp(o.tambahan)+"</b> lewat Menu Tambahan Harga. Periksa rinciannya di kartu usulan di bawah — tap <b>Setuju Total "+rp(o.zona+o.tambahan)+"</b> kalau cocok, atau <b>Batal tanpa biaya</b> kalau tidak. Ojek belum berangkat."
+          : " Kalau lokasinya/kondisinya khusus, ojek boleh mengusulkan <b>satu tambahan lewat Menu Tambahan Harga</b> (nominal aplikasi, maksimal +"+rp(TAMBAHAN_MAKS)+") — usulan itu tampil di sini dan hanya berlaku kalau kamu menyetujui total barunya. Tanpa usulan, harga yang kamu bayar tarif dasar ini dan tidak berubah di jalan.");
       eta="⏱️ Perkiraan ojek sampai titik jemput: ±"+etaJemputMenit(o)+" menit setelah kamu tap Setuju (contoh).";
     } else if(o.status==="penjemputan"){
       tahapJudul="🛵 Ojek dalam penjemputan";
@@ -4166,7 +4260,10 @@ function renderOjekStatus(){
       eta="⏱️ Perkiraan sampai titik jemput: ±"+etaJemputMenit(o)+" menit (contoh).";
     } else if(o.status==="sampai-jemput"){
       tahapJudul="📍 Ojek sampai di titik jemput";
-      tahapIsi="<b>"+esc(d.nama)+"</b> sudah menekan <b>Sudah Sampai</b> — dia menunggu di <b>"+esc(o.dari)+"</b>. Siap-siap keluar sekarang, cocokkan motor <b>"+esc(d.merek)+" warna "+esc(d.warna)+"</b> plat <b>"+esc(d.plat)+"</b> sebelum naik / menyerahkan barang.";
+      tahapIsi="<b>"+esc(d.nama)+"</b> sudah menekan <b>Sudah Sampai</b> — dia menunggu di <b>"+esc(o.dari)+"</b>. Siap-siap keluar sekarang, cocokkan motor <b>"+esc(d.merek)+" warna "+esc(d.warna)+"</b> plat <b>"+esc(d.plat)+"</b> sebelum naik / menyerahkan barang."
+        +(o.tambahanStatus==="diusulkan"
+          ? " Ojek mengusulkan <b>tambahan menunggu lama +"+rp(o.tambahan)+"</b> (5 menit pertama gratis) — periksa kartu usulan di bawah, lalu tap Setuju atau Tolak Tambahan sebelum lanjut mengantar."
+          : "");
       eta="⏱️ Ojek sudah tiba — berangkat begitu kamu siap.";
     } else if(o.status==="jalan" && o.adaMasalah){
       tahapJudul="⚠️ Dilaporkan ke admin";
@@ -4178,7 +4275,7 @@ function renderOjekStatus(){
       eta="";
     } else if(o.status==="jalan"){
       tahapJudul="🧭 Mengantar ke tujuan";
-      tahapIsi="<b>"+esc(d.nama)+"</b> menekan <b>Mengantar ke Tujuan</b> dan sedang menuju <b>"+esc(o.tujuan)+"</b>. Bayar tunai <b>"+rp(o.total)+"</b> sesuai tarif yang tampil di awal saat sampai. Ojek menekan <b>Selesai Pengantaran</b> dan langsung kembali Siap; kamu menekan <b>Selesai</b> kalau sudah sampai/barang diterima — lupa menekan pun tidak mengunci ojek, pesanan selesai otomatis setelah beberapa jam.";
+      tahapIsi="<b>"+esc(d.nama)+"</b> menekan <b>Mengantar ke Tujuan</b> dan sedang menuju <b>"+esc(o.tujuan)+"</b>. Bayar tunai <b>"+rp(o.total)+"</b> sesuai harga yang terkunci sebelum berangkat"+(o.tambahanStatus==="disetujui"?" (tarif dasar "+rp(o.zona)+" + tambahan "+esc(o.tambahanAlasan)+" "+rp(o.tambahan)+" yang sudah kamu setujui)":"")+" saat sampai — ojek tidak boleh minta tambahan lagi di jalan. Ojek menekan <b>Selesai Pengantaran</b> dan langsung kembali Siap; kamu menekan <b>Selesai</b> kalau sudah sampai/barang diterima — lupa menekan pun tidak mengunci ojek, pesanan selesai otomatis setelah beberapa jam.";
       eta="⏱️ Perkiraan sampai tujuan: ±"+etaAntarMenit(o)+" menit (contoh).";
     } else {
       tahapJudul="🏁 Selesai";
@@ -4196,12 +4293,13 @@ function renderOjekStatus(){
       +'</div>';
     if(o.status==="menunggu"){
       html+='<div class="wa-contoh"><p>📲 <b>Notifikasi orderan masuk ke WA ojek Siap terdekat.</b> Contoh isi pesan yang diterima ojek:</p>'
-        +'<p>“Orderan Pasar Butur '+esc(o.kode)+' — '+esc(o.jenis)+'. Jemput/ambil: '+esc(o.dari)+'. Tujuan: '+esc(o.tujuan)+(o.patokan?'. Patokan: '+esc(o.patokan):'')+'. '+(o.tetap?'Tarif tetap zona Ereke &amp; sekitarnya: ':'Di luar zona tetap, angka contoh awal: ')+rp(o.total)+' bayar tunai. Tekan <b>Terima Orderan</b> untuk menerima tarif ini, atau <b>Lewati</b>.”</p>'
-        +'<p>Di zona tetap ojek <b>tidak mengetik harga sendiri</b>; harga tambahan di luar zona tetap hanya lewat <b>kesepakatan tertulis yang kamu setujui sebelum berangkat</b>. <b>Pasar Butur mencatat pesanan ini</b> supaya admin bisa memantau.</p></div>'
+        +'<p>“Orderan Pasar Butur '+esc(o.kode)+' — '+esc(o.jenis)+'. Jemput/ambil: '+esc(o.dari)+'. Tujuan: '+esc(o.tujuan)+(o.patokan?'. Patokan: '+esc(o.patokan):'')+'. '+(o.tetap?'Tarif dasar zona tetap Ereke &amp; sekitarnya: ':'Tarif dasar contoh awal di luar zona tetap: ')+rp(o.zona)+' bayar tunai. Tekan <b>Terima Orderan</b> untuk menerima tarif dasar ini, atau <b>Lewati</b>. Kalau kondisinya khusus, usulkan satu tambahan lewat Menu Tambahan Harga dan tunggu pelanggan Setuju sebelum berangkat.”</p>'
+        +'<p>Ojek <b>tidak mengetik harga sendiri</b>. Tambahan hanya lewat <b>Menu Tambahan Harga</b>: satu alasan, nominal aplikasi, maksimal +'+rp(TAMBAHAN_MAKS)+', tertulis dan <b>kamu setujui total barunya sebelum ojek berangkat</b> — tidak setuju, Batal tanpa biaya. <b>Pasar Butur mencatat pesanan ini</b> supaya admin bisa memantau.</p></div>'
         +(o.menungguOjekSiap
           ? '<div class="menunggu-box" role="status">⏳ <b>Semua ojek sedang antar atau istirahat.</b> Pesananmu menunggu ojek yang kembali <b>Siap</b> setelah menyelesaikan pengantarannya — tidak ada ojek yang dipaksa menerima dua orderan sekaligus.</div>'
           : "");
     }
+    html+=tambahanUsulanHTML(o);
     if(d && o.status!=="menunggu"){
       html+='<div class="driver-card" style="margin-top:12px"><span class="avatar sm" style="background:var(--hijau)">'+initials(d.nama)+'</span>'
         +'<span class="grow"><b>'+esc(d.nama)+'</b> <span class="status '+d.cls+'" style="margin-top:0"><span class="dot"></span>'+d.status+'</span>'
@@ -4210,11 +4308,11 @@ function renderOjekStatus(){
         +reputasiOjekHTML(d,true)
         +'<small style="display:block;color:var(--muted);margin-top:8px">Cocokkan nama, foto, motor, warna, dan plat ini sebelum berangkat. Di contoh ini foto diganti inisial — ojek asli wajib foto wajah bersama motor. Nomor WA hanya dibagikan ke ojek yang menerima pesananmu.</small></span></div>';
     }
-    if(o.status==="diterima"){
+    if(o.status==="diterima" && o.tambahanStatus!=="diusulkan"){
       html+='<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px">'
-        +'<button class="btn btn-hijau" type="button" id="ojekSetuju" style="flex:1 1 180px">👍 Setuju — Ojek Berangkat Menjemput</button>'
+        +'<button class="btn btn-hijau" type="button" id="ojekSetuju" style="flex:1 1 180px">👍 Setuju '+rp(o.zona)+' — Ojek Berangkat Menjemput</button>'
         +'<button class="btn btn-garis" type="button" id="ojekBatal" style="flex:1 1 150px;color:var(--tutup);border-color:var(--tutup)">Batal (Tanpa Biaya)</button></div>'
-        +'<p class="hint" style="margin-top:10px">Kalau rumahmu ternyata lebih jauh masuk dari patokan, ojek harus mengusulkan tambahan (patokan contoh '+rp(TAMBAHAN_JALAN_MASUK_PER_KM)+' per km) dan menunggu persetujuanmu dulu sebelum berangkat.</p>';
+        +'<p class="hint" style="margin-top:10px">Kalau rumahmu jauh masuk dari patokan, barangnya berat, hujan deras, atau malam, ojek bisa mengusulkan <b>satu tambahan dari Menu Tambahan Harga</b> di layar HP-nya di bawah (maksimal +'+rp(TAMBAHAN_MAKS)+') — usulan itu tampil ke kamu dan ojek menunggu persetujuanmu dulu sebelum berangkat. Coba contohnya di layar ojek di bawah.</p>';
     }
     if(o.status==="jalan"){
       html+=menuSelesaiHTML(o,'id="ojekSelesaiBtn"','id="pelangganSelesaiBtn"','id="ingatkanBtn"','id="masalahBtn"','id="autoSelesaiBtn"');
@@ -4267,6 +4365,60 @@ function renderOjekStatus(){
     renderOjekStatus();
     toast("🛵 Kamu setuju — "+ojekOrder.driverObj.nama+" dalam penjemputan, perkiraan sampai titik jemput ±"+etaJemputMenit(ojekOrder)+" menit");
   });
+  /* Menu Tambahan Harga oleh ojek: satu alasan, nominal aplikasi, maks Rp5.000 */
+  box.querySelectorAll("[data-tambahan]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(ojekOrder.tambahanStatus){ toast("Satu pesanan hanya boleh satu tambahan — tambahan yang sudah ada tidak bisa ditumpuk"); return; }
+      var x=tambahanById(b.getAttribute("data-tambahan")); if(!x) return;
+      ojekOrder.tambahanId=x.id;
+      ojekOrder.tambahanAlasan=x.label;
+      ojekOrder.tambahan=Math.min(x.nominal,TAMBAHAN_MAKS);
+      ojekOrder.tambahanStatus="diusulkan";
+      ojekOrder.detail="Pesanan ojek · "+ojekOrder.driverObj.nama+" mengusulkan tambahan "+x.label+" +"+rp(ojekOrder.tambahan)+", menunggu persetujuan pelanggan · Baru saja";
+      renderOjekStatus();
+      var kartu=$("tambahanUsulan"); if(kartu) kartu.scrollIntoView({behavior:"smooth",block:"center"});
+      toast("➕ Usulan tambahan terkirim ke pelanggan: "+x.label+" +"+rp(ojekOrder.tambahan)+" — total baru "+rp(ojekOrder.zona+ojekOrder.tambahan)+". Ojek belum berangkat, tunggu pelanggan Setuju atau Batal");
+    });
+  });
+  box.querySelectorAll("[data-tarik-tambahan]").forEach(function(b){
+    b.addEventListener("click",function(){
+      ojekOrder.tambahanId=""; ojekOrder.tambahanAlasan=""; ojekOrder.tambahan=0; ojekOrder.tambahanStatus="";
+      ojekOrder.total=ojekOrder.zona; ojekOrder.tarif=ojekOrder.zona;
+      ojekOrder.detail="Pesanan ojek · "+ojekOrder.driverObj.nama+(ojekOrder.status==="diterima"?" menerima, menunggu kamu Setuju":" sampai di titik jemput")+" · Baru saja";
+      renderOjekStatus();
+      toast("Usulan tambahan ditarik — harga kembali ke tarif dasar "+rp(ojekOrder.zona));
+    });
+  });
+  var tambahanSetuju=$("tambahanSetuju"); if(tambahanSetuju) tambahanSetuju.addEventListener("click",function(){
+    ojekOrder.tambahanStatus="disetujui";
+    ojekOrder.total=ojekOrder.zona+ojekOrder.tambahan;
+    ojekOrder.tarif=ojekOrder.total;
+    if(ojekOrder.status==="diterima"){
+      masukTahap(ojekOrder,"penjemputan");
+      tandaiOjekAntar(ojekOrder.driverObj);
+      ojekOrder.detail="Pesanan ojek · "+ojekOrder.driverObj.nama+" dalam penjemputan · total terkunci "+rp(ojekOrder.total)+" · Baru saja";
+      renderOjekStatus();
+      toast("👍 Kamu setuju total "+rp(ojekOrder.total)+" — harga terkunci, "+ojekOrder.driverObj.nama+" berangkat menjemput");
+    } else {
+      ojekOrder.detail="Pesanan ojek · "+ojekOrder.driverObj.nama+" sampai di titik jemput · total terkunci "+rp(ojekOrder.total)+" · Baru saja";
+      renderOjekStatus();
+      toast("👍 Kamu setuju total "+rp(ojekOrder.total)+" — harga terkunci, ojek lanjut mengantar");
+    }
+  });
+  var tambahanTolak=$("tambahanTolak"); if(tambahanTolak) tambahanTolak.addEventListener("click",function(){
+    if(ojekOrder.status==="sampai-jemput"){
+      ojekOrder.tambahanId=""; ojekOrder.tambahanAlasan=""; ojekOrder.tambahan=0; ojekOrder.tambahanStatus="";
+      ojekOrder.total=ojekOrder.zona; ojekOrder.tarif=ojekOrder.zona;
+      ojekOrder.detail="Pesanan ojek · "+ojekOrder.driverObj.nama+" sampai di titik jemput · Baru saja";
+      renderOjekStatus();
+      toast("Tambahan ditolak — perjalanan tetap lanjut dengan tarif dasar "+rp(ojekOrder.zona));
+    } else {
+      clearTimeout(ojekTimer); clearTimeout(ojekBotTimer);
+      ojekOrder.status="batal"; ojekOrder.tambahanStatus="ditolak"; ojekOrder.detail="Dibatalkan tanpa biaya — usulan tambahan tidak disetujui";
+      renderOjekStatus();
+      toast("Pesanan dibatalkan tanpa biaya — ojek tidak berangkat, tidak ada yang perlu dibayar");
+    }
+  });
   var sudahSampai=$("ojekSudahSampai"); if(sudahSampai) sudahSampai.addEventListener("click",function(){
     masukTahap(ojekOrder,"sampai-jemput");
     ojekOrder.detail="Pesanan ojek · "+ojekOrder.driverObj.nama+" sampai di titik jemput · Baru saja";
@@ -4317,15 +4469,14 @@ $("ojekBtn").addEventListener("click",function(){
     +"\nTujuan: "+h.tujuan.nama+" (Zona "+h.tujuan.zona+")"
     +(patokan?"\nPatokan detail: "+patokan:"\nPatokan detail: ")
     +"\nNama saya: "
-    +(h.tetap?"\nTarif tetap zona Ereke & sekitarnya (contoh): ":"\nDi luar zona tetap, angka contoh awal: ")+rp(h.zona)
-    +(h.tambahan?"\nUsulan tambahan jalan masuk "+h.tambahanKm+" km: "+rp(h.tambahan):"")
-    +"\nTotal bayar tunai: "+rp(h.total)
-    +"\nTarif ini sudah tampil sebelum saya pesan. Di zona tetap mohon diterima apa adanya (tidak mengubah harga sendiri). Harga tambahan di luar zona tetap adalah kesepakatan kita berdua: usulkan tertulis (patokan contoh "+rp(TAMBAHAN_JALAN_MASUK_PER_KM)+" per km jalan masuk) dan tunggu saya Setuju sebelum berangkat. Terima kasih.";
+    +(h.tetap?"\nTarif dasar zona tetap Ereke & sekitarnya (contoh): ":"\nTarif dasar contoh awal di luar zona tetap: ")+rp(h.zona)
+    +"\nTotal bayar tunai kalau tanpa tambahan: "+rp(h.total)
+    +"\nTarif dasar ini sudah tampil sebelum saya pesan, mohon diterima apa adanya (tidak mengubah harga sendiri). Kalau ada kondisi khusus (jalan masuk jauh dari patokan, barang berat/besar, hujan deras, malam, atau menunggu lama), usulkan lewat Menu Tambahan Harga: satu alasan saja, nominal dari aplikasi, maksimal +"+rp(TAMBAHAN_MAKS)+", dan tunggu saya Setuju total barunya sebelum berangkat. Sesudah saya Setuju harga terkunci, tidak berubah di jalan. Terima kasih.";
   function mulaiPesananOjek(){
     ojekOrderNo++;
     ojekOrder={jenis:ojekJenis,kode:"PB-PSN-"+pbPad(ojekOrderNo),dari:h.dari.nama,tujuan:h.tujuan.nama,patokan:patokan,
       zonaDari:h.dari.zona,zonaTujuan:h.tujuan.zona,
-      zona:h.zona,tetap:h.tetap,tambahanKm:h.tambahanKm,tambahan:h.tambahan,total:h.total,tarif:h.total,status:"menunggu",driver:"",
+      zona:h.zona,tetap:h.tetap,tambahan:0,tambahanId:"",tambahanAlasan:"",tambahanStatus:"",total:h.total,tarif:h.total,status:"menunggu",driver:"",
       title:ojekJenis+": "+h.dari.nama+" → "+h.tujuan.nama,lapakId:11,
       detail:"Pesanan ojek · Mencari ojek · Baru saja",
       antarOjek:true,jenisOjek:true,driverObj:null,ditawari:null,dilewati:[],menungguOjekSiap:false,botIngat:false,
@@ -4356,7 +4507,7 @@ $("ojekBtn").addEventListener("click",function(){
     })();
   }
   openSheet("Pesan Ojek — "+ojekJenis,
-    '<p class="hint">'+(h.tetap && !h.tambahan?'✅ <b>Zona tetap Ereke dan sekitarnya</b> — tarif tetap contoh <b>'+rp(h.total)+'</b> sudah tampil sebelum pesan dan tidak berubah.':'🤝 Angka contoh <b>'+rp(h.total)+'</b> sudah tampil sebelum pesan. Harga tambahan di luar zona tetap adalah <b>kesepakatan pelanggan dan ojek, tertulis dan disetujui sebelum berangkat</b>.')+' Orderan ini masuk sebagai notifikasi ke <b>WA ojek Siap terdekat</b>, dan <b>Pasar Butur mencatat pesanannya</b>. Statusnya bertahap dan terlihat di web: <b>Mencari ojek → Ojek menerima, dalam penjemputan → Sampai di titik jemput → Mengantar ke tujuan → Selesai</b>. Ojek menekan <b>Terima Orderan</b>, kamu tap <b>Setuju</b> atau <b>Batal</b> sebelum dia berangkat menjemput, lalu ojek menekan <b>Sudah Sampai</b> dan <b>Mengantar ke Tujuan</b> di tahapnya. Tiap tahap ada perkiraan waktu dan tombol hubungi ojek lewat WA. Selama mengantar status ojek <b>Sedang Antar</b> dan tidak bisa menerima orderan baru; sampai tujuan ojek menekan <b>Selesai Pengantaran</b> dan langsung kembali Siap, tidak menunggu kamu. Kamu menekan <b>Selesai</b> kalau sudah sampai — lupa atau ribet menekan pun tidak apa-apa, kamu diingatkan lewat WA lalu pesanan selesai otomatis setelah beberapa jam, dan bintang tetap bisa diberikan kapan saja. Belum sampai / ada masalah? Tekan tombolnya, pesanan tidak selesai otomatis dan admin yang memeriksa.</p>'
+    '<p class="hint">'+(h.tetap?'✅ <b>Zona tetap Ereke dan sekitarnya</b> — tarif dasar contoh <b>'+rp(h.total)+'</b> sudah tampil sebelum pesan.':'🤝 Tarif dasar contoh awal <b>'+rp(h.total)+'</b> sudah tampil sebelum pesan.')+' Kalau ada kondisi khusus, ojek boleh mengusulkan <b>satu tambahan lewat Menu Tambahan Harga</b> (nominal aplikasi, maksimal +'+rp(TAMBAHAN_MAKS)+') — kamu menyetujui total barunya dulu sebelum ojek berangkat, atau Batal tanpa biaya. Sesudah Setuju harga terkunci.'+' Orderan ini masuk sebagai notifikasi ke <b>WA ojek Siap terdekat</b>, dan <b>Pasar Butur mencatat pesanannya</b>. Statusnya bertahap dan terlihat di web: <b>Mencari ojek → Ojek menerima, dalam penjemputan → Sampai di titik jemput → Mengantar ke tujuan → Selesai</b>. Ojek menekan <b>Terima Orderan</b>, kamu tap <b>Setuju</b> atau <b>Batal</b> sebelum dia berangkat menjemput, lalu ojek menekan <b>Sudah Sampai</b> dan <b>Mengantar ke Tujuan</b> di tahapnya. Tiap tahap ada perkiraan waktu dan tombol hubungi ojek lewat WA. Selama mengantar status ojek <b>Sedang Antar</b> dan tidak bisa menerima orderan baru; sampai tujuan ojek menekan <b>Selesai Pengantaran</b> dan langsung kembali Siap, tidak menunggu kamu. Kamu menekan <b>Selesai</b> kalau sudah sampai — lupa atau ribet menekan pun tidak apa-apa, kamu diingatkan lewat WA lalu pesanan selesai otomatis setelah beberapa jam, dan bintang tetap bisa diberikan kapan saja. Belum sampai / ada masalah? Tekan tombolnya, pesanan tidak selesai otomatis dan admin yang memeriksa.</p>'
     +msgEditHTML("ojekMsgEdit",msg)
     +'<button class="btn btn-wa" type="button" id="ojekWaKirim">💬 Kirim Lewat WhatsApp</button>'
     +'<button class="btn btn-garis" type="button" id="ojekWaSalin">📋 Salin Pesan</button>'
@@ -4421,7 +4572,7 @@ function openDriverProfil(i){
         +'<p>📍 Titik mangkal (ditulis sendiri): <b>'+esc(d.pangkalan)+'</b></p>'
         +'<p>🗺️ Wilayah layanan: '+esc(d.wilayah)+'</p>'
         +'<p class="motor-line">🛵 '+esc(d.merek)+' · warna '+esc(d.warna)+' <span class="plat besar">'+esc(d.plat)+'</span></p>'
-        +'<p>📍 <b>Zona tetap Ereke dan sekitarnya</b> (Ereke + Loji Pantai, Malalanda, Lantagi, Bonelipu, Lipu): tarifnya tetap, tampil sebelum pesan, ojek menerima tarif tetap itu dan tidak mengubah harga sendiri. <b>Di luar zona tetap</b>, harga tambahan adalah <b>kesepakatan pelanggan dan ojek — tertulis dan disetujui sebelum berangkat</b>. Tarif tetap asli disurvei ke pangkalan.</p>'
+        +'<p>📍 <b>Zona tetap Ereke dan sekitarnya</b> (Ereke + Loji Pantai, Malalanda, Lantagi, Bonelipu, Lipu): tarif dasarnya tetap, tampil sebelum pesan, ojek menerima tarif dasar itu dan tidak mengetik harga sendiri. Kalau kondisinya khusus, ojek hanya bisa mengusulkan <b>satu tambahan lewat Menu Tambahan Harga</b> (jalan masuk jauh +Rp3.000, barang agak berat +Rp3.000, barang sangat berat/besar +Rp5.000, hujan deras/malam/menunggu lama +Rp2.000; maksimal +Rp5.000 per pesanan) — pelanggan menyetujui total barunya dulu sebelum ojek berangkat, atau Batal tanpa biaya. Sesudah Setuju harga terkunci. Tarif tetap asli disurvei ke pangkalan.</p>'
         +(d.sim?'<p class="sim-note">'+esc(d.sim)+'</p>':"")
         +'<p class="pat">Penumpang melihat nama, foto, motor, warna, dan plat sebelum berangkat — cocokkan dulu, jadi sama-sama aman dan tidak salah naik. Ada keluhan? Sampaikan lewat Bantuan.</p></div>'
         +'<button class="btn btn-hijau" type="button" id="driverPesan"'+(d.status==="Siap"?"":" disabled")+'>'+(d.status==="Siap"?"Pesan Ojek Ini":d.status==="Sedang Antar"?"🟡 Sedang Antar — Belum Bisa Dipesan":"⚪ Istirahat — Belum Bisa Dipesan")+'</button>'
@@ -5980,6 +6131,7 @@ function subDiikuti(){
 /* ---------- akun resmi, notifikasi, tentang, peraturan ---------- */
 var resmiFollow=false;
 var RESMI_POSTS=[
+ ["Hari ini","Pembaruan Pasar Butur v31: sekarang ada Menu Tambahan Harga oleh Ojek, supaya tarif tidak terlalu murah untuk ojek dan tidak bisa jadi terlalu mahal untuk pelanggan. Tarif dasar zona tetap tampil sebelum pesan (sangat dekat Rp3.000, dalam Ereke Rp5.000, desa dekat Rp10.000, desa tengah Rp15.000, desa jauh contoh awal Rp20.000). Kalau lokasinya/kondisinya khusus, ojek hanya bisa memilih satu alasan: jalan masuk jauh dari patokan +Rp3.000, barang agak berat +Rp3.000, barang sangat berat/besar +Rp5.000, hujan deras +Rp2.000, malam hari +Rp2.000, menunggu lama +Rp2.000 (5 menit pertama gratis). Nominalnya ditentukan aplikasi, maksimal +Rp5.000 per pesanan, dan pelanggan menyetujui total barunya dulu sebelum ojek berangkat — tidak setuju, Batal tanpa biaya. Sesudah Setuju harga terkunci, ojek tidak boleh minta lagi di jalan. Contoh: dalam Ereke Rp5.000 tetap Rp5.000 kalau normal, jalan masuk jauh jadi Rp8.000, barang sangat berat jadi Rp10.000. Angka ini contoh, tarif asli disurvei bersama ojek pangkalan."],
  ["Hari ini","Pembaruan Pasar Butur v30: tarif ojek contoh dibuat lebih masuk akal dan profesional — antar pesanan sangat dekat (satu deretan / sebelah pasar) Rp3.000, dalam Ereke Rp5.000, desa dekat Rp10.000, desa tengah Rp15.000, dan desa jauh kesepakatan dengan contoh awal Rp20.000, harga akhir disepakati tertulis sebelum berangkat. Di etalase ojek tiap layanan sekarang beda jarak dan beda harga, tidak ada lagi dua layanan sama-sama murah. Penjual yang antar sendiri ongkirnya gratis atau Rp3.000, tampil sebelum pesan, dan ambil sendiri tetap gratis. Angka tarif ini contoh, tarif asli disurvei dan disepakati bersama ojek pangkalan."],
  ["Hari ini","Pembaruan Pasar Butur v29: kalau pelanggan lupa menekan Selesai, ojek tidak terkunci. Ojek menekan Selesai Pengantaran = statusnya langsung kembali Siap dan bisa menerima orderan lagi. Pelanggan diingatkan lewat WA/aplikasi; kalau tetap belum menekan setelah beberapa jam, pesanan dianggap selesai sendiri dan tercatat, bintang dan komentar tetap bisa diberikan kapan saja. Kalau pelanggan menekan Belum Sampai / Ada Masalah, pesanan tidak selesai otomatis dan masuk laporan ke admin."],
  ["Hari ini","Pembaruan Pasar Butur v10: keranjang sekarang menuliskan dengan jelas nama lapak, barang dan jumlahnya, subtotal tiap lapak, ongkir perkiraan, total keseluruhan, dan kalimat “Uang yang perlu disiapkan sekitar Rp…” sebelum tombol Pesan Lewat WA. Arti tiga tanda juga tertulis ringkas di beranda dan profil: Sudah Diperiksa = lapak asli diperiksa admin, gratis; PROMOSI = bayar supaya tampil di depan, bukan jaminan lebih terpercaya; RESMI = akun Pasar Butur. Ulasan SIMULASI — belum ada transaksi asli ditandai sama di semua profil, bukan transaksi asli. Iklan berjalan berlabel IKLAN di beranda membuka Paket Promosi dan hilang saat kamu mencari barang, supaya pencarian tidak terganggu."],
@@ -6135,8 +6287,8 @@ function subPeraturan(){
     +'<ul><li>Identitas jelas: nama, foto bersama motor (wajah dan motor kelihatan), merek dan jenis motor, warna, nomor plat, titik pangkalan yang ditulis sendiri, dan wilayah layanan tertulis di profil. Penumpang mencocokkannya sebelum berangkat.</li>'
     +'<li>Status diperbarui: Siap, Sedang Antar, atau Istirahat. Ojek yang <b>Sedang Antar tidak bisa menerima orderan baru</b> — orderan hanya ditawarkan ke ojek Siap. Penyelesaian tidak bergantung pada pelanggan, karena pelanggan bisa lupa atau merasa ribet menekan tombol. Ojek menekan <b>Selesai Pengantaran</b> adalah yang utama: orderan selesainya bertambah dan statusnya <b>langsung kembali Siap</b> dan bisa dipesan pelanggan lain, <b>tidak menunggu pelanggan</b>. Pelanggan menekan <b>Selesai</b> kalau sudah sampai/barang diterima dan diingatkan lewat WA/aplikasi; kalau setelah <b>beberapa jam</b> tetap belum menekan, pesanan <b>dianggap selesai sendiri dan tercatat</b>, dan bintang serta komentar tetap bisa diberikan kapan saja. Kalau pelanggan menekan <b>Belum Sampai / Ada Masalah</b>, pesanan <b>tidak selesai otomatis</b> dan masuk laporan ke admin. Berlaku juga pesanan lapak yang diantar ojek.</li>'
     +'<li><b>Status orderan bertahap dan terlihat pelanggan:</b> Mencari ojek → Ojek menerima, dalam penjemputan (nama, foto, motor, plat, perkiraan sampai tampil) → Ojek sampai di titik jemput → Mengantar ke tujuan → Selesai. Ojek menekan <b>Terima Orderan</b>, <b>Sudah Sampai</b>, <b>Mengantar ke Tujuan</b>, lalu <b>Selesai Pengantaran</b> di tiap tahapnya. Tiap tahap ada perkiraan waktu dan tombol hubungi ojek lewat WA; kalau terlalu lama di satu tahap, bot mengingatkan ojek dan memberi tahu pelanggan.</li>'
-    +'<li><b>Zona tetap Ereke dan sekitarnya</b> (titik umum Ereke dan desa dekat: Loji Pantai, Malalanda, Lantagi, Bonelipu, Lipu) tarifnya <b>tetap</b>, tampil sebelum pesan. Ojek yang menerima orderan menerima tarif tetap itu dan tidak mengetik atau mengubah harga sendiri.</li>'
-    +'<li><b>Harga tambahan di luar zona tetap</b> (desa zona tengah/jauh, jalan masuk jauh dari patokan, barang berat, tujuan di luar daftar) adalah <b>kesepakatan antara pelanggan dan ojek</b>: diusulkan ojek, <b>tertulis, dan disetujui pelanggan sebelum berangkat</b>. Pelanggan boleh menolak dan membatalkan tanpa biaya — tidak ada tambahan mendadak di jalan atau saat sampai.</li>'
+    +'<li><b>Zona tetap Ereke dan sekitarnya</b> (titik umum Ereke dan desa dekat: Loji Pantai, Malalanda, Lantagi, Bonelipu, Lipu) tarif dasarnya <b>tetap</b>, tampil sebelum pesan. Ojek yang menerima orderan menerima tarif dasar itu dan tidak mengetik atau mengubah harga sendiri.</li>'
+    +'<li><b>Menu Tambahan Harga oleh Ojek:</b> kalau lokasi/kondisinya khusus, ojek boleh mengusulkan <b>satu alasan saja</b> — jalan masuk jauh dari patokan <b>+Rp3.000</b>, barang agak berat <b>+Rp3.000</b>, barang sangat berat/besar <b>+Rp5.000</b>, hujan deras <b>+Rp2.000</b>, malam hari pada jam yang ditentukan <b>+Rp2.000</b>, atau menunggu lama <b>+Rp2.000</b> (5 menit pertama di titik jemput gratis). Nominalnya ditentukan aplikasi, <b>maksimal +Rp5.000 per pesanan</b> dan tidak bisa ditumpuk. Usulan <b>tertulis di pesanan dan hanya berlaku kalau pelanggan menyetujui total barunya sebelum ojek berangkat</b>; pelanggan boleh menolak dan membatalkan tanpa biaya. Sesudah pelanggan Setuju, <b>harga terkunci</b> — ojek dilarang meminta tambahan lagi di jalan atau saat sampai. Mengusulkan tambahan tanpa alasan yang sesuai kondisi bisa dilaporkan dan ditindak admin.</li>'
     +'<li><b>Reputasi ojek</b> tampil di kartu, profil, dan layar persetujuan pelanggan: bintang ojek, jumlah orderan selesai, dan jumlah orderan yang dibatalkan ojek. Bintang dan komentar hanya bisa diberikan pelanggan setelah pengantaran selesai dan tercatat — termasuk yang selesai otomatis karena pelanggan lupa menekan Selesai — kapan saja sesudahnya, satu orderan satu nilai, dan ojek tidak bisa menilai dirinya sendiri.</li>'
     +'<li>Keluhan penumpang dan ojek diselesaikan lewat Bantuan, admin yang menengahi.</li></ul>'
     +'<h3>5. Promosi dan iklan</h3>'
@@ -6164,7 +6316,7 @@ function subPeraturan(){
     +'<li>Kalau harga atau stok berubah, perbarui dulu di lapak sebelum pembeli memesan.</li></ul>'
     +'<p><b>Untuk ojek:</b></p>'
     +'<ul><li>Ojek bertanggung jawab atas kendaraan dan perjalanan yang diterima: motor layak jalan, berkendara hati-hati, dan mengantar sampai tujuan yang disepakati.</li>'
-    +'<li>Tarif zona tetap Ereke dan sekitarnya tidak berubah. Tambahan biaya apa pun di luar zona tetap adalah kesepakatan pelanggan dan ojek — harus tertulis dan disetujui sebelum berangkat, tidak mendadak di jalan.</li></ul>'
+    +'<li>Tarif dasar zona tetap Ereke dan sekitarnya tidak berubah sendiri. Tambahan biaya apa pun hanya lewat Menu Tambahan Harga oleh Ojek: satu alasan, nominal aplikasi, maksimal +Rp5.000 per pesanan, tertulis dan disetujui pelanggan sebelum ojek berangkat, lalu harga terkunci — tidak mendadak di jalan.</li></ul>'
     +'<p><b>Kalau terjadi penipuan atau masalah:</b></p>'
     +'<ul><li>Laporkan lewat <b>Bantuan &amp; Pengaduan</b> di aplikasi. Ceritakan kejadiannya dan simpan nomor laporanmu.</li>'
     +'<li>Admin memeriksa laporan dan <b>membekukan akun yang terbukti bersalah</b>. Admin membantu mempertemukan kedua pihak supaya masalah bisa diselesaikan.</li>'
@@ -6432,7 +6584,7 @@ function subBantuan(){
     +'<details><summary>Website buka 24 jam, lapaknya buka terus?</summary><p>Tidak. Websitenya bisa dibuka 24 jam untuk lihat-lihat, tetapi lapak pinggir jalan jamnya tidak tetap. Karena itu ada kabar hari ini: <b>BUKA</b> (hijau), <b>SEGERA BUKA</b> (kuning), <b>TUTUP HARI INI</b> (merah, ada alasannya), <b>HABIS</b> (abu), atau <b>BELUM ADA KABAR</b>. Status yang lupa diperbarui kedaluwarsa sendiri, jadi titik hijaunya tidak bohong.</p></details>'
     +'<details><summary>Apa beda 🛡️ Sudah Diperiksa dengan centang biru PROMOSI?</summary><p><b>Sudah Diperiksa</b> = lapaknya terbukti ada: nomor WA aktif, foto lapak asli, titik lokasi jelas. Wajib dan tidak bisa dibeli. <b>PROMOSI centang biru</b> = lapak itu membayar iklan. Promosi bukan jaminan laris dan bukan tanda terpercaya.</p></details>'
     +'<details><summary>Daftar jualan langsung tampil?</summary><p>Tidak. Ditinjau dulu paling lama 1×24 jam: Menunggu Pemeriksaan → Sedang Diperiksa → Disetujui atau Ditolak + alasan. Foto lapak dan foto barang harus asli milikmu di tempat jualanmu — foto dari tempat lain ditolak.</p></details>'
-       +'<details><summary>Tarif ojek berapa? Penjual bisa antar sendiri?</summary><p><b>Tarif ojek contoh: antar pesanan sangat dekat (satu deretan / sebelah pasar) Rp3.000, dalam Ereke Rp5.000</b>, naik sesuai zona: desa dekat Rp10.000, desa tengah Rp15.000, desa jauh kesepakatan dengan contoh awal Rp20.000 (harga akhir disepakati tertulis sebelum berangkat, di luar zona tetap). <b>Banyak penjual juga bisa antar sendiri</b> — tombol <b>Pesan Diantar Penjual</b> ongkirnya gratis atau Rp3.000, penjual yang menentukan dan tertulis sebelum pesan. Ambil sendiri selalu gratis. <b>Zona tetap Ereke dan sekitarnya</b> (titik umum Ereke + Loji Pantai, Malalanda, Lantagi, Bonelipu, Lipu) tarifnya <b>tetap</b>: pilih titik jemput dan tujuan, tarif tetap contoh langsung tampil sebelum pesan, dan ojek menerima tarif itu tanpa mengubah harga sendiri. Tarif tetap asli disurvei dan disepakati bersama ojek pangkalan. <b>Di luar zona tetap</b>, harga tambahan adalah <b>kesepakatan pelanggan dan ojek — tertulis dan disetujui sebelum berangkat</b>; tidak setuju boleh batal tanpa biaya.</p></details>'
+       +'<details><summary>Tarif ojek berapa? Penjual bisa antar sendiri?</summary><p><b>Tarif ojek contoh: antar pesanan sangat dekat (satu deretan / sebelah pasar) Rp3.000, dalam Ereke Rp5.000</b>, naik sesuai zona: desa dekat Rp10.000, desa tengah Rp15.000, desa jauh tarif dasar contoh awal Rp20.000. <b>Banyak penjual juga bisa antar sendiri</b> — tombol <b>Pesan Diantar Penjual</b> ongkirnya gratis atau Rp3.000, penjual yang menentukan dan tertulis sebelum pesan. Ambil sendiri selalu gratis. <b>Zona tetap Ereke dan sekitarnya</b> (titik umum Ereke + Loji Pantai, Malalanda, Lantagi, Bonelipu, Lipu) tarif dasarnya <b>tetap</b>: pilih titik jemput dan tujuan, tarif dasar contoh langsung tampil sebelum pesan, dan ojek menerima tarif dasar itu tanpa mengetik harga sendiri. Tarif tetap asli disurvei dan disepakati bersama ojek pangkalan. Kalau lokasinya/kondisinya khusus, ojek boleh mengusulkan <b>satu tambahan lewat Menu Tambahan Harga</b>: jalan masuk jauh dari patokan +Rp3.000, barang agak berat +Rp3.000, barang sangat berat/besar +Rp5.000, hujan deras +Rp2.000, malam hari +Rp2.000, menunggu lama +Rp2.000 (5 menit pertama gratis). Nominalnya dari aplikasi, <b>maksimal +Rp5.000 per pesanan</b>, tidak bisa ditumpuk, dan <b>hanya berlaku kalau kamu menyetujui total barunya sebelum ojek berangkat</b> — tidak setuju, Batal tanpa biaya. Sesudah Setuju harga terkunci dan ojek tidak boleh minta lagi di jalan. Contoh: dalam Ereke Rp5.000 tetap Rp5.000 kalau normal; jalan masuk jauh jadi Rp8.000; barang sangat berat jadi Rp10.000.</p></details>'
     +'<details><summary>Status ojeknya bagaimana? Saya tahu ojeknya di mana?</summary><p>Status orderan ojek <b>bertahap dan terlihat di web</b>, jadi kamu tidak menunggu tanpa kabar: <b>1) Mencari ojek</b> — orderan ditawarkan ke ojek Siap terdekat; <b>2) Ojek menerima, dalam penjemputan</b> — nama, foto, motor, plat, dan perkiraan sampai titik jemput tampil, kamu tap Setuju lalu ojek berangkat menjemput; <b>3) Ojek sampai di titik jemput</b> — ojek menekan Sudah Sampai, kamu siap-siap keluar; <b>4) Mengantar ke tujuan</b> — perkiraan sampai tujuan tampil; <b>5) Selesai</b> — ojek menekan Selesai Pengantaran dan langsung kembali Siap; kamu menekan Selesai kalau sudah sampai, atau pesanan selesai otomatis setelah beberapa jam kalau kamu lupa, lalu tercatat dan kamu bisa memberi bintang kapan saja. Di tiap tahap ada <b>perkiraan waktu</b> dan tombol <b>Hubungi Ojek lewat WA</b>. Kalau ojek terlalu lama di satu tahap, bot mengingatkan ojek dan memberi tahu kamu.</p></details>'
     +'<details><summary>Kalau pelanggan lupa menekan Selesai, bagaimana?</summary><p>Biasa terjadi, dan <b>ojek tidak terkunci</b>. Penyelesaian tidak bergantung pada pelanggan: sampai tujuan dan bayar tunai, ojek menekan <b>Selesai Pengantaran</b> — orderan selesainya bertambah dan statusnya <b>langsung kembali Siap</b>, bisa menerima orderan lain, <b>tidak menunggu pelanggan</b>. Pelanggan dapat <b>pengingat di WA dan di aplikasi</b>: “Barang sudah diterima? Tekan Selesai.” Kalau dalam <b>beberapa jam</b> tetap tidak ditekan, pesanan <b>dianggap selesai sendiri dan tercatat di web</b>, dan <b>bintang serta komentar tetap bisa diberikan pelanggan kapan saja</b> sesudahnya. Sebaliknya, kalau pelanggan menekan <b>Belum Sampai / Ada Masalah</b>, pesanan <b>tidak dianggap selesai dan tidak selesai otomatis</b> — masuk <b>laporan ke admin</b>. Berlaku juga pesanan lapak yang diantar ojek — tombolnya di Akun → Riwayat Pesanan.</p></details>'
     +'<details><summary>Bintang ojek itu dari mana?</summary><p>Dari <b>orderan yang benar-benar selesai dan tercatat</b> saja: pelanggan menekan Selesai, atau pesanan selesai otomatis setelah beberapa jam karena pelanggan lupa menekan (ojeknya sudah Siap lagi sejak dia menekan Selesai Pengantaran), baru pelanggan memberi bintang dan komentar kapan saja — <b>satu orderan satu nilai</b>, dan ojek <b>tidak bisa menilai dirinya sendiri</b>. Di kartu, profil, dan layar persetujuan juga tampil <b>jumlah orderan selesai</b> dan <b>jumlah orderan yang dibatalkan ojek</b> setelah menerima, supaya pelanggan bisa menilai sebelum tap Setuju.</p></details>'
