@@ -816,6 +816,87 @@ button.lbl-kecil,button.perisai,button.label-promo{cursor:pointer;font-family:in
 .menu-bagikan button.fb .ic{background:#1877F2;border-color:#1877F2;color:#fff}
 .menu-bagikan button.salin .ic{background:var(--buka-bg);border-color:var(--hijau)}
 .menu-tutup{width:100%;margin-top:11px;min-height:50px}
+/* ---------- v22: edit akun jelas + contoh masuk WA & kode ---------- */
+.akun-demo-chip{display:inline-flex;align-items:center;background:var(--kuning);color:#4A3500;font-weight:900;font-size:12.5px;letter-spacing:.07em;padding:6px 12px;border-radius:999px;vertical-align:3px;margin-left:8px;white-space:nowrap}
+.panel .akun-demo-chip{margin-left:0}
+.akun-bio{font-size:16.5px;line-height:1.5;overflow-wrap:anywhere}
+.akun-wa-line{font-weight:800;overflow-wrap:anywhere}
+.akun-edit-aksi{display:grid;gap:11px;margin-top:18px}
+.btn-edit-besar{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:19px;padding:16px 17px;min-height:78px;font-family:inherit;box-shadow:0 8px 22px rgba(11,61,40,.22)}
+.btn-edit-besar .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.88)}
+.btn-edit-besar b{display:block;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.btn-edit-besar small{display:block;font-size:14.5px;font-weight:700;line-height:1.4;margin-top:2px;opacity:.88}
+.btn-edit-besar .chev{margin-left:auto;flex:none;font-size:27px;font-weight:900;line-height:1}
+.btn-edit-besar.edit-akun{background:#fff;color:var(--hijau-tua)}
+.btn-edit-besar.edit-lapak{background:var(--oranye);color:#3D2703}
+.btn-edit-besar:active{transform:scale(.99)}
+@media (prefers-reduced-motion:reduce){.btn-edit-besar:active{transform:none}}
+.panel .akun-edit-aksi{margin-top:15px}
+.panel .btn-edit-besar.edit-akun{background:var(--hijau);color:#fff}
+.akun-jelas{margin-top:15px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.55}
+.akun-jelas p{margin:0}
+.kode-langkah{display:grid;gap:9px;margin-top:14px}
+.kode-langkah div{display:flex;gap:11px;align-items:flex-start;background:var(--buka-bg);border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.45}
+.kode-langkah .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--hijau);color:#fff;display:grid;place-items:center;font-weight:900}
+.wa-contoh-kode{margin-top:14px;background:#E7F6EC;border:1.5px solid #BFE3CB;border-radius:18px;padding:16px}
+.wa-contoh-kode .wa-atas{font-weight:900;color:var(--hijau-tua);font-size:15px}
+.wa-bubble{margin-top:11px;background:#fff;border-radius:4px 16px 16px 16px;padding:14px 16px;box-shadow:0 3px 10px rgba(11,61,40,.12);font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.wa-bubble .kode-angka{display:block;font-size:34px;font-weight:900;letter-spacing:.18em;color:var(--hijau-tua);line-height:1.25;margin:5px 0}
+input.kode-input{text-align:center;font-size:27px!important;font-weight:900!important;letter-spacing:.22em}
+@media (max-width:560px){.btn-edit-besar{padding:15px 14px;gap:11px}.btn-edit-besar .ic{width:47px;height:47px;font-size:23px}.btn-edit-besar b{font-size:18px}.akun-demo-chip{margin-left:0;margin-top:7px}}
+/* ---------- v23: masuk CJ Kreasi / Warga, ganti akun, keluar, sesi tersimpan ---------- */
+.pilihan-akun{display:grid;gap:11px;margin-top:18px}
+.panel .pilihan-akun{margin-top:14px}
+.btn-edit-besar:disabled{opacity:.55;cursor:default}
+.btn-edit-besar.masuk-warga{background:#fff;color:var(--hijau-tua)}
+.panel .btn-edit-besar.masuk-warga{background:var(--hijau);color:#fff}
+.btn-keluar-besar{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2.5px solid #F3C6B8;background:#fff;color:var(--tutup);border-radius:19px;padding:16px 17px;min-height:78px;font-family:inherit;margin-top:11px}
+.btn-keluar-besar .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:var(--tutup-bg)}
+.btn-keluar-besar b{display:block;font-size:19px;line-height:1.25}
+.btn-keluar-besar small{display:block;font-size:14.5px;font-weight:700;line-height:1.4;margin-top:2px;opacity:.9}
+.btn-keluar-besar .chev{margin-left:auto;flex:none;font-size:27px;font-weight:900;line-height:1}
+.menu-list button.menu-keluar{color:var(--tutup)}
+.menu-list button.menu-keluar small{color:#B06A55}
+@media (max-width:560px){.btn-keluar-besar{padding:15px 14px;gap:11px}.btn-keluar-besar .ic{width:47px;height:47px;font-size:23px}.btn-keluar-besar b{font-size:18px}}
+
+/* ---------- v24: jenis usaha Lainnya + barang/jasa (nama, harga, foto, keterangan) ---------- */
+.jenis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.jenis-card{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 15px;text-align:left;color:var(--ink);font-weight:800;font-size:16px;min-height:58px;font-family:inherit;line-height:1.3}
+.jenis-card small{display:block;color:var(--muted);font-weight:600;font-size:13.5px;margin-top:2px;line-height:1.4}
+.jenis-card.picked{border-color:var(--hijau);background:var(--buka-bg)}
+.jenis-card.jenis-lainnya{grid-column:1/-1;border-style:dashed;border-color:var(--oranye);background:#FFFDF4}
+.jenis-card.jenis-lainnya.picked{border-style:solid;border-color:var(--oranye);background:var(--segera-bg)}
+.jenis-lainnya-box{margin-top:12px;background:var(--segera-bg);border:2px dashed var(--oranye);border-radius:16px;padding:15px 16px}
+.jenis-lainnya-box[hidden]{display:none}
+.jenis-lainnya-box p{margin:0;font-size:15.5px;line-height:1.55}
+.jenis-lainnya-box label.f{margin-top:12px}
+.contoh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.contoh-chips button{border:1.5px solid var(--oranye);background:#fff;color:#7A4D00;border-radius:999px;padding:9px 14px;font-weight:800;font-size:14.5px;min-height:44px;font-family:inherit}
+.usaha-item{border:1.5px solid var(--line);border-radius:16px;padding:14px 15px;margin-top:12px;background:#FFFDF8}
+.usaha-item .ui-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.usaha-item .ui-head b{font-size:15.5px;color:var(--hijau-tua)}
+.ui-del{flex:none;border:1.5px solid var(--tutup);background:#fff;color:var(--tutup);border-radius:11px;padding:8px 13px;font-weight:800;font-size:14px;min-height:44px;font-family:inherit}
+.usaha-item label.f:first-of-type{margin-top:10px}
+.item-foto-preview{margin-top:10px}
+.item-foto-preview img{max-width:100%;max-height:190px;border-radius:14px;border:1.5px solid var(--line);display:block;object-fit:cover}
+.lbl-jenis{background:var(--segera-bg);color:#7A4D00}
+.prod-ket{display:block;color:var(--muted);font-size:14.5px;line-height:1.45;margin-top:3px;overflow-wrap:anywhere}
+.prod-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card-art-foto{width:100%;height:auto;display:block;aspect-ratio:5/3;object-fit:cover}
+.item-summary{margin:11px 0 0;padding:0;list-style:none}
+.item-summary li{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.item-summary li:last-child{border-bottom:0}
+.item-summary img{width:64px;height:50px;border-radius:11px;object-fit:cover;flex:none;border:1.5px solid var(--line)}
+.item-summary .grow{flex:1;min-width:0}
+.item-summary b{display:block;overflow-wrap:anywhere}
+.item-summary small{display:block;color:var(--muted);font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.item-summary .harga-item{flex:none;font-weight:900;color:var(--hijau);white-space:nowrap}
+/* baris edit barang/jasa: nama, harga, keterangan, foto */
+.ep-row{display:block;border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;background:#FFFDF8}
+.ep-row .ep-top{display:grid;grid-template-columns:1fr 150px 50px;gap:9px;align-items:end}
+.ep-row label.f{margin-top:11px}
+.ep-row .ep-top label{margin-top:0}
+@media (max-width:560px){.jenis-grid{grid-template-columns:1fr 1fr}.jenis-card{padding:12px;font-size:15px}.ep-row .ep-top{grid-template-columns:1fr 112px 46px;gap:7px}}
 </style>
 </head>
 <body>
@@ -824,7 +905,7 @@ button.lbl-kecil,button.perisai,button.label-promo{cursor:pointer;font-family:in
   <div class="head-in">
     <img class="logo" src="data:image/webp;base64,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" alt="Logo Pasar Butur">
     <div class="brand"><b>Pasar Butur</b><small>Ereke · Buton Utara · aplikasi bisa dibuka 24 jam</small></div>
-    <span class="demo-pill">DEMO v21</span>
+    <span class="demo-pill">DEMO v24</span>
     <button class="icon-btn" id="bellBtn" type="button" aria-label="Buka notifikasi">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
       <span class="cart-count" id="bellCount">12</span></button>
@@ -838,7 +919,7 @@ button.lbl-kecil,button.perisai,button.label-promo{cursor:pointer;font-family:in
 <div class="page active" id="page-beranda">
   <section class="hero">
     <h1>Belanja kebutuhan sehari-hari, dari penjual sekitar kita.</h1>
-    <p>Pasar online lokal Ereke dan Buton Utara. Aplikasi ini bisa dibuka 24 jam untuk melihat-lihat — lapaknya buka mengikuti jam jualan masing-masing, dan statusnya tertulis jelas di tiap lapak. Mau lombok, bolam, cendol, atau ikan? Ketik seperti kata sehari-hari di kolom cari — langsung ketemu barangnya, harganya, dan lapak yang menjualnya. Punya ID lapak atau ojek? Ketik ID-nya, mis. PB-LPK-00125, atau angkanya saja (125) — lapak/ojek itu langsung ketemu. Nama, harga, dan foto di halaman ini adalah data contoh.</p>
+    <p>Pasar online lokal Ereke dan Buton Utara. Aplikasi ini bisa dibuka 24 jam untuk melihat-lihat — lapaknya buka mengikuti jam jualan masing-masing, dan statusnya tertulis jelas di tiap lapak. Mau lombok, bolam, cendol, ikan, laundry, atau tambal ban? Ketik seperti kata sehari-hari di kolom cari — langsung ketemu barang atau jasanya, harganya, dan usaha yang menyediakannya. Punya ID lapak atau ojek? Ketik ID-nya, mis. PB-LPK-00125, atau angkanya saja (125) — lapak/ojek itu langsung ketemu. Nama, harga, dan foto di halaman ini adalah data contoh.</p>
     <div class="acts">
       <button class="btn btn-oranye" type="button" id="heroDaftar">Daftar Jualan — Gratis</button>
       <button class="btn btn-garis" type="button" id="heroLapak">Lihat Lapak Buka Hari Ini</button>
@@ -846,10 +927,10 @@ button.lbl-kecil,button.perisai,button.label-promo{cursor:pointer;font-family:in
   </section>
   <div class="searchbar">
     <label class="box"><span aria-hidden="true">🔍</span>
-      <input id="search" type="search" placeholder="Cari barang atau ID: lombok, bolam, PB-LPK-00125…" aria-label="Cari barang, jualan, lapak, atau ID lapak dan ojek" autocomplete="off">
+      <input id="search" type="search" placeholder="Cari barang/jasa atau ID: lombok, laundry, tambal ban…" aria-label="Cari barang, jasa, jualan, lapak, atau ID lapak dan ojek" autocomplete="off">
     </label>
   </div>
-  <p class="search-hint">🔎 Bisa cari pakai <b>ID khusus</b>: ketik <b>PB-LPK-00125</b> (lapak), <b>PB-OJK-00045</b> (ojek), atau angkanya saja — mis. <b>125</b> atau <b>45</b>.</p>
+  <p class="search-hint">🔎 Bisa cari pakai <b>ID khusus</b>: ketik <b>PB-LPK-00125</b> (lapak), <b>PB-OJK-00045</b> (ojek), atau angkanya saja — mis. <b>125</b> atau <b>45</b>. Usaha yang kategorinya belum ada di beranda juga ketemu di sini — mis. ketik <b>laundry</b>, <b>salon</b>, <b>tukang jahit</b>, atau <b>tambal ban</b>.</p>
   <section class="id-hasil" id="idHasil" hidden aria-live="polite" aria-label="Hasil pencarian ID"></section>
   <section class="live-strip" id="liveStrip" aria-label="Lapak yang buka hari ini">
     <button class="live-head" type="button" id="liveHeadBtn" aria-expanded="false" aria-controls="liveList" aria-label="Lihat semua lapak yang buka hari ini">
@@ -871,7 +952,7 @@ button.lbl-kecil,button.perisai,button.label-promo{cursor:pointer;font-family:in
     <div id="barangSaran"></div>
   </div>
 
-  <div class="sec-head"><div><h2>Kategori</h2><p>Pilih kategori, atau tekan Semua.</p></div></div>
+  <div class="sec-head"><div><h2>Kategori</h2><p>Pilih kategori, atau tekan Semua. Usaha lain yang belum ada kategorinya di sini — bengkel, salon, laundry, tukang jahit — tetap ketemu lewat kolom cari di atas.</p></div></div>
   <div class="cats" id="cats" role="group" aria-label="Kategori"><!--STATIC-CATS--><button type="button" class="cat active" data-cat="semua" aria-label="Kategori Semua"><span class="thumb"><img src="data:image/webp;base64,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" alt=""></span><span class="nm">Semua</span></button><button type="button" class="cat" data-cat="makanan" aria-label="Kategori Makanan"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#14663F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16"/><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 10V8"/><circle cx="12" cy="6.5" r="1.2"/><path d="M3 20h18"/></svg></span><span class="nm">Makanan</span></button><button type="button" class="cat" data-cat="minuman" aria-label="Kategori Minuman"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#14663F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-1.5 18h-9z"/><path d="M6.7 9h10.6"/><path d="M14 3l2.5-1.5"/></svg></span><span class="nm">Minuman</span></button><button type="button" class="cat" data-cat="pasar-ikan" aria-label="Kategori Pasar Ikan"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#14663F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-4.5 7-6.5 10.5-6.5C17 5.5 19.5 8 21 12c-1.5 4-4 6.5-7.5 6.5C10 18.5 6 16.5 3 12z"/><circle cx="16.5" cy="10.5" r="1" fill="currentColor"/><path d="M7 8.5c1.5 2 1.5 5 0 7"/></svg></span><span class="nm">Pasar Ikan</span></button><button type="button" class="cat" data-cat="sayur" aria-label="Kategori Sayur & Buah"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#14663F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-5 0-8-3.5-8-9 4 0 6.5 1 8 3 1.5-2 4-3 8-3 0 5.5-3 9-8 9z"/><path d="M12 21V9"/><path d="M12 9c0-3 2-5 5-5 0 3-2 5-5 5z"/></svg></span><span class="nm">Sayur & Buah</span></button><button type="button" class="cat" data-cat="sembako" aria-label="Kategori Sembako"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#14663F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5z"/><path d="M6 8c2 1.6 4 2.4 6 2.4S16 9.6 18 8"/><path d="M9 3.5h6L14 8H10z"/></svg></span><span class="nm">Sembako</span></button><button type="button" class="cat" data-cat="peralatan" aria-label="Kategori Peralatan"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#14663F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-3 3 1 2.5 2.5 1a4 4 0 0 1-5.2 4.6L6 22a2.1 2.1 0 0 1-3-3l8.7-9.1a4 4 0 0 1 2.8-3.4z"/></svg></span><span class="nm">Peralatan</span></button><button type="button" class="cat" data-cat="toko-jasa" aria-label="Kategori Toko & Jasa"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#14663F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l1.2-5h13.6L20 10"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 10"/><path d="M5.5 14.5V21h13v-6.5"/><path d="M9.5 21v-4.5h5V21"/></svg></span><span class="nm">Toko & Jasa</span></button><button type="button" class="cat" data-cat="ojek" aria-label="Kategori Ojek"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#14663F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.2"/><circle cx="18.5" cy="17.5" r="3.2"/><path d="M5.5 17.5 9 10h4l2.5 7.5"/><path d="M13 10h3.5l2 7.5"/><path d="M9 10 7.5 6H5"/></svg></span><span class="nm">Ojek</span></button><!--/STATIC-CATS--></div>
 
   <button class="ad-strip" id="adStrip" type="button" data-sub-link="paket" aria-label="IKLAN untuk penjual: PROMOSI Rp30.000/bulan, daganganmu tampil di depan, lebih banyak dilihat pembeli. Gratis tetap bisa jualan. Tekan untuk membuka Paket Promosi">
@@ -1356,8 +1437,11 @@ var LAPAK = [
  {id:11,pb:"PB-OJK-00045",cat:"ojek",art:"ojek",name:"Ojek Ereke — Bang Rian",user:"ojek.bang.rian",menu:"Antar makanan & antar-jemput",price:5000,old:0,promo:"",loc:"Pangkalan Pasar Ereke",patokan:"Pangkalan Pasar Ereke, dekat pintu pasar",desa:"Bangkudu (Ereke)",kec:"Kulisusu",distM:550,statusKey:"buka",statusNote:"Siap di Pangkalan Pasar",jam:"06.00–21.00",updated:"07.35",joined:"Jan 2026",followers:860,rating:4.8,reviews:120,orderSelesai:132,dibatalkanOjek:2,verified:true,premium:true,color:"#C2501E"},
  {id:12,pb:"PB-OJK-00048",cat:"ojek",art:"ojek2",name:"Ojek Loji — Bang Fajar",user:"ojek.bang.fajar",menu:"Antar-jemput & kirim barang",price:7000,old:0,promo:"",loc:"Loji Pantai – Ereke",patokan:"Loji Pantai, dekat balai desa",desa:"Loji (Loji Pantai)",kec:"Kulisusu",distM:2000,statusKey:"segera",statusNote:"Sedang antar dari Loji Pantai, segera kembali",jam:"06.00–20.00",updated:"07.25",joined:"Feb 2026",followers:390,rating:4.7,reviews:48,orderSelesai:54,dibatalkanOjek:2,verified:true,premium:false,color:"#176B45"},
  {id:13,pb:"PB-LPK-00135",cat:"sembako",art:"beras",name:"Sembako Ibu Mina",user:"sembako.ibu.mina",menu:"Beras 5 kg",price:72000,old:0,promo:"",loc:"Pinggir jalan Ereke",patokan:"Pinggir jalan Ereke, samping warung kopi",desa:"Bangkudu (Ereke)",kec:"Kulisusu",distM:1300,statusKey:"tutup",statusNote:"Hujan",statusNext:"Besok insyaAllah jualan",jam:"07.00–21.00",updated:"06.30",joined:"Apr 2026",followers:260,rating:4.7,reviews:31,verified:true,premium:false,color:"#8A6D1F"},
- {id:14,pb:"PB-LPK-00136",cat:"toko-jasa",art:"alat",name:"Bengkel & Toko Pak Anto",user:"bengkel.pak.anto",menu:"Tambal ban",price:15000,old:0,promo:"",loc:"Persimpangan Ereke",patokan:"Persimpangan Ereke, dekat pangkalan ojek",desa:"Bonegunu",kec:"Bonegunu",distM:6500,statusKey:"belum",statusNote:"Penjual belum memberi kabar hari ini",jam:"08.00–17.00",updated:"kemarin 17.10",joined:"Jun 2026",followers:150,rating:4.6,reviews:14,verified:true,premium:false,color:"#455A64"},
- {id:15,pb:"PB-LPK-00138",cat:"toko-jasa",art:"cj",name:"CJ Kreasi",user:"cj.kreasi",menu:"Jasa CV, desain & website",price:50000,old:0,promo:"CV mulai Rp50.000",loc:"Online — Sulawesi Tenggara",patokan:"Layanan online, pesan lewat WA — melayani seluruh Indonesia",desa:"Bangkudu (Ereke)",kec:"Kulisusu",distM:1000,statusKey:"buka",statusNote:"Siap terima pesanan CV, desain, dan website",jam:"08.00–22.00",updated:"08.00",joined:"Des 2026",followers:320,rating:4.9,reviews:23,verified:true,premium:false,color:"#7A4D00"}
+ {id:14,pb:"PB-LPK-00136",cat:"toko-jasa",jenisUsaha:"Bengkel Motor",art:"alat",name:"Bengkel & Toko Pak Anto",user:"bengkel.pak.anto",menu:"Tambal ban",price:15000,old:0,promo:"",loc:"Persimpangan Ereke",patokan:"Persimpangan Ereke, dekat pangkalan ojek",desa:"Bonegunu",kec:"Bonegunu",distM:6500,statusKey:"belum",statusNote:"Penjual belum memberi kabar hari ini",jam:"08.00–17.00",updated:"kemarin 17.10",joined:"Jun 2026",followers:150,rating:4.6,reviews:14,verified:true,premium:false,color:"#455A64"},
+ {id:15,pb:"PB-LPK-00138",cat:"toko-jasa",art:"cj",name:"CJ Kreasi",user:"cj.kreasi",menu:"Jasa CV, desain & website",price:50000,old:0,promo:"CV mulai Rp50.000",loc:"Online — Sulawesi Tenggara",patokan:"Layanan online, pesan lewat WA — melayani seluruh Indonesia",desa:"Bangkudu (Ereke)",kec:"Kulisusu",distM:1000,statusKey:"buka",statusNote:"Siap terima pesanan CV, desain, dan website",jam:"08.00–22.00",updated:"08.00",joined:"Des 2026",followers:320,rating:4.9,reviews:23,verified:true,premium:false,color:"#7A4D00"},
+ {id:16,pb:"PB-LPK-00139",cat:"lainnya",jenisUsaha:"Salon",art:"salon",name:"Salon Rina Ereke",user:"salon.rina.ereke",menu:"Potong rambut",price:20000,old:0,promo:"",loc:"Pinggir jalan Ereke",patokan:"Samping toko beras, dekat Pasar Ereke",desa:"Bangkudu (Ereke)",kec:"Kulisusu",distM:950,statusKey:"buka",statusNote:"Salon buka, bisa langsung datang",jam:"09.00–20.00",updated:"08.30",joined:"Jun 2026",followers:210,rating:4.8,reviews:19,verified:true,premium:false,color:"#A33E6E"},
+ {id:17,pb:"PB-LPK-00140",cat:"lainnya",jenisUsaha:"Laundry Kiloan",art:"laundry",name:"Laundry Kiloan Dewi",user:"laundry.dewi.ereke",menu:"Cuci kiloan /kg",price:7000,old:0,promo:"",loc:"Jalan utama Ereke",patokan:"Depan bengkel motor, jalan utama Ereke",desa:"Bangkudu (Ereke)",kec:"Kulisusu",distM:1050,statusKey:"buka",statusNote:"Terima cucian hari ini",jam:"07.00–21.00",updated:"07.45",joined:"Jun 2026",followers:260,rating:4.7,reviews:22,verified:true,premium:false,color:"#2F6F96"},
+ {id:18,pb:"PB-LPK-00141",cat:"lainnya",jenisUsaha:"Tukang Jahit",art:"jahit",name:"Tukang Jahit Pak Baco",user:"jahit.pak.baco",menu:"Jahit baju",price:75000,old:0,promo:"",loc:"Dekat Pasar Ereke",patokan:"Belakang Pasar Ereke, deretan kios kain",desa:"Bangkudu (Ereke)",kec:"Kulisusu",distM:1200,statusKey:"buka",statusNote:"Terima jahitan dan permak hari ini",jam:"08.00–17.00",updated:"08.05",joined:"Jun 2026",followers:140,rating:4.9,reviews:11,verified:true,premium:false,color:"#6B4E9E"}
 ];
 
 /* Barang: [nama, harga, stok ada?, kelompok, sering dicari (0–100), unggulan/foto?] */
@@ -1434,8 +1518,8 @@ var LAPAK_PRODUCTS = {
   ["Mie instan",3500,true,"Dapur Harian",82]
  ],
  14:[ /* Bengkel & Toko Pak Anto */
-  ["Tambal ban",15000,true,"Servis",95,true],
-  ["Ganti oli (jasa)",10000,true,"Servis",85],
+  ["Tambal ban",15000,true,"Servis",95,true,"Tambal ban motor, biasanya selesai sekitar 15 menit."],
+  ["Ganti oli (jasa)",10000,true,"Servis",85,false,"Jasa ganti oli saja, oli bisa beli di bengkel."],
   ["Servis ringan",35000,true,"Servis",78],
   ["Oli mesin motor",55000,true,"Sparepart",88],
   ["Busi motor",25000,true,"Sparepart",76],
@@ -1453,6 +1537,21 @@ var LAPAK_PRODUCTS = {
   ["Katalog Produk",199000,true,"Desain",76],
   ["Website Landing Page",300000,true,"Website",90,true],
   ["Website Company Profile",600000,true,"Website",82]
+ ],
+ 16:[ /* Salon Rina Ereke — jenis usaha Lainnya: Salon */
+  ["Potong rambut",20000,true,"Salon",95,true,"Potong rambut anak dan dewasa, sudah termasuk cuci rambut."],
+  ["Cuci + blow rambut",25000,true,"Salon",82,false,"Cuci rambut lalu di-blow rapi."],
+  ["Smoothing / rebonding",150000,true,"Salon",74,false,"Harga mulai segini, tergantung panjang rambut — tanya dulu lewat WA."]
+ ],
+ 17:[ /* Laundry Kiloan Dewi — jenis usaha Lainnya: Laundry Kiloan */
+  ["Cuci kiloan /kg",7000,true,"Laundry Kiloan",95,true,"Cuci + setrika, biasanya selesai 2 hari. Antar-jemput tanya dulu."],
+  ["Setrika saja /kg",4000,true,"Laundry Kiloan",80,false,"Pakaian sudah dicuci sendiri, tinggal disetrika rapi."],
+  ["Cuci bed cover /buah",25000,true,"Laundry Kiloan",70,false,"Bed cover dan selimut tebal, selesai 2–3 hari."]
+ ],
+ 18:[ /* Tukang Jahit Pak Baco — jenis usaha Lainnya: Tukang Jahit */
+  ["Jahit baju",75000,true,"Tukang Jahit",90,true,"Bawa kain sendiri, diukur di tempat. Selesai sekitar 1 minggu."],
+  ["Permak celana",20000,true,"Tukang Jahit",85,false,"Potong dan kecilkan celana, biasanya selesai 2 hari."],
+  ["Ganti resleting",15000,true,"Tukang Jahit",78,false,"Resleting celana atau jaket, resleting baru dari penjahit."]
  ]
 };
 
@@ -1586,7 +1685,7 @@ function renderIklanGeser(){
 }
 
 function artSVG(kind){
-  var sky = {cendol:"#dff2e4",nasi:"#fff1d6",gorengan:"#ffe7de",ikanbakar:"#fdebd2",ikan:"#d9eef7",udang:"#ffe3e3",sayur:"#e2f4da",buah:"#fff3cf",alat:"#e6e9f5",dapur:"#f3e8f7",ojek:"#dff2e4",ojek2:"#fff1d6",kopi:"#f1e4d3",beras:"#fff3cf",cj:"#fff3d1"}[kind] || "#dff2e4";
+  var sky = {cendol:"#dff2e4",nasi:"#fff1d6",gorengan:"#ffe7de",ikanbakar:"#fdebd2",ikan:"#d9eef7",udang:"#ffe3e3",sayur:"#e2f4da",buah:"#fff3cf",alat:"#e6e9f5",dapur:"#f3e8f7",ojek:"#dff2e4",ojek2:"#fff1d6",kopi:"#f1e4d3",beras:"#fff3cf",cj:"#fff3d1",salon:"#fbe3ee",laundry:"#dff0f7",jahit:"#ece5f7"}[kind] || "#dff2e4";
   var inner = "";
   if(kind==="cendol"){
     inner = '<rect x="150" y="52" width="100" height="150" rx="14" fill="#ffffff" opacity=".75"/>'
@@ -1687,6 +1786,24 @@ function artSVG(kind){
       + '<path d="M168 168 q32 -22 64 0 M176 184 q24 -14 48 0" stroke="#c9b48a" stroke-width="7" fill="none" stroke-linecap="round"/>'
       + '<circle cx="104" cy="196" r="26" fill="#f5a623"/><circle cx="306" cy="196" r="22" fill="#e4572e"/>'
       + '<path d="M104 170 q2 -18 18 -24 M306 174 q2 -16 16 -20" stroke="#0b7a4b" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  } else if(kind==="salon"){
+    inner = '<circle cx="168" cy="128" r="34" fill="none" stroke="#A33E6E" stroke-width="13"/>'
+      + '<circle cx="168" cy="196" r="34" fill="none" stroke="#A33E6E" stroke-width="13"/>'
+      + '<path d="M192 108 L318 196 M192 216 L318 128" stroke="#455A64" stroke-width="13" stroke-linecap="round"/>'
+      + '<circle cx="226" cy="162" r="9" fill="#263238"/>'
+      + '<path d="M96 62 q28 -22 52 0 M282 58 q24 -18 44 2" stroke="#E58AB5" stroke-width="9" fill="none" stroke-linecap="round"/>';
+  } else if(kind==="laundry"){
+    inner = '<rect x="118" y="42" width="164" height="172" rx="18" fill="#ffffff"/>'
+      + '<rect x="118" y="42" width="164" height="34" rx="17" fill="#2F6F96"/>'
+      + '<circle cx="146" cy="59" r="8" fill="#ffffff"/><rect x="196" y="52" width="62" height="14" rx="7" fill="#ffffff" opacity=".85"/>'
+      + '<circle cx="200" cy="146" r="52" fill="#DFF0F7" stroke="#2F6F96" stroke-width="11"/>'
+      + '<path d="M160 158 q20 -18 40 0 t40 0" stroke="#5B8FB9" stroke-width="10" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="176" cy="122" r="9" fill="#ffffff"/><circle cx="222" cy="112" r="7" fill="#ffffff"/>';
+  } else if(kind==="jahit"){
+    inner = '<path d="M150 66 l44 22 30 -14 58 44 -34 34 -22 -18 v96 a12 12 0 0 1 -12 12 h-28 a12 12 0 0 1 -12 -12 v-96 l-22 18 -34 -34 z" fill="#8E7CC3"/>'
+      + '<path d="M194 88 q6 16 30 16 t30 -16" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>'
+      + '<path d="M110 206 q60 -26 118 -6 t112 -14" stroke="#E58AB5" stroke-width="7" fill="none" stroke-dasharray="13 11" stroke-linecap="round"/>'
+      + '<circle cx="322" cy="78" r="15" fill="#F5A623"/><path d="M322 66 v24 M310 78 h24" stroke="#fff" stroke-width="6" stroke-linecap="round"/>';
   } else { /* ojek */
     var body = kind==="ojek2" ? "#0b7a4b" : "#e4572e";
     inner = '<path d="M0 222 H400" stroke="#b9c9bb" stroke-width="10"/>'
@@ -1797,9 +1914,13 @@ function badgeRow(l){
   if(l.premium) h+='<button type="button" class="label-promo" data-badge-info="promosi" style="border:0;font-family:inherit">'+blueCheck()+' PROMOSI</button>';
   return h;
 }
+function jenisChipHTML(l){
+  return l.jenisUsaha ? '<span class="lbl-kecil lbl-jenis">🏷️ '+esc(l.jenisUsaha)+'</span>' : "";
+}
+function kataItem(l){ return (l.cat==="toko-jasa"||l.cat==="ojek"||l.cat==="lainnya") ? "layanan" : "barang"; }
 function labelRow(l){
   var cls={buka:"lbl-buka",segera:"lbl-segera",tutup:"lbl-tutup",habis:"lbl-abu",belum:"lbl-abu"}[l.statusKey];
-  var h='<div class="label-row"><span class="lbl-kecil '+cls+'">'+STATUS[l.statusKey].label+'</span>';
+  var h='<div class="label-row"><span class="lbl-kecil '+cls+'">'+STATUS[l.statusKey].label+'</span>'+jenisChipHTML(l);
   if(l.premium) h+='<button type="button" class="lbl-kecil lbl-promo" data-badge-info="promosi">'+blueCheck()+' PROMOSI</button>';
   if(l.promo) h+='<span class="lbl-kecil lbl-diskon">'+esc(l.promo)+'</span>';
   return h+'</div>';
@@ -1810,6 +1931,7 @@ function keteranganHTML(isi){
 }
 function stokOf(l,p,idx){
   if(p.stok===false || (!p.ready && p.stok==null) || l.statusKey==="habis") return ["habis","HABIS","stok-habis"];
+  if(kataItem(l)==="layanan") return ["ada","ADA","stok-ada"]; /* jasa tidak "hampir habis" */
   if((l.id+idx)%4===0) return ["hampir","HAMPIR HABIS","stok-hampir"];
   return ["ada","ADA","stok-ada"];
 }
@@ -1823,13 +1945,13 @@ function ratingHTML(l){
 }
 function likesBase(l){ return 18 + l.id*6; }
 function sharesBase(l){ return 3 + l.id*2; }
-var MAIN_GROUP={"makanan":"Menu Utama","minuman":"Minuman Segar","pasar-ikan":"Ikan Segar","sayur":"Paket Sayur","sembako":"Beras & Gula","peralatan":"Lampu & Listrik","toko-jasa":"Servis","ojek":"Layanan Ojek"};
+var MAIN_GROUP={"makanan":"Menu Utama","minuman":"Minuman Segar","pasar-ikan":"Ikan Segar","sayur":"Paket Sayur","sembako":"Beras & Gula","peralatan":"Lampu & Listrik","toko-jasa":"Servis","ojek":"Layanan Ojek","lainnya":"Layanan"};
 function buatProduk(l,p,idx){
   var stok=!!p[2];
   return {key:"p"+l.id+"_"+idx,name:p[0],price:p[1],stok:stok,
     ready:stok && l.statusKey!=="tutup" && l.statusKey!=="habis",
     group:p[3]||MAIN_GROUP[l.cat]||"Lainnya",pop:p[4]!=null?p[4]:50,
-    featured:!!p[5]||idx===0,main:idx===0,idx:idx};
+    featured:!!p[5]||idx===0,main:idx===0,idx:idx,ket:p[6]||"",foto:p[7]||""};
 }
 function productsOf(l){
   if(LAPAK_PRODUCTS[l.id]) return LAPAK_PRODUCTS[l.id].map(function(p,i){ return buatProduk(l,p,i); });
@@ -1840,6 +1962,7 @@ function productsOf(l){
 function bisaPesan(l,p){ return p.stok && (l.statusKey==="buka"||l.statusKey==="segera"); }
 function stokKey(l,p){
   if(!p.stok || l.statusKey==="habis") return "habis";
+  if(kataItem(l)==="layanan") return "ada";
   if((l.id+p.idx)%4===0) return "hampir";
   return "ada";
 }
@@ -1861,8 +1984,10 @@ function unitOf(l,p){
   if(l.id===8) return "per buah";
   if(n.indexOf("kerupuk")>=0 || n.indexOf("sambal ekstra")>=0 || n.indexOf("mie instan")>=0) return "per bungkus";
   if(l.id===3) return "per buah";
+  if(n.indexOf("potong rambut")>=0) return "per orang";
+  if(n.indexOf("cuci kiloan")>=0 || n.indexOf("setrika saja")>=0) return "per kg";
   return {"makanan":"per porsi","minuman":"per gelas","pasar-ikan":"per kg","sayur":"per paket",
-    "sembako":"per bungkus","peralatan":"per buah","toko-jasa":"per layanan","ojek":"per perjalanan"}[l.cat]||"per buah";
+    "sembako":"per bungkus","peralatan":"per buah","toko-jasa":"per layanan","ojek":"per perjalanan","lainnya":"per layanan"}[l.cat]||"per buah";
 }
 function namaBersih(p){ return String(p.name||"").replace(/\s*\/\s*(kg|ons|ikat|butir|biji|batang|bungkus)\s*$/i,""); }
 function hargaUnit(l,p){ return rp(p.price)+' <span class="unit">'+unitOf(l,p)+'</span>'; }
@@ -1874,6 +1999,7 @@ var ANTAR_KHUSUS={
 function antarInfo(l){
   if(l.cat==="ojek") return "🛵 Wilayah layanan: Ereke, Loji Pantai, dan desa sekitar — ini zona tetap, tarifnya tetap dan tampil sebelum pesan. Di luar zona tetap, harga tambahan adalah kesepakatan pelanggan dan ojek, tertulis dan disetujui sebelum berangkat.";
   if(ANTAR_KHUSUS[l.id]) return "🚶 "+ANTAR_KHUSUS[l.id];
+  if(l.cat==="lainnya") return "🚶 Datang langsung ke tempat usahanya, atau tanya dulu lewat WA — sebagian usaha bisa antar-jemput.";
   return "🛵 Bisa diantar ojek ke Ereke & desa sekitar (ongkir perkiraan sekali jalan per alamat, dikonfirmasi dulu) atau ambil sendiri ke lapak.";
 }
 function antarLine(l){ return '<div class="antar-line">'+antarInfo(l)+'</div>'; }
@@ -1887,9 +2013,11 @@ function kelompokOf(l){
   return out.sort(function(a,b){ return b.pop-a.pop; });
 }
 function lapakHay(l){
-  var barang=productsOf(l).map(function(p){ return p.name+" "+p.group; }).join(" ");
+  var barang=productsOf(l).map(function(p){ return p.name+" "+p.group+" "+(p.ket||""); }).join(" ");
   var catName=(CATEGORIES.filter(function(c){return c.id===l.cat;})[0]||{}).name||"";
-  return l.name+" "+pbIdOfLapak(l)+" "+l.menu+" "+catName+" "+barang+" "+l.loc+" "+l.patokan+" "+l.desa+" "+(DESA_ALIAS[l.desa]||"")+" kecamatan "+l.kec;
+  /* jenis usaha yang diketik sendiri (Bengkel Motor, Salon, Laundry Kiloan,
+     Tukang Jahit) ikut dicari, walau kategorinya belum ada di beranda */
+  return l.name+" "+pbIdOfLapak(l)+" "+l.menu+" "+(l.jenisUsaha||"")+" "+catName+" "+barang+" "+l.loc+" "+l.patokan+" "+l.desa+" "+(DESA_ALIAS[l.desa]||"")+" kecamatan "+l.kec;
 }
 /* Cocok kata untuk barang/lapak: tiap kata pencarian harus jadi awal kata
    atau terkandung di kata yang cukup panjang. Lebih ketat dari cocokTeks
@@ -1931,10 +2059,66 @@ function findItem(key){
 var cart={}, delivery="ambil", activeCat="semua", query="";
 var openOnly=false, areaFilter="semua", sortMode="buka-dekat";
 var likedLapak={}, likedFeed={}, following={}, blocked={}, recentIds=[1,5,7];
-var user=null; /* {nama, wa, roles:{belanja,jualan,ojek}} */
+var user=null; /* {id, nama, wa, bio, foto, roles:{belanja,jualan,ojek}, demo} */
+/* Dua akun contoh yang jelas bedanya:
+   - CJ Kreasi: sisi penjual, pemilik lapak CJ Kreasi (PB-LPK-00138).
+   - Warga Butur: AKUN DEMO contoh pembeli.
+   Versi asli: masuk pakai nomor WA yang sudah daftar + kode dari WA. */
+var akunCJ={id:"cj",nama:"CJ Kreasi",wa:"081200000138",bio:"Jasa CV, desain & website — semua beres di satu tempat.",foto:"",roles:{belanja:true,jualan:true,ojek:false},demo:false};
+var akunDemo={id:"warga",nama:"Warga Butur",wa:"081234567890",bio:"Warga Ereke, Buton Utara. Suka belanja dari lapak sekitar.",foto:"",roles:{belanja:true,jualan:false,ojek:false},demo:true};
+var akunTerdaftar=null; /* akun hasil contoh daftar pakai WA + kode */
 var myStall=null, myOjek=null, voucherAktif=false, paketAktif=null;
 var promoBerakhir=null, promoMulai=null, notifAktif=true; /* sisa masa promosi dihitung dari tanggal berakhir */
 var pendingRoles={jualan:false,ojek:false}; /* formulir terkirim, menunggu pemeriksaan admin */
+/* Sesi masuk disimpan di HP ini: tutup aplikasi/web lalu buka lagi, atau
+   muat ulang halaman, tetap masuk sebagai akun yang sama. Sesi hanya
+   berakhir kalau menekan Keluar — sesudah itu halaman Akun menampilkan
+   pilihan masuk lagi (CJ Kreasi, Warga Butur AKUN DEMO, atau WA + kode).
+   Profil akun contoh ikut disimpan supaya masuk lagi pakai nomor WA yang
+   sama tetap ketemu akunnya; yang menentukan "sedang masuk" hanya aktifId. */
+var SESI_KEY="pasarButurAkunDemoV23";
+function profilSimpan(u){
+  if(!u) return null;
+  return {id:u.id,nama:u.nama,wa:u.wa,bio:u.bio||"",foto:(u.foto&&u.foto.length<400000)?u.foto:"",
+    roles:{belanja:!!u.roles.belanja,jualan:!!u.roles.jualan,ojek:!!u.roles.ojek},demo:!!u.demo};
+}
+function simpanAkunDemo(){
+  try{
+    localStorage.setItem(SESI_KEY,JSON.stringify({
+      aktifId:user?user.id:null,
+      cj:profilSimpan(akunCJ),warga:profilSimpan(akunDemo),terdaftar:profilSimpan(akunTerdaftar),
+      pendingRoles:{jualan:!!pendingRoles.jualan,ojek:!!pendingRoles.ojek}
+    }));
+  }catch(e){ /* penyimpanan HP penuh/diblokir: sesi tetap jalan selama halaman dibuka */ }
+}
+function pulihkanAkunDemo(){
+  var data=null;
+  try{ data=JSON.parse(localStorage.getItem(SESI_KEY)||"null"); }catch(e){ data=null; }
+  if(!data) return;
+  function pakaiProfil(tujuan,tersimpan){
+    if(!tersimpan||typeof tersimpan!=="object") return tujuan;
+    if(typeof tersimpan.nama==="string"&&tersimpan.nama) tujuan.nama=tersimpan.nama;
+    if(typeof tersimpan.wa==="string"&&tersimpan.wa) tujuan.wa=tersimpan.wa;
+    if(typeof tersimpan.bio==="string") tujuan.bio=tersimpan.bio;
+    if(typeof tersimpan.foto==="string") tujuan.foto=tersimpan.foto;
+    if(tersimpan.roles) tujuan.roles={belanja:!!tersimpan.roles.belanja,jualan:!!tersimpan.roles.jualan,ojek:!!tersimpan.roles.ojek};
+    return tujuan;
+  }
+  akunCJ=pakaiProfil(akunCJ,data.cj); akunCJ.id="cj"; akunCJ.demo=false;
+  akunCJ.roles.jualan=true; /* CJ Kreasi selalu pemilik lapaknya */
+  akunDemo=pakaiProfil(akunDemo,data.warga); akunDemo.id="warga"; akunDemo.demo=true;
+  if(data.terdaftar&&data.terdaftar.nama&&data.terdaftar.wa){
+    akunTerdaftar=pakaiProfil({id:"terdaftar",nama:"",wa:"",bio:"",foto:"",
+      roles:{belanja:true,jualan:false,ojek:false},demo:false},data.terdaftar);
+    akunTerdaftar.id="terdaftar"; akunTerdaftar.demo=false;
+  }
+  if(data.pendingRoles) pendingRoles={jualan:!!data.pendingRoles.jualan,ojek:!!data.pendingRoles.ojek};
+  if(data.aktifId==="cj") user=akunCJ;
+  else if(data.aktifId==="warga") user=akunDemo;
+  else if(data.aktifId==="terdaftar"&&akunTerdaftar) user=akunTerdaftar;
+  else user=null; /* sudah Keluar: tetap keluar sampai masuk lagi sendiri */
+}
+pulihkanAkunDemo();
 var orders=[
  {title:"Es cendol gula aren ×2",lapakId:1,detail:"Es Cendol Ibu Sari · Diantar ojek · Kemarin",total:15000,status:"selesai",reviewed:true},
  {title:"Paket sayur campur harian ×1",lapakId:7,detail:"Sayur Segar Ibu Hana · Ambil sendiri · 2 hari lalu",total:10000,status:"selesai",reviewed:false}
@@ -2036,7 +2220,7 @@ function titikTigaSVG(){
 }
 function ojekLink(d,i){ return "https://pasar-butur.example/ojek/"+pbIdOfDriver(d,i); }
 function shareTextLapak(l){
-  return l.name+" lagi "+STATUS[l.statusKey].label+" di Pasar Butur, "+l.desa+". "+l.menu+" "+rp(l.price)
+  return l.name+(l.jenisUsaha?" ("+l.jenisUsaha+")":"")+" lagi "+STATUS[l.statusKey].label+" di Pasar Butur, "+l.desa+". "+l.menu+" "+rp(l.price)
     +". Cari lapak ini pakai ID "+pbIdOfLapak(l)+" di kotak pencarian Pasar Butur. Lihat lapaknya: "+lapakLink(l);
 }
 function openLokasi(ll){
@@ -2182,7 +2366,7 @@ function cariBarang(){
     var catName=(CATEGORIES.filter(function(c){return c.id===l.cat;})[0]||{}).name||"";
     var qx=expandQuery(query);
     productsOf(l).forEach(function(p){
-      var hay=p.name+" "+p.group+" "+catName;
+      var hay=p.name+" "+p.group+" "+catName+" "+(l.jenisUsaha||"")+" "+(p.ket||"");
       if(!cocokKata(qx,hay)) return;
       var nama=normTeks(p.name), q=normTeks(qx);
       var skor=nama.indexOf(q)>=0?0:(cocokKata(qx,p.name)?1:2);
@@ -2210,10 +2394,12 @@ function pesan3HTML(l,p){
 function barangCard(it){
   var l=it.lapak, p=it.prod;
   return '<article class="card barang-card">'
-    +(p.featured?'<button type="button" class="art-btn" data-profil="'+l.id+'" aria-label="Lihat lapak '+esc(l.name)+'">'+artSVG(l.art)+'</button>':"")
+    +(p.foto?'<button type="button" class="art-btn" data-profil="'+l.id+'" aria-label="Lihat lapak '+esc(l.name)+'"><img class="card-art-foto" src="'+p.foto+'" alt="Foto '+esc(namaBersih(p))+' di '+esc(l.name)+'"></button>'
+      :(p.featured?'<button type="button" class="art-btn" data-profil="'+l.id+'" aria-label="Lihat lapak '+esc(l.name)+'">'+artSVG(l.art)+'</button>':""))
     +'<div class="card-body">'
     +labelRow(l)
     +'<h3>'+esc(namaBersih(p))+'</h3>'
+    +(p.ket?'<span class="prod-ket">'+esc(p.ket)+'</span>':"")
     +'<div class="harga">'+hargaUnit(l,p)+'</div>'
     +'<div class="ada-row" style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px">'+adaPill(l,p)
     +'<span class="grup-tag">'+esc(p.group)+'</span>'
@@ -2228,10 +2414,10 @@ function barangCard(it){
     +pesan3HTML(l,p)
     +'</div></article>';
 }
-var SARAN_KATA=["lombok","bolam","beras","ikan","minyak goreng","cendol","paku","telur","kangkung","kopi"];
+var SARAN_KATA=["lombok","bolam","beras","ikan","laundry","tambal ban","potong rambut","tukang jahit","cendol","paku"];
 function saranHTML(){
-  return '<div class="saran-box"><h3>Barang "'+esc(query)+'" belum ketemu</h3>'
-    +'<p>Mungkin ejaannya beda, atau barangnya belum ditulis penjual. Coba kata yang sering dicari warga ini:</p>'
+  return '<div class="saran-box"><h3>Barang/jasa "'+esc(query)+'" belum ketemu</h3>'
+    +'<p>Mungkin ejaannya beda, atau barang/jasanya belum ditulis penjual. Usaha yang kategorinya belum ada di beranda tetap bisa ketemu di sini — coba kata yang sering dicari warga ini:</p>'
     +'<div class="saran-chips">'+SARAN_KATA.map(function(k){
         return '<button type="button" data-saran-kata="'+k+'">🔍 '+k+'</button>';}).join("")+'</div>'
     +'<p style="margin-top:14px">Atau lihat per kategori:</p>'
@@ -2248,15 +2434,15 @@ function renderBarang(){
   if(idKetemu && idKetemu.total>0 && !hasil.length){ sec.hidden=true; $("barangGrid").innerHTML=""; $("barangSaran").innerHTML=""; return; }
   sec.hidden=false;
   var qx=expandQuery(query);
-  $("barangTitle").textContent='Barang untuk "'+query+'"';
+  $("barangTitle").textContent='Barang/Jasa untuk "'+query+'"';
   if(!hasil.length){
-    $("barangSub").textContent="Belum ada barang yang cocok — ini kosong karena kata pencarianmu, bukan karena pasarnya kosong. Coba saran di bawah ini.";
+    $("barangSub").textContent="Belum ada barang/jasa yang cocok — ini kosong karena kata pencarianmu, bukan karena pasarnya kosong. Coba saran di bawah ini.";
     $("barangGrid").innerHTML="";
     $("barangSaran").innerHTML=saranHTML();
     return;
   }
   $("barangSaran").innerHTML="";
-  $("barangSub").textContent=hasil.length+" barang ketemu di dalam lapak"
+  $("barangSub").textContent=hasil.length+" barang/jasa ketemu di dalam lapak"
     +(qx!==normTeks(query)?' (mencari juga sebagai "'+qx+'")':"")
     +(hasil.length>12?". Tampil 12 yang paling cocok — ketik lebih jelas untuk mempersempit.":". Harga, satuan, tanda ADA/HABIS, lapak, dan jaraknya langsung kelihatan.");
   $("barangGrid").innerHTML=hasil.slice(0,12).map(barangCard).join("");
@@ -2266,7 +2452,7 @@ function hargaMetaCard(l){
     var ps=productsOf(l), min=Math.min.apply(null,ps.map(function(p){return p.price;}));
     var grup=kelompokOf(l).map(function(g){return g.nama;}).join(" · ");
     return {harga:'<div class="harga"><small style="font-size:14px">mulai</small> '+rp(min)+'</div>',
-      meta:'<div class="meta">'+ps.length+' barang: '+esc(grup)+' · '+distText(l.distM)+'</div>'};
+      meta:'<div class="meta">'+ps.length+' '+kataItem(l)+': '+esc(grup)+' · '+distText(l.distM)+'</div>'};
   }
   return {harga:'<div class="harga">'+hargaUnit(l,productsOf(l)[0])
       +(l.old?'<span class="harga-coret">'+rp(l.old)+'</span>':"")+'</div>',
@@ -2275,6 +2461,8 @@ function hargaMetaCard(l){
 function jualanCard(l){
   var p=productsOf(l)[0], hm=hargaMetaCard(l);
   var ket='<p><b>'+esc(l.menu)+'</b> — '+esc(l.statusNote)+'.</p>'
+    +(l.jenisUsaha?'<p>🏷️ Jenis usaha: <b>'+esc(l.jenisUsaha)+'</b>'+(l.cat==="lainnya"?' — kategorinya belum ada di beranda, tapi tetap ketemu lewat pencarian.':'')+'</p>':"")
+    +(p.ket?'<p>'+esc(p.ket)+'</p>':"")
     +'<p>'+stokPill(l,p,0)+'</p>'
     +'<p>🕐 Biasanya jualan '+esc(l.jam)+' · '+esc(l.desa)+', Kec. '+esc(l.kec)+' · '+distText(l.distM)+' dari kamu.</p>'
     +'<p>'+ratingHTML(l)+'</p>';
@@ -2470,6 +2658,8 @@ function renderFeed(){
 function lapakCard(l){
   var hm=hargaMetaCard(l), p0=productsOf(l)[0];
   var ket='<p><b>'+esc(l.menu)+'</b> — '+esc(l.statusNote)+(l.statusNext?'. '+esc(l.statusNext):"")+'.</p>'
+    +(l.jenisUsaha?'<p>🏷️ Jenis usaha: <b>'+esc(l.jenisUsaha)+'</b>'+(l.cat==="lainnya"?' — kategorinya belum ada di beranda, tapi tetap ketemu lewat pencarian.':'')+'</p>':"")
+    +(p0.ket?'<p>'+esc(p0.ket)+'</p>':"")
     +'<p>🕐 Biasanya jualan '+esc(l.jam)+' · kabar diperbarui '+esc(l.updated)+'.</p>'
     +'<p>'+ratingHTML(l)+'</p>';
   return '<article class="card">'
@@ -2569,6 +2759,7 @@ function bioOf(l){
   if(l.bio!==undefined) return l.bio;
   if(l.id===15) return "Jasa CV, desain & website — semua beres di satu tempat. Pesan dari HP, hasil dikirim lewat WA.";
   if(l.cat==="ojek") return l.menu+" di Ereke & desa sekitar. Tarif zona tampil sebelum pesan.";
+  if(l.jenisUsaha) return l.jenisUsaha+" — "+l.menu+". Harga tertulis, pesan lewat WA atau datang langsung.";
   return l.menu+" — harga tertulis, pesan lewat WA atau datang langsung.";
 }
 function avatarHTML(l,cls){
@@ -2579,10 +2770,17 @@ function bannerHTML(l){
   if(l.bannerImg) return '<div class="cover"><img class="banner-img" src="'+l.bannerImg+'" alt="Banner '+esc(l.name)+'"></div>';
   return '<div class="cover" aria-hidden="true">'+artSVG(l.art)+'</div>';
 }
-/* Di demo ini pemiliknya CJ Kreasi dan lapakmu sendiri (setelah disetujui).
-   Pelanggan tidak melihat tombol Edit Profil di lapak orang lain. */
-function isOwnerLapak(l){ return !!l && (l.id===15 || l.id===101); }
-function ownerLapak(){ return lapakById(101) || lapakById(15); }
+/* Edit Profil hanya untuk lapak sendiri:
+   - masuk sebagai CJ Kreasi -> lapak CJ Kreasi (id 15) milikmu;
+   - akun terdaftar yang lapaknya sudah disetujui -> lapakmu sendiri (id 101).
+   Warga Butur (AKUN DEMO pembeli) dan yang belum masuk tidak bisa
+   mengedit lapak siapa pun. */
+function ownerLapak(){
+  if(user&&user.id==="cj") return lapakById(15);
+  if(user&&user.roles.jualan&&lapakById(101)) return lapakById(101);
+  return null;
+}
+function isOwnerLapak(l){ var o=ownerLapak(); return !!l&&!!o&&o.id===l.id; }
 function starsHTML(n){
   var s=""; for(var i=1;i<=5;i++) s+= i<=n ? "★" : "☆";
   return '<span class="stars" aria-label="'+n+' dari 5 bintang">'+s+'</span>';
@@ -2597,8 +2795,10 @@ var profilQuery="", profilGroup="semua";
 function prodRowHTML(l,p){
   var bisa=bisaPesan(l,p);
   return '<div class="prod-row">'
-    +(p.featured?'<span class="prod-thumb" aria-hidden="true">'+artSVG(l.art)+'</span>':"")
+    +(p.foto?'<span class="prod-thumb"><img src="'+p.foto+'" alt="Foto '+esc(namaBersih(p))+'"></span>'
+      :(p.featured?'<span class="prod-thumb" aria-hidden="true">'+artSVG(l.art)+'</span>':""))
     +'<span class="grow"><b class="nama">'+esc(namaBersih(p))+'</b>'
+    +(p.ket?'<span class="prod-ket">'+esc(p.ket)+'</span>':"")
     +'<span class="harga">'+hargaUnit(l,p)+'</span>'
     +'<span class="ada-row">'+adaPill(l,p)+'<span class="grup-tag">'+esc(p.group)+'</span>'
     +(p.pop>=85?'<span class="sering-tag">⭐ Sering dicari</span>':"")+'</span></span>'
@@ -2611,28 +2811,30 @@ function renderProfilProduk(){
   var l=currentLapak; if(!l || !$("profilProduk")) return;
   var semua=productsOf(l);
   var grup=kelompokOf(l);
-  $("profilGrup").innerHTML='<button type="button" data-grup="semua" class="'+(profilGroup==="semua"?"active":"")+'">Semua Barang <small>('+semua.length+')</small></button>'
+  $("profilGrup").innerHTML='<button type="button" data-grup="semua" class="'+(profilGroup==="semua"?"active":"")+'">Semua '+(kataItem(l)==="layanan"?"Layanan":"Barang")+' <small>('+semua.length+')</small></button>'
     +grup.map(function(g){
       return '<button type="button" data-grup="'+esc(g.nama)+'" class="'+(profilGroup===g.nama?"active":"")+'">'
         +esc(g.nama)+' <small>('+g.jumlah+')</small></button>';
     }).join("");
   var list=semua.filter(function(p){
     if(profilGroup!=="semua" && p.group!==profilGroup) return false;
-    if(profilQuery && !cocokKata(expandQuery(profilQuery),p.name+" "+p.group)) return false;
+    if(profilQuery && !cocokKata(expandQuery(profilQuery),p.name+" "+p.group+" "+(p.ket||"")+" "+(l.jenisUsaha||""))) return false;
     return true;
   }).sort(function(a,b){ return (b.pop-a.pop) || a.name.localeCompare(b.name); });
   $("profilJumlah").textContent=list.length===semua.length
-    ? semua.length+" barang — yang paling sering dicari di atas."
-    : "Menampilkan "+list.length+" dari "+semua.length+" barang.";
+    ? semua.length+" "+kataItem(l)+" — yang paling sering dicari di atas."
+    : "Menampilkan "+list.length+" dari "+semua.length+" "+kataItem(l)+".";
   $("profilProduk").innerHTML=list.length
     ? list.map(function(p){ return prodRowHTML(l,p); }).join("")
-    : '<div class="prod-kosong"><b>Barang itu tidak ketemu di lapak ini.</b><br>Coba kata sehari-hari lain (mis. lombok, bolam, beras), tekan Semua Barang, atau tanya penjualnya — mungkin ada tapi belum ditulis.'
+    : '<div class="prod-kosong"><b>Barang/jasa itu tidak ketemu di lapak ini.</b><br>Coba kata sehari-hari lain (mis. lombok, bolam, laundry, tambal ban), tekan tombol Semua di atas, atau tanya penjualnya — mungkin ada tapi belum ditulis.'
       +'<br><button class="btn btn-lembut" type="button" data-order="tanya" data-id="'+l.id+'">💬 Tanya Penjual</button></div>';
 }
 function openProfilDetail(l){
   openSheet("Detail "+l.name,
     idDetailHTML(pbIdOfLapak(l))
     +'<div class="info-box">'
+    +(l.jenisUsaha?'<p>🏷️ Jenis usaha: <b>'+esc(l.jenisUsaha)+'</b></p>':"")
+    +(l.cat==="lainnya"?'<p>Kategori <b>'+esc(l.jenisUsaha||"usaha ini")+'</b> belum ada di menu beranda — tidak apa-apa, usaha ini tetap ketemu lewat kolom pencarian. Kalau nanti banyak usaha sejenis yang daftar, admin membuatkan kategori barunya di beranda.</p>':"")
     +'<p><b>'+STATUS[l.statusKey].label+'</b> — '+esc(l.statusNote)+(l.statusNext?' <b>'+esc(l.statusNext)+'.</b>':"")+'</p>'
     +'<p>📍 <b>'+distText(l.distM)+' dari kamu</b> · '+esc(l.loc)+'</p>'
     +'<p>🏘️ Desa: <b>'+esc(l.desa)+'</b> · Kecamatan: <b>'+esc(l.kec)+'</b></p>'
@@ -2674,7 +2876,7 @@ function openProfil(id,skipNav){
     +'<span class="who"><h2>'+esc(l.name)+(l.premium?" "+blueCheck():"")+'</h2>'
     +'<small>@'+esc(l.user)+' · '+esc(l.desa)+', Kec. '+esc(l.kec)+'</small></span></div>'
     +(bio?'<p class="profil-bio">'+esc(bio)+'</p>':"")
-    +'<div class="badge-row">'+statusPill(l)+badgeRow(l)+'</div>'
+    +'<div class="badge-row">'+statusPill(l)+jenisChipHTML(l)+badgeRow(l)+'</div>'
     +'<div class="profil-meta"><span>🕐 '+esc(l.jam)+'</span><span>📍 '+esc(l.patokan)+'</span></div>'
     +'<div class="profil-aksi">'
     +'<button class="btn '+(fol?"btn-garis":"btn-hijau")+'" type="button" data-follow="'+l.id+'">'+(fol?"✓ Diikuti":"🔔 Ikuti")+'</button>'
@@ -2699,8 +2901,8 @@ function openProfil(id,skipNav){
     +'<button type="button" data-like-lapak="'+l.id+'" class="'+(liked?"liked":"")+'">'+(liked?"❤️":"🤍")+' Suka · '+fmtNum(likesBase(l)+(liked?1:0))+'</button>'
     +'<button type="button" data-share-lapak="'+l.id+'">🔗 Bagikan Lapak</button>'
     +'</div>'
-    +'<div class="sec-head"><div><h2>'+(l.cat==="toko-jasa"||l.cat==="ojek"?"Daftar Layanan":"Daftar Jualan")+'</h2>'
-    +'<p>'+jumlahBarang+' '+(l.cat==="toko-jasa"||l.cat==="ojek"?"layanan":"barang")+' · harga tertulis · tanda Ada/Habis di tiap item.</p></div></div>'
+    +'<div class="sec-head"><div><h2>'+(kataItem(l)==="layanan"?"Daftar Layanan":"Daftar Jualan")+'</h2>'
+    +'<p>'+jumlahBarang+' '+kataItem(l)+' · nama, harga, dan keterangan tertulis · tanda Ada/Habis di tiap item.</p></div></div>'
     +'<label class="lapak-cari"><span aria-hidden="true">🔍</span>'
     +'<input id="profilCari" type="search" placeholder="Cari di lapak ini…" aria-label="Cari barang di lapak ini"></label>'
     +'<div class="grup-chips" id="profilGrup" role="group" aria-label="Kelompok barang"></div>'
@@ -2761,13 +2963,21 @@ function bacaGambarProfil(file,maks,cb){
   };
   reader.readAsDataURL(file);
 }
-function epRowHTML(nama,harga){
-  return '<div class="ep-row"><label>Nama barang / jasa<input type="text" data-ep-nama value="'+esc(nama)+'" placeholder="Mis. Jasa CV"></label>'
-    +'<label>Harga (Rp)<input type="number" data-ep-harga value="'+(harga||"")+'" min="0" step="500" inputmode="numeric" placeholder="50000"></label>'
-    +'<button class="ep-del" type="button" data-ep-hapus aria-label="Hapus baris ini">✕</button></div>';
+function epRowHTML(nama,harga,ket,foto){
+  return '<div class="ep-row"><div class="ep-top">'
+    +'<label>Nama barang / jasa<input type="text" data-ep-nama value="'+esc(nama)+'" placeholder="Mis. Tambal ban / Potong rambut"></label>'
+    +'<label>Harga (Rp)<input type="number" data-ep-harga value="'+(harga||"")+'" min="0" step="500" inputmode="numeric" placeholder="15000"></label>'
+    +'<button class="ep-del" type="button" data-ep-hapus aria-label="Hapus baris ini">✕</button></div>'
+    +'<label class="f">Keterangan singkat<input type="text" data-ep-ket value="'+esc(ket||"")+'" maxlength="120" placeholder="Mis. Selesai sekitar 15 menit / cuci + setrika 2 hari"></label>'
+    +'<label class="f">Foto barang / jasa (kalau ada)<input type="file" data-ep-foto accept="image/*" aria-label="Foto barang atau jasa ini"></label>'
+    +'<div class="item-foto-preview" data-ep-preview>'+(foto?'<img src="'+foto+'" alt="Foto '+esc(nama)+'">':"")+'</div></div>';
 }
 function subEditProfil(id){
-  var l=lapakById(id)||ownerLapak(); if(!l) return;
+  var l=lapakById(id);
+  if(!l||!isOwnerLapak(l)){
+    toast("✏️ Edit Profil hanya untuk lapak milikmu. Masuk sebagai CJ Kreasi untuk mengedit lapak CJ Kreasi.");
+    keAkunAtas(); return;
+  }
   editBannerBaru=undefined; editAvatarBaru=undefined;
   var produk=productsOf(l);
   setSub("Edit Profil","Khusus pemilik "+l.name+". Simpan, lalu langsung tampil di profil.",
@@ -2788,8 +2998,8 @@ function subEditProfil(id){
     +'<label class="f">Patokan<input id="epPatokan" type="text" value="'+esc(l.patokan)+'" placeholder="Mis. Depan masjid, pinggir jalan utama"></label>'
     +'</div>'
     +'<div class="panel"><h3 style="font-size:19px">🧾 Daftar barang / jasa & harga</h3>'
-    +'<p class="hint">Satu baris satu barang/jasa. Harga yang tampil ke pelanggan.</p>'
-    +'<div id="epProduk">'+produk.map(function(pr){ return epRowHTML(pr.name,pr.price); }).join("")+'</div>'
+    +'<p class="hint">Satu kotak satu barang/jasa: nama, harga, keterangan singkat, dan foto kalau ada. Inilah yang tampil ke pelanggan dan yang dibaca kolom pencarian.</p>'
+    +'<div id="epProduk">'+produk.map(function(pr){ return epRowHTML(pr.name,pr.price,pr.ket,pr.foto); }).join("")+'</div>'
     +'<button class="btn btn-lembut btn-penuh" type="button" id="epTambah" style="margin-top:14px">➕ Tambah Barang / Jasa</button>'
     +'<div class="err" id="epErr"></div>'
     +'</div>'
@@ -2807,6 +3017,16 @@ function subEditProfil(id){
   }
   function bioCount(){ $("epBioCount").textContent=$("epBio").value.length; }
   gambarPreview(); bioCount();
+  $("epProduk").querySelectorAll(".ep-row").forEach(function(row,i){ row.dataset.foto=produk[i].foto||""; });
+  $("epProduk").addEventListener("change",function(e){
+    var inp=e.target.closest("[data-ep-foto]"); if(!inp||!inp.files[0]) return;
+    var row=inp.closest(".ep-row");
+    bacaGambarProfil(inp.files[0],900,function(src){
+      row.dataset.foto=src;
+      row.querySelector("[data-ep-preview]").innerHTML='<img src="'+src+'" alt="Foto barang atau jasa yang kamu pilih">';
+      toast("Foto barang/jasa terpasang di pratinjau ✓");
+    });
+  });
   $("epBio").addEventListener("input",bioCount);
   $("epNama").addEventListener("input",gambarPreview);
   $("epBannerFile").addEventListener("change",function(){
@@ -2844,14 +3064,15 @@ function subEditProfil(id){
     if(!patokan) return gagal("Patokan belum diisi — tulis patokan yang orang paham.",$("epPatokan"));
     var lama=productsOf(l), baru=[], salah=null;
     $("epProduk").querySelectorAll(".ep-row").forEach(function(row,i){
-      var n=row.querySelector("[data-ep-nama]"), h=row.querySelector("[data-ep-harga]");
-      var nm=n.value.trim(), hg=parseInt(h.value,10);
-      if(!nm && !h.value) return; /* baris kosong dilewati */
-      if(!nm){ salah=salah||["Nama barang/jasa di baris ini belum diisi.",n]; return; }
-      if(!(hg>0)){ salah=salah||["Harga “"+nm+"” belum diisi. Tulis angka saja, mis. 50000.",h]; return; }
+      var n=row.querySelector("[data-ep-nama]"), h=row.querySelector("[data-ep-harga]"),
+          k=row.querySelector("[data-ep-ket]");
+      var nm=n.value.trim(), hg=parseInt(h.value,10), ket=k?k.value.trim():"";
+      if(!nm && !h.value && !ket) return; /* baris kosong dilewati */
+      if(!nm){ salah=salah||["Nama barang/jasa di kotak ini belum diisi.",n]; return; }
+      if(!(hg>0)){ salah=salah||["Harga “"+nm+"” belum diisi. Tulis angka saja, mis. 15000.",h]; return; }
       var cocok=lama.filter(function(pr){ return pr.name===nm; })[0]||lama[i]||{};
-      baru.push([nm,hg,cocok.stok!==false,cocok.group||MAIN_GROUP[l.cat]||"Lainnya",
-        cocok.pop!=null?cocok.pop:60,baru.length===0]);
+      baru.push([nm,hg,cocok.stok!==false,cocok.group||l.jenisUsaha||MAIN_GROUP[l.cat]||"Lainnya",
+        cocok.pop!=null?cocok.pop:60,baru.length===0,ket,row.dataset.foto||cocok.foto||""]);
     });
     if(salah) return gagal(salah[0],salah[1]);
     if(!baru.length) return gagal("Daftar barang/jasa masih kosong — isi minimal satu.",$("epProduk").querySelector("[data-ep-nama]"));
@@ -2862,7 +3083,7 @@ function subEditProfil(id){
     LAPAK_PRODUCTS[l.id]=baru;
     Object.keys(cart).forEach(function(k){ if(k.indexOf("p"+l.id+"_")===0) delete cart[k]; });
     syncCartBadges();
-    if(l.id===101 && myStall){ myStall.name=nama; myStall.jam=jam; myStall.patokan=patokan; myStall.menu=l.menu; myStall.price=l.price; }
+    if(l.id===101 && myStall){ myStall.name=nama; myStall.jam=jam; myStall.patokan=patokan; myStall.menu=l.menu; myStall.price=l.price; myStall.items=baru; }
     renderJualan(); renderLapak(); renderLive(); renderFeed();
     toast("✅ Profil "+nama+" tersimpan — sudah tampil seperti ini ke pelanggan");
     kembaliKeProfil();
@@ -3864,6 +4085,78 @@ function renderPoll(){
 }
 
 /* ================= AKUN ================= */
+function akunDemoChipHTML(u){
+  if(!u) return "";
+  if(u.id==="warga") return '<span class="akun-demo-chip">AKUN DEMO</span>';
+  if(u.id==="cj") return '<span class="akun-demo-chip">LAPAK SAYA</span>';
+  return "";
+}
+/* Pilihan masuk yang jelas — dipakai di halaman Akun, Ganti Akun, dan
+   di atas contoh masuk WA & kode. */
+function pilihanMasukHTML(){
+  var aktif=user?user.id:"";
+  return '<div class="pilihan-akun">'
+    +'<button class="btn-edit-besar edit-lapak" type="button" data-ganti-akun="cj"'+(aktif==="cj"?" disabled":"")+'>'
+    +'<span class="ic" aria-hidden="true">🏪</span><span><b>Masuk sebagai CJ Kreasi</b>'
+    +'<small>'+(aktif==="cj"?"Sedang masuk sebagai CJ Kreasi ✓":"Pemilik lapak CJ Kreasi · ID PB-LPK-00138 · langsung bisa Edit Profil Lapak")+'</small></span>'
+    +'<span class="chev" aria-hidden="true">›</span></button>'
+    +'<button class="btn-edit-besar masuk-warga" type="button" data-ganti-akun="warga"'+(aktif==="warga"?" disabled":"")+'>'
+    +'<span class="ic" aria-hidden="true">🛍️</span><span><b>Masuk sebagai Warga Butur</b>'
+    +'<small>'+(aktif==="warga"?"Sedang masuk sebagai Warga Butur ✓":"AKUN DEMO contoh pembeli · untuk mencoba sisi pembeli")+'</small></span>'
+    +'<span class="chev" aria-hidden="true">›</span></button>'
+    +'</div>';
+}
+function masukSebagai(id){
+  user=(id==="cj")?akunCJ:akunDemo;
+  simpanAkunDemo(); /* sesi tersimpan di HP sampai menekan Keluar */
+  keAkunAtas();
+  toast(id==="cj"
+    ? "🏪 Sudah masuk sebagai CJ Kreasi — lapakmu CJ Kreasi, Edit Profil Lapak siap."
+    : "🛍️ Sudah masuk sebagai Warga Butur (AKUN DEMO contoh pembeli).");
+}
+function bindPilihanAkun(root){
+  if(!root) return;
+  root.querySelectorAll("[data-ganti-akun]").forEach(function(b){
+    b.addEventListener("click",function(){ masukSebagai(b.getAttribute("data-ganti-akun")); });
+  });
+  root.querySelectorAll("[data-lihat-lapak]").forEach(function(b){
+    b.addEventListener("click",function(){ openProfil(parseInt(b.getAttribute("data-lihat-lapak"),10)); });
+  });
+}
+function userAvatarHTML(u,diHalo){
+  var gaya=diHalo
+    ? 'background:var(--kuning);color:#4A3500;border-color:transparent'
+    : 'background:var(--hijau);color:#fff';
+  if(u && u.foto) return '<span class="avatar" style="'+gaya+'"><img src="'+u.foto+'" alt="Foto akun '+esc(u.nama)+'"></span>';
+  return '<span class="avatar" style="'+gaya+'">'+initials(u?u.nama:"?")+'</span>';
+}
+/* Tombol besar di atas halaman Akun — tidak tersembunyi.
+   Edit Profil Lapak hanya tampil untuk lapak milik akun yang sedang masuk. */
+function editAkunButtonsHTML(){
+  var lapak=ownerLapak();
+  var html='<div class="akun-edit-aksi">'
+    +'<button class="btn-edit-besar edit-akun" type="button" data-sub="edit-akun">'
+    +'<span class="ic" aria-hidden="true">✏️</span><span><b>Edit Akun Saya</b>'
+    +'<small>Ganti foto, nama, bio &amp; nomor WA</small></span><span class="chev" aria-hidden="true">›</span></button>';
+  if(lapak){
+    html+='<button class="btn-edit-besar edit-lapak" type="button" data-sub="edit-profil">'
+      +'<span class="ic" aria-hidden="true">🏪</span><span><b>Edit Profil Lapak '+esc(lapak.name)+'</b>'
+      +'<small>Lapak milikmu · banner, foto, bio, jam, patokan, jasa &amp; harga</small></span><span class="chev" aria-hidden="true">›</span></button>';
+  } else if(user&&user.id==="warga"){
+    html+='<button class="btn-edit-besar edit-lapak" type="button" data-ganti-akun="cj">'
+      +'<span class="ic" aria-hidden="true">🏪</span><span><b>Masuk sebagai CJ Kreasi</b>'
+      +'<small>Untuk mengedit lapak CJ Kreasi — Warga Butur adalah contoh pembeli</small></span><span class="chev" aria-hidden="true">›</span></button>';
+  } else if(user&&pendingRoles.jualan){
+    html+='<button class="btn-edit-besar edit-lapak" type="button" data-sub="lapak-saya">'
+      +'<span class="ic" aria-hidden="true">⏳</span><span><b>Lapak Saya — Menunggu Pemeriksaan</b>'
+      +'<small>Edit Profil Lapak terbuka setelah admin menyetujui</small></span><span class="chev" aria-hidden="true">›</span></button>';
+  } else if(user){
+    html+='<button class="btn-edit-besar edit-lapak" type="button" data-sub="daftar-jualan">'
+      +'<span class="ic" aria-hidden="true">🏪</span><span><b>Daftar Jualan — Gratis</b>'
+      +'<small>Setelah lapakmu disetujui, Edit Profil Lapak tampil di sini</small></span><span class="chev" aria-hidden="true">›</span></button>';
+  }
+  return html+'</div>';
+}
 function roleNames(){
   if(!user) return [];
   var n=[];
@@ -3920,9 +4213,10 @@ function peranStatus(peran){
       : {pill:"pill-belum",label:"Belum aktif",sub:"Aktifkan dari Profil Saya, langsung bisa.",aksi:"profil",aksiLabel:"Aktifkan"};
   }
   if(peran==="jualan"){
+    if(user && user.id==="cj") return {pill:"pill-aktif",label:"Aktif",sub:"CJ Kreasi · ID PB-LPK-00138 · lapak milikmu",aksi:"lapak-cj",aksiLabel:"Lihat Lapak"};
     if(user && user.roles.jualan) return {pill:"pill-aktif",label:"Aktif",sub:(myStall?myStall.name+" · "+myStall.desa:"Lapakmu sudah tampil ke pembeli."),aksi:"lapak-saya",aksiLabel:"Lapak Saya"};
     if(pendingRoles.jualan) return {pill:"pill-tunggu",label:"Menunggu pemeriksaan",sub:"Formulir terkirim. Admin memeriksa paling lama 1×24 jam.",aksi:"lapak-saya",aksiLabel:"Lihat Status"};
-    return {pill:"pill-belum",label:"Belum daftar",sub:"Daftar gratis, cukup 6 isian. Promosi bukan syarat.",aksi:"daftar-jualan",aksiLabel:"Daftar Jualan"};
+    return {pill:"pill-belum",label:"Belum daftar",sub:"Daftar gratis, cukup 6 langkah. Promosi bukan syarat.",aksi:"daftar-jualan",aksiLabel:"Daftar Jualan"};
   }
   if(user && user.roles.ojek) return {pill:"pill-aktif",label:"Aktif",sub:(myOjek?"Mangkal: "+myOjek.pangkalan:"Bisa menerima order antar."),aksi:"ojek-saya",aksiLabel:"Ojek Saya"};
   if(pendingRoles.ojek) return {pill:"pill-tunggu",label:"Menunggu pemeriksaan",sub:"Formulir terkirim. Admin memeriksa paling lama 1×24 jam.",aksi:"ojek-saya",aksiLabel:"Lihat Status"};
@@ -3941,11 +4235,18 @@ function statusAkunHTML(){
   var berjalan=orders.filter(function(o){return o.status!=="selesai"&&o.status!=="batal";}).length;
   var selesai=orders.filter(function(o){return o.status==="selesai";}).length;
   var penjual=(user&&user.roles.jualan)||pendingRoles.jualan||(user&&user.roles.ojek)||pendingRoles.ojek;
+  var keadaan=!user ? "Belum masuk — pilih cara masuk di atas"
+    : user.id==="cj" ? "✅ Sudah masuk sebagai CJ Kreasi (pemilik lapak)"
+    : user.id==="warga" ? "✅ AKUN DEMO — contoh pembeli sedang dicoba"
+    : "✅ Aktif — sudah masuk";
   return '<div class="panel akun-status"><h3 style="font-size:19px">Status Akun</h3>'
     +'<div class="stat-rows">'
-    +'<div class="row"><span>Keadaan akun</span><b>'+(user?"✅ Aktif — sudah masuk":"Belum masuk")+'</b></div>'
+    +'<div class="row"><span>Keadaan akun</span><b>'+keadaan+'</b></div>'
     +(user?'<div class="row"><span>Nama</span><b>'+esc(user.nama)+'</b></div>'
-      +'<div class="row"><span>WhatsApp</span><b>'+maskWa(user.wa)+' · tidak tampil ke publik</b></div>':"")
+      +(user.bio?'<div class="row"><span>Bio</span><b>'+esc(user.bio)+'</b></div>':"")
+      +'<div class="row"><span>WhatsApp</span><b>'+maskWa(user.wa)+' · tidak tampil ke publik</b></div>'
+      +(user.id==="cj"?'<div class="row"><span>Lapak saya</span><b>CJ Kreasi · ID PB-LPK-00138</b></div>':"")
+      +'<div class="row"><span>Sesi di HP ini</span><b>Tersimpan — tetap masuk sampai kamu tap Keluar</b></div>':"")
     +'<div class="row"><span>Riwayat pesanan</span><b>'+orders.length+' pesanan · '+berjalan+' berjalan · '+selesai+' selesai</b></div>'
     +'<div class="row"><span>Paket promosi</span><b>'+promosiStatusText()+'</b></div>'
     +'<div class="row"><span>Sisa masa promosi</span><b>'+sisaPromosiText()+'</b></div>'
@@ -3959,17 +4260,28 @@ function renderAkun(){
   var box=$("akunBody");
   var berjalan=orders.filter(function(o){return o.status!=="selesai"&&o.status!=="batal";}).length;
   if(!user){
+    /* Belum masuk: tidak menyamar jadi akun mana pun. Pilihan masuk jelas
+       di paling atas — CJ Kreasi, Warga Butur (AKUN DEMO), WA + kode. */
     box.innerHTML=
-      '<div class="halo"><h2>Halo, kamu belum masuk 👋</h2>'
-      +'<p>Bebas lihat-lihat dan belanja tanpa daftar. Daftar gratis kalau mau jualan, jadi ojek, memberi Suka, atau menyimpan lapak favorit.</p>'
+      '<div class="halo"><h2>Masuk ke Pasar Butur 👋</h2>'
+      +'<p>Kamu <b>belum masuk</b> — bebas lihat-lihat dan belanja tanpa akun. '
+      +'Pilih cara masuk di bawah ini. Setelah masuk, <b>sesi tersimpan di HP ini</b>: '
+      +'tutup aplikasi/web lalu buka lagi, atau muat ulang halaman, kamu <b>tetap masuk</b> '
+      +'sebagai akun yang sama. Sesi hanya berakhir kalau kamu tap <b>Keluar</b>.</p>'
+      +pilihanMasukHTML()
       +'<div class="acts">'
-      +'<button class="btn btn-oranye" type="button" data-sub="daftar" style="flex:1 1 200px">📝 Daftar Gratis</button>'
-      +'<button class="btn btn-garis" type="button" data-sub="masuk" style="flex:1 1 200px">🔑 Masuk</button>'
-      +'</div></div>'
+      +'<button class="btn btn-oranye" type="button" data-sub="masuk" style="flex:1 1 220px">🔑 Masuk Pakai Nomor WA &amp; Kode</button>'
+      +'<button class="btn btn-garis" type="button" data-sub="daftar" style="flex:1 1 200px">📝 Daftar Gratis</button>'
+      +'</div>'
+      +'<div class="akun-jelas"><p><b>CJ Kreasi</b> adalah sisi penjual — pemilik lapak CJ Kreasi, bisa Edit Profil Lapak. '
+      +'<b>Warga Butur</b> adalah <b>AKUN DEMO</b> contoh pembeli. Di versi asli, masuk pakai <b>nomor WA yang sudah daftar</b>, '
+      +'lalu <b>kode dikirim ke WA itu</b> — ketik kodenya untuk masuk. Tidak ada akun yang tiba-tiba terdaftar sendiri.</p></div>'
+      +'</div>'
       +statusAkunHTML()
       +'<div class="menu-list">'
-      +menuItem("🏪","Daftar Jualan — Gratis","Cukup 6 isian. Promosi Rp30.000/bulan hanya tambahan, bukan syarat","daftar-jualan")
-      +menuItem("✏️","Edit Profil Lapak","Khusus pemilik: foto profil, banner, bio, jam, patokan & daftar barang/jasa","edit-profil")
+      +menuItem("🔑","Masuk Pakai Nomor WA & Kode","Untuk nomor yang sudah daftar — kode dikirim ke WA, tanpa kata sandi","masuk")
+      +menuItem("📝","Daftar Gratis","Daftar dulu pakai nomor WA-mu, kode dikirim ke WA itu","daftar")
+      +menuItem("🏪","Daftar Jualan — Gratis","Cukup 6 langkah. Promosi Rp30.000/bulan hanya tambahan, bukan syarat","daftar-jualan")
       +menuItem("🛵","Daftar Jadi Ojek","Antar pesanan & penumpang, diperiksa admin dulu","daftar-ojek")
       +menuItem("🧾","Riwayat Pesanan",berjalan?berjalan+" pesanan sedang berjalan":"Pesanan berjalan dan yang sudah selesai","pesanan")
       +menuItem("🕘","Terakhir Dilihat","Lapak yang barusan kamu buka","terakhir")
@@ -3982,23 +4294,57 @@ function renderAkun(){
       +'<button class="help-btn" type="button" data-help>Bingung? Hubungi Admin Pasar Butur</button>';
   } else {
     var penjual=user.roles.jualan||pendingRoles.jualan||user.roles.ojek||pendingRoles.ojek;
+    var lapakSaya=ownerLapak();
+    var subJudul=user.id==="cj"
+      ? "✅ Sudah masuk sebagai pemilik lapak CJ Kreasi · "+(roleNames().join(" · ")||"")
+      : user.id==="warga"
+      ? "✅ AKUN DEMO contoh pembeli sedang dicoba · "+(roleNames().join(" · ")||"Belanja")
+      : "✅ Akun aktif · "+(roleNames().join(" · ")||"Belum ada peran aktif");
+    var jelas=user.id==="cj"
+      ? '<div class="akun-jelas"><p>Kamu masuk sebagai <b>CJ Kreasi</b> dan lapakmu adalah <b>lapak CJ Kreasi</b> (ID PB-LPK-00138). '
+        +'Tombol <b>Edit Profil Lapak CJ Kreasi</b> di atas khusus untuk lapakmu sendiri. '
+        +'<b>Sesi tersimpan di HP ini</b> — tutup aplikasi/web lalu buka lagi tetap masuk sebagai CJ Kreasi, '
+        +'sampai kamu tap <b>Keluar</b> di bawah.</p></div>'
+      : user.id==="warga"
+      ? '<div class="akun-jelas"><p>Ini <b>AKUN DEMO</b> contoh pembeli, bukan akun sungguhan. '
+        +'Untuk mencoba sisi penjual dan mengedit lapak CJ Kreasi, tap <b>Ganti Akun</b> lalu <b>Masuk sebagai CJ Kreasi</b>. '
+        +'<b>Sesi tersimpan di HP ini</b> sampai kamu tap <b>Keluar</b>. Di versi asli, kamu daftar dulu pakai nomor WA-mu, '
+        +'lalu kode dikirim ke WA itu untuk masuk.</p></div>'
+      : '<div class="akun-jelas"><p><b>Sesi tersimpan di HP ini</b> — tutup aplikasi/web lalu buka lagi, atau muat ulang halaman, '
+        +'kamu tetap masuk sebagai <b>'+esc(user.nama)+'</b>. Sesi hanya berakhir kalau kamu tap <b>Keluar</b> di bawah.</p></div>';
     box.innerHTML=
       '<div class="halo"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">'
-      +'<span class="avatar" style="background:var(--kuning);color:#4A3500;border-color:transparent">'+initials(user.nama)+'</span>'
-      +'<span><h2>Halo, '+esc(user.nama)+' 👋</h2>'
-      +'<p style="margin-top:3px">✅ Akun aktif · '+(roleNames().join(" · ")||"Belum ada peran aktif")+'</p>'
+      +userAvatarHTML(user,true)
+      +'<span style="flex:1 1 210px;min-width:190px"><h2>Halo, '+esc(user.nama)+' 👋'+akunDemoChipHTML(user)+'</h2>'
+      +'<p style="margin-top:3px">'+subJudul+'</p>'
+      +(user.bio?'<p class="akun-bio" style="margin-top:5px">'+esc(user.bio)+'</p>':"")
+      +'<p class="akun-wa-line" style="margin-top:5px">WhatsApp '+maskWa(user.wa)+' · tidak tampil ke publik</p>'
+      +(user.id==="cj"?'<p class="akun-wa-line" style="margin-top:3px">🏪 Lapak saya: CJ Kreasi · ID PB-LPK-00138</p>':"")
       +(pendingNames().length?'<p style="margin-top:3px">⏳ '+pendingNames().join(" · ")+' — Menunggu Pemeriksaan admin</p>':"")
       +'</span></div>'
+      +editAkunButtonsHTML()
+      +jelas
       +'<div class="acts">'
-      +((user.roles.jualan||pendingRoles.jualan)?'<button class="btn btn-oranye" type="button" data-sub="lapak-saya" style="flex:1 1 200px">'+(user.roles.jualan?"🏪 Lapak Saya":"🏪 Status Pendaftaran Jualan")+'</button>':"")
+      +(user.id==="cj"?'<button class="btn btn-oranye" type="button" data-lihat-lapak="15" style="flex:1 1 220px">🏪 Lihat Lapak Saya — CJ Kreasi</button>':"")
+      +((user.id!=="cj"&&(user.roles.jualan||pendingRoles.jualan))?'<button class="btn btn-oranye" type="button" data-sub="lapak-saya" style="flex:1 1 200px">'+(user.roles.jualan?"🏪 Lapak Saya":"🏪 Status Pendaftaran Jualan")+'</button>':"")
       +((user.roles.ojek||pendingRoles.ojek)?'<button class="btn btn-oranye" type="button" data-sub="ojek-saya" style="flex:1 1 200px">'+(user.roles.ojek?"🛵 Status Ojek Saya":"🛵 Status Pendaftaran Ojek")+'</button>':"")
       +'<button class="btn btn-garis" type="button" data-sub="profil" style="flex:1 1 200px">🙂 Profil & Voucher</button>'
-      +'</div></div>'
+      +'<button class="btn btn-garis" type="button" data-sub="ganti-akun" style="flex:1 1 220px">🔄 Ganti Akun</button>'
+      +'</div>'
+      +'<button class="btn-keluar-besar" type="button" data-sub="keluar">'
+      +'<span class="ic" aria-hidden="true">🚪</span><span><b>Keluar / Logout</b>'
+      +'<small>Keluar sebagai '+esc(user.nama)+' dari HP ini — nanti ditanya dulu</small></span>'
+      +'<span class="chev" aria-hidden="true">›</span></button>'
+      +'</div>'
       +statusAkunHTML()
       +'<div class="menu-list">'
-      +menuItem("🙂","Profil Saya","Nama, nomor WA, peran, voucher & ajak penjual","profil")
-      +menuItem("✏️","Edit Profil Lapak","Khusus pemilik: foto profil, banner, bio, jam, patokan & daftar barang/jasa","edit-profil")
-      +((user.roles.jualan||pendingRoles.jualan)?menuItem("🏪","Lapak Saya",user.roles.jualan?"Kabar BUKA/TUTUP, pengunjung, status pemeriksaan":"⏳ Menunggu Pemeriksaan admin","lapak-saya"):"")
+      +menuItem("🙂","Profil Saya","Foto, nama, bio, nomor WA, peran, voucher & ajak penjual","profil")
+      +menuItem("✏️","Edit Akun Saya","Ganti foto, nama, bio & nomor WA","edit-akun")
+      +(lapakSaya?menuItem("🏪","Edit Profil Lapak "+esc(lapakSaya.name),"Lapak milikmu: banner, foto, bio, jam, patokan, jasa & harga","edit-profil"):"")
+      +menuItem("🔄","Ganti Akun","Masuk sebagai CJ Kreasi atau Warga Butur (AKUN DEMO) untuk mencoba dua sisi","ganti-akun")
+      +menuItem("🔑","Masuk Pakai Nomor WA & Kode","Untuk nomor yang sudah daftar — kode dikirim ke WA, tanpa kata sandi","masuk")
+      +(user.id==="cj"?'<button type="button" data-lihat-lapak="15"><span class="ic">🏪</span><span><b>Lapak Saya — CJ Kreasi</b><small>Lihat profil lapakmu seperti dilihat pelanggan · ID PB-LPK-00138</small></span><span class="chev">›</span></button>':"")
+      +((user.id!=="cj"&&(user.roles.jualan||pendingRoles.jualan))?menuItem("🏪","Lapak Saya",user.roles.jualan?"Kabar BUKA/TUTUP, pengunjung, status pemeriksaan":"⏳ Menunggu Pemeriksaan admin","lapak-saya"):"")
       +((user.roles.ojek||pendingRoles.ojek)?menuItem("🛵","Ojek Saya",user.roles.ojek?"Status siap, pangkalan, riwayat antar":"⏳ Menunggu Pemeriksaan admin","ojek-saya"):"")
       +menuItem("🧾","Riwayat Pesanan",berjalan?berjalan+" pesanan sedang berjalan":"Pesanan berjalan dan yang sudah selesai","pesanan")
       +menuItem("🕘","Terakhir Dilihat","Lapak yang barusan kamu buka","terakhir")
@@ -4006,23 +4352,24 @@ function renderAkun(){
       +(penjual
         ? menuItem("💳","Paket Promosi — Rp30.000/bulan","Pilihan tambahan untuk penjual & ojek. "+sisaPromosiText(),"paket")
           +menuItem("🖼️","Pasang Iklan Gambar","Foto tokomu tampil bergilir di beranda, bertanda IKLAN. Per hari atau per minggu","iklan-gambar")
-        : menuItem("🏪","Daftar Jualan — Gratis","Cukup 6 isian. Promosi hanya tambahan, bukan syarat","daftar-jualan"))
+        : menuItem("🏪","Daftar Jualan — Gratis","Cukup 6 langkah. Promosi hanya tambahan, bukan syarat","daftar-jualan"))
       +menuItem("🔔","Notifikasi","Pendaftaran, promosi, pesanan, pengumuman resmi","notifikasi")
       +menuItem("⚙️","Pengaturan","Nama, nomor WA, notifikasi, privasi","pengaturan")
       +menuItem("🛡️","Akun Resmi Pasar Butur","Pengumuman admin, jam layanan, lapak & ojek baru","resmi")
       +menuItem("ℹ️","Tentang Pasar Butur","Siapa pengelolanya dan tanggung jawabnya","tentang")
       +menuItem("📜","Peraturan Pasar Butur","Ketentuan pengguna, penjual, pembeli, ojek, promosi","peraturan")
       +menuItem("🆘","Bantuan & Pengaduan","Ada masalah? Kami bantu.","bantuan")
-      +menuItem("🚪","Keluar","Keluar dari akun di HP ini — nanti ditanya dulu","keluar")
+      +menuItem("🚪","Keluar / Logout","Keluar sebagai "+esc(user.nama)+" dari HP ini — nanti ditanya dulu","keluar","menu-keluar")
       +'</div>'
       +'<button class="help-btn" type="button" data-help>Bingung? Hubungi Admin Pasar Butur</button>';
   }
   box.querySelectorAll("[data-sub]").forEach(function(b){
     b.addEventListener("click",function(){ openSub(b.getAttribute("data-sub")); });
   });
+  bindPilihanAkun(box);
 }
-function menuItem(ic,judul,sub,key){
-  return '<button type="button" data-sub="'+key+'"><span class="ic">'+ic+'</span>'
+function menuItem(ic,judul,sub,key,kelas){
+  return '<button type="button"'+(kelas?' class="'+kelas+'"':"")+' data-sub="'+key+'"><span class="ic">'+ic+'</span>'
     +'<span><b>'+judul+'</b><small>'+sub+'</small></span><span class="chev">›</span></button>';
 }
 function setSub(judul,sub,html){
@@ -4043,8 +4390,16 @@ function openSub(key){
   if(key==="pengaturan") return subPengaturan();
   if(key==="daftar") return subDaftar();
   if(key==="masuk") return subMasuk();
+  if(key==="ganti-akun") return subGantiAkun();
+  if(key==="lapak-cj"){ openProfil(15); return; }
   if(key==="profil") return subProfil();
-  if(key==="edit-profil") return subEditProfil(ownerLapak()?ownerLapak().id:15);
+  if(key==="edit-akun") return subEditAkun();
+  if(key==="edit-profil"){
+    var ol=ownerLapak();
+    if(ol) return subEditProfil(ol.id);
+    toast("✏️ Edit Profil hanya untuk lapak milikmu. Masuk sebagai CJ Kreasi untuk mengedit lapak CJ Kreasi.");
+    return keAkunAtas();
+  }
   if(key==="lapak-saya") return subLapakSaya();
   if(key==="ojek-saya") return subOjekSaya();
   if(key==="pesanan") return subPesanan();
@@ -4061,8 +4416,114 @@ function openSub(key){
   if(key==="keluar") return subKeluar();
 }
 
+/* ---------- ganti akun ---------- */
+function subGantiAkun(){
+  setSub("Ganti Akun","Coba dua sisi Pasar Butur: penjual CJ Kreasi atau pembeli Warga Butur.",
+    '<div class="panel">'
+    +(user
+      ? '<p style="margin:0">Kamu sedang masuk sebagai <b>'+esc(user.nama)+'</b>'+(user.id==="warga"?" (AKUN DEMO contoh pembeli)":user.id==="cj"?" (pemilik lapak CJ Kreasi)":"")+'.</p>'
+      : '<p style="margin:0">Kamu <b>belum masuk</b>. Pilih akun di bawah ini.</p>')
+    +pilihanMasukHTML()
+    +'<p class="hint" style="margin-top:13px">Ganti akun langsung berlaku dan <b>sesi tersimpan di HP ini</b> — '
+    +'tutup aplikasi/web lalu buka lagi, kamu tetap masuk sebagai akun yang terakhir dipilih, sampai kamu tap <b>Keluar</b>.</p>'
+    +'<button class="btn btn-hijau btn-penuh" type="button" data-sub="masuk" style="margin-top:14px">🔑 Masuk Pakai Nomor WA &amp; Kode</button>'
+    +'<button class="btn btn-garis btn-penuh" type="button" data-sub="daftar" style="margin-top:10px">📝 Daftar Gratis Pakai Nomor WA</button>'
+    +(user?'<button class="btn-keluar-besar" type="button" data-sub="keluar">'
+      +'<span class="ic" aria-hidden="true">🚪</span><span><b>Keluar / Logout</b>'
+      +'<small>Keluar sebagai '+esc(user.nama)+' dari HP ini — nanti ditanya dulu</small></span>'
+      +'<span class="chev" aria-hidden="true">›</span></button>':"")
+    +'</div>');
+  $("subBody").querySelectorAll("[data-sub]").forEach(function(b){
+    b.addEventListener("click",function(){ openSub(b.getAttribute("data-sub")); });
+  });
+  bindPilihanAkun($("subBody"));
+}
+
+/* ---------- edit akun saya ---------- */
+function keAkunAtas(){
+  navStack=[]; renderAkun(); go("akun");
+  try{ window.scrollTo({top:0,left:0,behavior:"instant"}); }
+  catch(e){ window.scrollTo(0,0); }
+}
+var editFotoAkunBaru; /* undefined=tetap, null=dihapus, string=foto baru */
+function subEditAkun(){
+  if(!user){
+    toast("Masuk dulu ya — pilih Masuk sebagai CJ Kreasi, Warga Butur (AKUN DEMO), atau pakai WA & kode.");
+    return keAkunAtas();
+  }
+  editFotoAkunBaru=undefined;
+  setSub("Edit Akun Saya","Ganti foto, nama, bio, dan nomor WA. Simpan, lalu langsung tampil di halaman Akun.",
+    (user.id==="warga"
+      ? '<div class="warn-box" style="margin-top:14px"><span class="akun-demo-chip">AKUN DEMO</span>'
+        +'<p style="margin:9px 0 0">Ini akun contoh pembeli <b>'+esc(user.nama)+'</b> untuk mencoba. Perubahanmu langsung tampil dan tersimpan di HP ini. '
+        +'Di versi asli, perubahan tersimpan di akunmu dan hanya bisa diubah setelah masuk pakai nomor WA + kode.</p></div>'
+      : user.id==="cj"
+      ? '<div class="warn-box" style="margin-top:14px"><span class="akun-demo-chip">LAPAK SAYA</span>'
+        +'<p style="margin:9px 0 0">Kamu mengedit akun <b>CJ Kreasi</b>, pemilik lapak CJ Kreasi. Nama, bio, dan foto lapak yang dilihat pelanggan '
+        +'diubah lewat <b>Edit Profil Lapak CJ Kreasi</b> di halaman Akun.</p></div>'
+      : "")
+    +'<div class="panel" style="margin-top:14px"><h3 style="font-size:19px">🙂 Foto akun</h3>'
+    +'<div class="ep-ava-row"><span id="eaFotoPreview"></span>'
+    +'<span class="ep-file"><label class="f" style="margin-top:0">Pasang / ganti foto<input id="eaFotoFile" type="file" accept="image/*" aria-label="Pasang atau ganti foto akun"></label></span></div>'
+    +'<button class="btn btn-garis btn-penuh" type="button" id="eaFotoHapus" style="margin-top:11px">Hapus Foto</button>'
+    +'</div>'
+    +'<div class="panel"><h3 style="font-size:19px">✏️ Tentang saya</h3>'
+    +'<label class="f">Nama<input id="eaNama" type="text" value="'+esc(user.nama)+'" maxlength="60" autocomplete="name" placeholder="Mis. Warga Butur"></label>'
+    +'<label class="f">Bio — ketik sendiri, singkat saja<textarea id="eaBio" rows="3" maxlength="160" placeholder="Mis. Warga Ereke, Buton Utara. Suka belanja dari lapak sekitar.">'+esc(user.bio||"")+'</textarea></label>'
+    +'<div class="bio-count"><span id="eaBioCount"></span> / 160 huruf</div>'
+    +'<label class="f">Nomor WhatsApp<input id="eaWa" type="tel" value="'+esc(user.wa)+'" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>'
+    +'<p class="hint">Tulis seperti 0812xxxxxxx, tanpa +62 juga boleh. Nomor WA tidak tampil ke publik — penjual hanya melihatnya kalau kamu benar-benar memesan. '
+    +'Di versi asli, kalau nomor WA diganti, kode dikirim ke nomor baru untuk membuktikan nomor itu milikmu.</p>'
+    +'<div class="err" id="eaErr"></div>'
+    +'</div>'
+    +'<button class="btn btn-hijau btn-penuh ep-save" type="button" id="eaSimpan">💾 Simpan &amp; Lihat Akun Saya</button>'
+    +'<button class="btn btn-garis btn-penuh" type="button" id="eaBatal" style="margin-top:11px">Batal</button>');
+  function gambarPreview(){
+    var foto=editFotoAkunBaru===undefined?user.foto:editFotoAkunBaru;
+    $("eaFotoPreview").innerHTML=foto
+      ? '<span class="avatar" style="background:var(--hijau);color:#fff"><img src="'+foto+'" alt="Pratinjau foto akun"></span>'
+      : '<span class="avatar" style="background:var(--hijau);color:#fff">'+initials($("eaNama").value||user.nama)+'</span>';
+  }
+  function bioCount(){ $("eaBioCount").textContent=$("eaBio").value.length; }
+  gambarPreview(); bioCount();
+  $("eaBio").addEventListener("input",bioCount);
+  $("eaNama").addEventListener("input",gambarPreview);
+  $("eaFotoFile").addEventListener("change",function(){
+    bacaGambarProfil(this.files[0],600,function(src){ editFotoAkunBaru=src; gambarPreview(); toast("Foto akun baru terpasang di pratinjau ✓"); });
+  });
+  $("eaFotoHapus").addEventListener("click",function(){ editFotoAkunBaru=null; $("eaFotoFile").value=""; gambarPreview(); });
+  $("eaBatal").addEventListener("click",keAkunAtas);
+  $("eaSimpan").addEventListener("click",function(){
+    var err=$("eaErr");
+    function gagal(m,el){ err.textContent=m; err.classList.add("show");
+      err.scrollIntoView({behavior:"smooth",block:"center"}); if(el) el.focus(); }
+    var nama=$("eaNama").value.trim(), bio=$("eaBio").value.trim(),
+        wa=$("eaWa").value.replace(/[\s-]/g,"");
+    if(nama.length<2) return gagal("Nama belum diisi.",$("eaNama"));
+    if(!/^(\+?62|0)8\d{7,12}$/.test(wa)) return gagal("Nomor WhatsApp belum benar. Contoh: 081234567890.",$("eaWa"));
+    user.nama=nama; user.bio=bio; user.wa=wa;
+    if(editFotoAkunBaru!==undefined) user.foto=editFotoAkunBaru||"";
+    if(user.id==="cj") akunCJ=user;
+    else if(user.id==="warga") akunDemo=user;
+    else akunTerdaftar=user;
+    simpanAkunDemo();
+    keAkunAtas();
+    toast("✅ Akun tersimpan — perubahan sudah tampil di atas");
+  });
+}
+
 /* ---------- daftar & masuk ---------- */
 var daftarRoles={belanja:true,jualan:false,ojek:false};
+var daftarDraft=null, masukDraftWa="";
+function buatKodeWa(){ return String(Math.floor(100000+Math.random()*900000)); }
+function kodeWaHTML(jenis,kode,wa){
+  return '<div class="wa-contoh-kode"><div class="wa-atas">💬 Contoh pesan yang masuk ke WhatsApp '+maskWa(wa)+'</div>'
+    +'<div class="wa-bubble"><b>Pasar Butur</b><br>Kode '+jenis+' kamu:'
+    +'<span class="kode-angka" id="kodeWaAngka">'+kode+'</span>'
+    +'Ketik kode ini hanya di halaman Pasar Butur. Jangan berikan kode ini ke siapa pun, termasuk yang mengaku admin.</div>'
+    +'<p class="hint" style="margin-top:11px">Di contoh ini kode ditampilkan di layar supaya alurnya bisa dicoba. '
+    +'Di versi asli kode hanya masuk ke WA pemilik nomor, tidak tampil di web.</p></div>';
+}
 function tanggungJawabRingkasHTML(){
   return '<div class="warn-box" style="margin-top:16px"><b>🛡️ Ringkasan pengamanan & batas tanggung jawab</b>'
     +'<ul style="margin:9px 0 0;padding-left:20px">'
@@ -4076,22 +4537,27 @@ function tanggungJawabRingkasHTML(){
     +'<p class="hint">Dengan mendaftar, kamu dianggap sudah membaca dan menyetujui ringkasan ini.</p></div>';
 }
 function subDaftar(){
-  setSub("Daftar Gratis","Satu akun, bisa banyak peran. Boleh pilih lebih dari satu.",
+  setSub("Daftar Gratis","Daftar dulu pakai nomor WA-mu. Kode dikirim ke WA itu untuk membuktikan nomornya milikmu.",
     '<div class="role-grid">'
     +roleCard("belanja","🛍️","Belanja","Pesan dari lapak warga · langsung aktif")
-    +roleCard("jualan","🏪","Jualan","Gratis · formulir 6 isian · diperiksa admin dulu")
+    +roleCard("jualan","🏪","Jualan","Gratis · formulir 6 langkah · diperiksa admin dulu")
     +roleCard("ojek","🛵","Jadi Ojek","Antar pesanan & penumpang · diperiksa admin dulu")
     +'</div>'
     +'<div class="panel" style="margin-top:14px">'
-    +'<label class="f" style="margin-top:0">Nama kamu<input id="dNama" type="text" placeholder="Mis. Sari" autocomplete="name"></label>'
-    +'<label class="f">Nomor WhatsApp<input id="dWa" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel"></label>'
-    +'<p class="hint">Tulis seperti 0812xxxxxxx, tanpa +62 juga boleh.</p>'
-    +'<label class="f">Buat PIN 4 angka<input id="dPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"></label>'
+    +'<label class="f" style="margin-top:0">Nama kamu<input id="dNama" type="text" placeholder="Mis. Sari" autocomplete="name" value="'+esc(daftarDraft?daftarDraft.nama:"")+'"></label>'
+    +'<label class="f">Nomor WhatsApp<input id="dWa" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" value="'+esc(daftarDraft?daftarDraft.wa:"")+'"></label>'
+    +'<p class="hint">Tulis seperti 0812xxxxxxx, tanpa +62 juga boleh. Pakai nomor WA yang aktif di HP-mu sendiri.</p>'
+    +'<div class="kode-langkah">'
+    +'<div><span class="no">1</span><span>Tulis nama dan <b>nomor WA-mu</b>.</span></div>'
+    +'<div><span class="no">2</span><span><b>Kode dikirim ke WA itu.</b></span></div>'
+    +'<div><span class="no">3</span><span>Ketik kodenya di halaman ini — akunmu aktif. Tanpa kata sandi yang harus dihafal.</span></div>'
+    +'</div>'
     +'<div class="err" id="dErr"></div>'
-    +'<div class="privasi">🔒 <b>Nomor WA-mu rahasia.</b> Tidak ditampilkan ke publik. Penjual hanya melihatnya kalau kamu benar-benar memesan. Pasar Butur <b>tidak pernah meminta kode OTP</b>.</div>'
+    +'<div class="privasi">🔒 <b>Nomor WA-mu rahasia.</b> Tidak ditampilkan ke publik. Penjual hanya melihatnya kalau kamu benar-benar memesan. '
+    +'Kode hanya diketik di halaman Pasar Butur — <b>jangan berikan kode ke siapa pun</b>, termasuk yang mengaku admin.</div>'
     +tanggungJawabRingkasHTML()
-    +'<button class="btn btn-oranye btn-penuh" type="button" id="dSubmit" style="margin-top:16px">📝 Daftar Sekarang — Gratis</button>'
-    +'<p class="hint" style="text-align:center">Sudah punya akun? <button type="button" id="keMasuk" style="border:0;background:none;color:var(--hijau);font-weight:800;padding:8px">Masuk di sini</button></p>'
+    +'<button class="btn btn-oranye btn-penuh" type="button" id="dSubmit" style="margin-top:16px">📲 Kirim Kode ke WA Saya — Gratis</button>'
+    +'<p class="hint" style="text-align:center">Sudah punya akun? <button type="button" id="keMasuk" style="border:0;background:none;color:var(--hijau);font-weight:800;padding:8px">Masuk pakai WA &amp; kode</button></p>'
     +'</div>');
   $("subBody").querySelectorAll("[data-role]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -4102,27 +4568,56 @@ function subDaftar(){
   });
   $("keMasuk").addEventListener("click",function(){ subMasuk(); });
   $("dSubmit").addEventListener("click",function(){
-    var nama=$("dNama").value.trim(), wa=$("dWa").value.replace(/[\s-]/g,""), pin=$("dPin").value.trim();
+    var nama=$("dNama").value.trim(), wa=$("dWa").value.replace(/[\s-]/g,"");
     var err=$("dErr");
-    function gagal(m){ err.textContent=m; err.classList.add("show"); }
+    function gagal(m,el){ err.textContent=m; err.classList.add("show"); if(el) el.focus(); }
     if(!daftarRoles.belanja && !daftarRoles.jualan && !daftarRoles.ojek) return gagal("Pilih dulu minimal satu: Belanja, Jualan, atau Jadi Ojek.");
-    if(nama.length<2) return gagal("Nama belum diisi.");
-    if(!/^(\+?62|0)8\d{7,12}$/.test(wa)) return gagal("Nomor WhatsApp belum benar. Contoh: 081234567890.");
-    if(!/^\d{4}$/.test(pin)) return gagal("PIN harus 4 angka.");
-    user={nama:nama,wa:wa,roles:{belanja:daftarRoles.belanja,jualan:false,ojek:false}};
-    renderAkun();
-    var next="";
-    if(daftarRoles.jualan) next+='<button class="btn btn-oranye btn-penuh" type="button" id="nextLapak" style="margin-top:12px">🏪 Daftar Jualan — 6 Isian Saja, Gratis</button>';
-    if(daftarRoles.ojek) next+='<button class="btn btn-oranye btn-penuh" type="button" id="nextOjek" style="margin-top:12px">🛵 Formulir Pendaftaran Ojek</button>';
-    next+='<button class="btn btn-hijau btn-penuh" type="button" id="nextBelanja" style="margin-top:12px">🛍️ Mulai Belanja</button>';
-    setSub("Selamat datang, "+nama+"! 🎉","Akunmu sudah jadi. Peran aktif: "+(roleNames().join(" · ")||"belum ada"),
-      '<div class="panel"><p style="margin:0">Nomor pendaftaran: <b>PB-'+Math.floor(1000+Math.random()*9000)+'</b> · Status: <b>aktif</b></p>'
-      +'<p class="hint">Satu akun bisa belanja, jualan, dan jadi ojek sekaligus — tidak perlu daftar ulang. <b>Belanja langsung aktif.</b> Jualan dan Jadi Ojek belum aktif: isi formulir pendaftarannya, kirim, lalu tunggu pemeriksaan admin. Label perannya baru muncul setelah disetujui.</p>'
-      +next+'</div>');
-    navStack=["akun"];
-    var nl=$("nextLapak"); if(nl) nl.addEventListener("click",function(){ openSub("lapak-saya"); });
-    var no=$("nextOjek"); if(no) no.addEventListener("click",function(){ openSub("ojek-saya"); });
-    $("nextBelanja").addEventListener("click",function(){ navStack=[]; go("beranda"); });
+    if(nama.length<2) return gagal("Nama belum diisi.",$("dNama"));
+    if(!/^(\+?62|0)8\d{7,12}$/.test(wa)) return gagal("Nomor WhatsApp belum benar. Contoh: 081234567890.",$("dWa"));
+    daftarDraft={nama:nama,wa:wa};
+    var kode=buatKodeWa();
+    setSub("Kode Dikirim ke WA","Contoh alur daftar: kode masuk ke WhatsApp "+maskWa(wa)+". Ketik kodenya di bawah ini.",
+      '<div class="panel">'
+      +kodeWaHTML("daftar",kode,wa)
+      +'<label class="f">Ketik kode dari WA<input class="kode-input" id="dKode" type="text" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" aria-label="Kode daftar dari WhatsApp"></label>'
+      +'<div class="err" id="dKodeErr"></div>'
+      +'<button class="btn btn-hijau btn-penuh" type="button" id="dVerifikasi" style="margin-top:15px">✅ Verifikasi &amp; Buat Akun</button>'
+      +'<button class="btn btn-garis btn-penuh" type="button" id="dKirimUlang" style="margin-top:10px">📲 Kirim Ulang Kode</button>'
+      +'<button class="btn btn-garis btn-penuh" type="button" id="dGantiNomor" style="margin-top:10px">Ganti Nomor WA</button>'
+      +'</div>');
+    $("dKode").focus();
+    $("dKirimUlang").addEventListener("click",function(){
+      kode=buatKodeWa(); $("kodeWaAngka").textContent=kode;
+      toast("📲 Kode baru dikirim ke WA "+maskWa(wa));
+    });
+    $("dGantiNomor").addEventListener("click",function(){ subDaftar(); });
+    $("dVerifikasi").addEventListener("click",function(){
+      var isi=$("dKode").value.replace(/\D/g,""), kerr=$("dKodeErr");
+      if(isi!==kode){
+        kerr.textContent="Kode belum cocok. Lihat lagi pesan WA-nya, lalu ketik 6 angkanya persis.";
+        kerr.classList.add("show"); $("dKode").focus(); return;
+      }
+      user={id:"terdaftar",nama:nama,wa:wa,bio:"",foto:"",roles:{belanja:daftarRoles.belanja,jualan:false,ojek:false},demo:false};
+      akunTerdaftar=user; daftarDraft=null;
+      simpanAkunDemo(); /* sesi tersimpan di HP sampai menekan Keluar */
+      renderAkun();
+      var next="";
+      if(daftarRoles.jualan) next+='<button class="btn btn-oranye btn-penuh" type="button" id="nextLapak" style="margin-top:12px">🏪 Daftar Jualan — 6 Langkah Saja, Gratis</button>';
+      if(daftarRoles.ojek) next+='<button class="btn btn-oranye btn-penuh" type="button" id="nextOjek" style="margin-top:12px">🛵 Formulir Pendaftaran Ojek</button>';
+      next+='<button class="btn btn-hijau btn-penuh" type="button" id="nextBelanja" style="margin-top:12px">🛍️ Mulai Belanja</button>';
+      next+='<button class="btn btn-garis btn-penuh" type="button" id="nextAkun" style="margin-top:12px">✏️ Lihat Akun Saya &amp; Edit Akun</button>';
+      setSub("Selamat datang, "+nama+"! 🎉","Kode benar — akunmu sudah aktif. Peran aktif: "+(roleNames().join(" · ")||"belum ada"),
+        '<div class="panel"><p style="margin:0">Nomor pendaftaran: <b>PB-'+Math.floor(1000+Math.random()*9000)+'</b> · Status: <b>aktif</b></p>'
+        +'<p class="hint">Satu akun bisa belanja, jualan, dan jadi ojek sekaligus — tidak perlu daftar ulang. <b>Belanja langsung aktif.</b> Jualan dan Jadi Ojek belum aktif: isi formulir pendaftarannya, kirim, lalu tunggu pemeriksaan admin. Label perannya baru muncul setelah disetujui.</p>'
+        +'<p class="hint">Sesi masukmu <b>tersimpan di HP ini</b> — tutup aplikasi/web lalu buka lagi tetap masuk, sampai kamu tap Keluar. '
+        +'Sesudah Keluar, masuk lagi cukup pakai nomor WA ini dan kode baru yang dikirim ke WA — tanpa kata sandi.</p>'
+        +next+'</div>');
+      navStack=["akun"];
+      var nl=$("nextLapak"); if(nl) nl.addEventListener("click",function(){ openSub("lapak-saya"); });
+      var no=$("nextOjek"); if(no) no.addEventListener("click",function(){ openSub("ojek-saya"); });
+      $("nextBelanja").addEventListener("click",function(){ navStack=[]; go("beranda"); });
+      $("nextAkun").addEventListener("click",keAkunAtas);
+    });
   });
 }
 function roleCard(key,ic,judul,sub){
@@ -4130,53 +4625,105 @@ function roleCard(key,ic,judul,sub){
     +'<span class="ic">'+ic+'</span><span><b>'+judul+'</b><small>'+sub+'</small></span></button>';
 }
 function subMasuk(){
-  setSub("Masuk","Pakai nomor WhatsApp dan PIN kamu.",
-    '<div class="panel">'
-    +'<label class="f" style="margin-top:0">Nomor WhatsApp<input id="mWa" type="tel" placeholder="08xxxxxxxxxx"></label>'
-    +'<label class="f">PIN 4 angka<input id="mPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"></label>'
+  setSub("Masuk Pakai WA & Kode","Masuk hanya untuk nomor WA yang sudah daftar. Belum daftar? Daftar dulu pakai nomor WA-mu.",
+    '<div class="panel"><h3 style="font-size:19px">Pilih akun contoh</h3>'
+    +'<p class="hint">Untuk mencoba dua sisi Pasar Butur tanpa kode:</p>'
+    +pilihanMasukHTML()
+    +'</div>'
+    +'<div class="panel"><h3 style="font-size:19px">Atau masuk pakai nomor WA &amp; kode</h3>'
+    +'<div class="kode-langkah" style="margin-top:0">'
+    +'<div><span class="no">1</span><span>Tulis <b>nomor WA yang sudah daftar</b>.</span></div>'
+    +'<div><span class="no">2</span><span><b>Kode dikirim ke WA itu.</b></span></div>'
+    +'<div><span class="no">3</span><span>Ketik kodenya di halaman ini — langsung masuk. Tanpa kata sandi, tanpa PIN.</span></div>'
+    +'</div>'
+    +'<label class="f">Nomor WhatsApp<input id="mWa" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" value="'+esc(masukDraftWa)+'"></label>'
+    +'<p class="hint">Tulis seperti 0812xxxxxxx, tanpa +62 juga boleh. Kode hanya dikirim ke nomor yang <b>sudah terdaftar</b>, '
+    +'dan hanya pemilik nomor itu yang bisa masuk. Nomor yang belum daftar tidak akan tiba-tiba terdaftar — daftar dulu ya.</p>'
     +'<div class="err" id="mErr"></div>'
-    +'<button class="btn btn-hijau btn-penuh" type="button" id="mSubmit" style="margin-top:16px">🔑 Masuk</button>'
-    +'<p class="hint" style="text-align:center">Lupa PIN? <button type="button" id="mLupa" style="border:0;background:none;color:var(--hijau);font-weight:800;padding:8px">Tanya Admin</button></p>'
-    +'<p class="hint" style="text-align:center">Belum punya akun? <button type="button" id="keDaftar" style="border:0;background:none;color:var(--hijau);font-weight:800;padding:8px">Daftar gratis</button></p>'
+    +'<button class="btn btn-hijau btn-penuh" type="button" id="mSubmit" style="margin-top:16px">📲 Kirim Kode ke WA Saya</button>'
+    +'<p class="hint" style="text-align:center">Belum punya akun? <button type="button" id="keDaftar" style="border:0;background:none;color:var(--hijau);font-weight:800;padding:8px">Daftar dulu pakai nomor WA</button></p>'
+    +'<p class="hint" style="text-align:center">Nomor WA ganti atau tidak bisa masuk? <button type="button" id="mLupa" style="border:0;background:none;color:var(--hijau);font-weight:800;padding:8px">Tanya Admin</button></p>'
     +'</div>');
   $("keDaftar").addEventListener("click",function(){ subDaftar(); });
   $("mLupa").addEventListener("click",function(){ openBantuanForm("admin"); });
+  bindPilihanAkun($("subBody"));
   $("mSubmit").addEventListener("click",function(){
-    var wa=$("mWa").value.replace(/[\s-]/g,""), pin=$("mPin").value.trim();
+    var wa=$("mWa").value.replace(/[\s-]/g,"");
     var err=$("mErr");
-    if(!/^(\+?62|0)8\d{7,12}$/.test(wa)){ err.textContent="Nomor WhatsApp belum benar. Contoh: 081234567890."; err.classList.add("show"); return; }
-    if(!/^\d{4}$/.test(pin)){ err.textContent="PIN harus 4 angka."; err.classList.add("show"); return; }
-    if(!user) user={nama:"Warga Butur",wa:wa,roles:{belanja:true,jualan:false,ojek:false}};
-    renderAkun();
-    toast("👋 Halo lagi, "+user.nama+"!");
-    navStack=[]; go("akun");
+    if(!/^(\+?62|0)8\d{7,12}$/.test(wa)){ err.textContent="Nomor WhatsApp belum benar. Contoh: 081234567890."; err.classList.add("show"); $("mWa").focus(); return; }
+    masukDraftWa=wa;
+    var kode=buatKodeWa();
+    setSub("Kode Dikirim ke WA","Contoh alur masuk: kode masuk ke WhatsApp "+maskWa(wa)+". Ketik kodenya di bawah ini.",
+      '<div class="panel">'
+      +kodeWaHTML("masuk",kode,wa)
+      +'<label class="f">Ketik kode dari WA<input class="kode-input" id="mKode" type="text" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" aria-label="Kode masuk dari WhatsApp"></label>'
+      +'<div class="err" id="mKodeErr"></div>'
+      +'<button class="btn btn-hijau btn-penuh" type="button" id="mVerifikasi" style="margin-top:15px">🔑 Masuk Sekarang</button>'
+      +'<button class="btn btn-garis btn-penuh" type="button" id="mKirimUlang" style="margin-top:10px">📲 Kirim Ulang Kode</button>'
+      +'<button class="btn btn-garis btn-penuh" type="button" id="mGantiNomor" style="margin-top:10px">Ganti Nomor WA</button>'
+      +'</div>');
+    $("mKode").focus();
+    $("mKirimUlang").addEventListener("click",function(){
+      kode=buatKodeWa(); $("kodeWaAngka").textContent=kode;
+      toast("📲 Kode baru dikirim ke WA "+maskWa(wa));
+    });
+    $("mGantiNomor").addEventListener("click",function(){ subMasuk(); });
+    $("mVerifikasi").addEventListener("click",function(){
+      var isi=$("mKode").value.replace(/\D/g,""), kerr=$("mKodeErr");
+      if(isi!==kode){
+        kerr.textContent="Kode belum cocok. Lihat lagi pesan WA-nya, lalu ketik 6 angkanya persis.";
+        kerr.classList.add("show"); $("mKode").focus(); return;
+      }
+      if(akunTerdaftar && akunTerdaftar.wa===wa) user=akunTerdaftar;
+      else if(akunCJ.wa===wa) user=akunCJ;
+      else if(akunDemo.wa===wa) user=akunDemo;
+      else {
+        var kerr2=$("mKodeErr");
+        kerr2.innerHTML="Nomor <b>"+esc(maskWa(wa))+"</b> belum terdaftar, jadi belum bisa masuk pakai kode. "
+          +"Daftar dulu pakai nomor WA-mu, atau masuk sebagai <b>CJ Kreasi</b> / <b>Warga Butur (AKUN DEMO)</b> dari pilihan di halaman Akun.";
+        kerr2.classList.add("show");
+        toast("Nomor itu belum terdaftar — daftar dulu ya");
+        return;
+      }
+      simpanAkunDemo(); /* sesi tersimpan di HP sampai menekan Keluar */
+      keAkunAtas();
+      toast("👋 Halo lagi, "+user.nama+"!"+(user.id==="warga"?" Ini AKUN DEMO contoh pembeli.":user.id==="cj"?" Lapakmu CJ Kreasi.":""));
+    });
   });
 }
 function subKeluar(){
-  if(!user){ toast("Kamu memang belum masuk."); navStack=[]; go("akun"); return; }
-  openSheet("Keluar dari akun?",
-    '<p class="hint">Kamu keluar sebagai <b>'+esc(user.nama)+'</b> dari HP ini saja.</p>'
-    +'<ul class="check-list"><li>Tetap bisa lihat-lihat dan belanja tanpa masuk.</li>'
-    +'<li>Keranjang dan riwayat pesananmu <b>tidak hilang</b>.</li>'
-    +'<li>Masuk lagi kapan saja pakai nomor WhatsApp dan PIN kamu.</li></ul>'
+  if(!user){ toast("Kamu memang belum masuk."); return keAkunAtas(); }
+  openSheet("Keluar / Logout?",
+    '<p class="hint">Kamu keluar sebagai <b>'+esc(user.nama)+'</b>'+(user.id==="warga"?" (AKUN DEMO contoh pembeli)":user.id==="cj"?" (pemilik lapak CJ Kreasi)":"")+' dari HP ini.</p>'
+    +'<ul class="check-list"><li><b>Sesi di HP ini berakhir.</b> Tutup aplikasi/web lalu buka lagi, kamu tetap keluar sampai masuk lagi sendiri.</li>'
+    +'<li>Tetap bisa lihat-lihat dan belanja tanpa masuk.</li>'
+    +'<li>Akunmu tidak dihapus. Masuk lagi kapan saja: <b>Masuk sebagai CJ Kreasi</b>, <b>Warga Butur (AKUN DEMO)</b>, atau <b>nomor WA + kode</b> yang dikirim ke WA itu.</li></ul>'
     +'<button class="btn btn-oranye" type="button" id="keluarYa">Ya, Keluar Sekarang</button>'
     +'<button class="btn btn-garis" type="button" id="keluarTidak">Batal, Tetap Masuk</button>');
   $("keluarTidak").addEventListener("click",closeSheet);
   $("keluarYa").addEventListener("click",function(){
-    user=null; closeSheet(); renderAkun();
-    toast("Sudah keluar. Sampai jumpa lagi 👋");
-    navStack=[]; go("akun");
+    var nama=user.nama;
+    user=null;
+    simpanAkunDemo(); /* aktifId kosong: muat ulang pun tetap keluar */
+    closeSheet();
+    keAkunAtas();
+    toast("🚪 Sudah keluar sebagai "+nama+". Pilih cara masuk lagi di bawah ini.");
   });
 }
 
 /* ---------- pengaturan sederhana ---------- */
 function subPengaturan(){
   if(!user){ subDaftar(); return; }
-  setSub("Pengaturan","Ubah nama dan nomor WA, atur notifikasi. Semua tersimpan di akunmu.",
-    '<div class="panel"><h3 style="font-size:19px">Data saya</h3>'
+  setSub("Pengaturan","Edit akun dan profil lapak dari tombol besar di bawah ini, atau atur notifikasi.",
+    '<div class="panel"><h3 style="font-size:19px">✏️ Edit akun &amp; lapak</h3>'
+    +editAkunButtonsHTML()
+    +'</div>'
+    +'<div class="panel"><h3 style="font-size:19px">Data saya</h3>'
     +'<label class="f">Nama<input id="setNama" type="text" value="'+esc(user.nama)+'" autocomplete="name"></label>'
     +'<label class="f">Nomor WhatsApp<input id="setWa" type="tel" value="'+esc(user.wa)+'" autocomplete="tel"></label>'
-    +'<p class="hint">Nomor WA tidak tampil ke publik. Penjual hanya melihatnya kalau kamu benar-benar memesan. Pasar Butur tidak pernah meminta kode OTP.</p>'
+    +'<p class="hint">Nomor WA tidak tampil ke publik. Penjual hanya melihatnya kalau kamu benar-benar memesan. '
+    +'Kode masuk hanya diketik di halaman Pasar Butur — jangan berikan kode ke siapa pun, termasuk yang mengaku admin. '
+    +'Untuk ganti foto dan bio, pakai tombol Edit Akun Saya di atas.</p>'
     +'<div class="err" id="setErr"></div>'
     +'<button class="btn btn-hijau btn-penuh" type="button" id="setSimpan" style="margin-top:14px">Simpan Perubahan</button></div>'
     +'<div class="panel"><h3 style="font-size:19px">Peran & promosi</h3>'
@@ -4198,11 +4745,13 @@ function subPengaturan(){
   $("subBody").querySelectorAll("[data-sub]").forEach(function(b){
     b.addEventListener("click",function(){ openSub(b.getAttribute("data-sub")); });
   });
+  bindPilihanAkun($("subBody"));
   $("setSimpan").addEventListener("click",function(){
     var nama=$("setNama").value.trim(), wa=$("setWa").value.replace(/[\s-]/g,""), err=$("setErr");
     if(nama.length<2){ err.textContent="Nama belum diisi."; err.classList.add("show"); $("setNama").focus(); return; }
     if(!/^(\+?62|0)8\d{7,12}$/.test(wa)){ err.textContent="Nomor WhatsApp belum benar. Contoh: 081234567890."; err.classList.add("show"); $("setWa").focus(); return; }
     user.nama=nama; user.wa=wa; err.classList.remove("show");
+    simpanAkunDemo();
     renderAkun(); toast("⚙️ Pengaturan tersimpan ✓");
   });
   $("setNotif").addEventListener("click",function(){
@@ -4232,10 +4781,13 @@ function subProfil(){
     menunggu+='<div class="warn-box" style="margin-top:11px">⏳ <b>Ojek — Menunggu Pemeriksaan admin.</b><br>'
       +'Formulir pendaftaranmu sudah terkirim. Label peran Ojek belum aktif — baru muncul setelah admin menyetujui.'
       +'<button class="btn btn-lembut btn-penuh" type="button" data-pending-peran="ojek-saya" style="margin-top:11px">Lihat Status Pendaftaran Ojek</button></div>';
-  setSub("Profil Saya","Nama, nomor WA, peran, dan voucher ada di sini.",
+  setSub("Profil Saya","Foto, nama, bio, nomor WA, peran, dan voucher ada di sini.",
     '<div class="panel"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">'
-    +'<span class="avatar" style="background:var(--hijau)">'+initials(user.nama)+'</span>'
-    +'<span><b style="font-size:20px">'+esc(user.nama)+'</b><br><small style="color:var(--muted)">WhatsApp '+maskWa(user.wa)+' · tidak tampil ke publik</small></span></div>'
+    +userAvatarHTML(user,false)
+    +'<span style="flex:1 1 210px;min-width:190px"><b style="font-size:20px">'+esc(user.nama)+'</b> '+akunDemoChipHTML(user)
+    +(user.bio?'<span class="akun-bio" style="display:block;margin-top:3px">'+esc(user.bio)+'</span>':"")
+    +'<small style="display:block;color:var(--muted);margin-top:3px">WhatsApp '+maskWa(user.wa)+' · tidak tampil ke publik</small></span></div>'
+    +editAkunButtonsHTML()
     +'<div class="badge-row">'+roleNames().map(function(r){return '<span class="role-chip">'+r+'</span>';}).join("")+'</div>'
     +belum.map(function(b){return '<button class="btn btn-lembut btn-penuh" type="button" data-tambah-peran="'+b[0]+'" style="margin-top:11px">'+b[1]+'</button>';}).join("")
     +menunggu
@@ -4261,11 +4813,16 @@ function subProfil(){
     +'</ul>'
     +'<button class="btn btn-oranye btn-penuh" type="button" id="bagikanAjakan" style="margin-top:14px">🔗 Bagikan Kode Ajakan</button>'
     +'</div>');
+  $("subBody").querySelectorAll("[data-sub]").forEach(function(b){
+    b.addEventListener("click",function(){ openSub(b.getAttribute("data-sub")); });
+  });
+  bindPilihanAkun($("subBody"));
   $("subBody").querySelectorAll("[data-tambah-peran]").forEach(function(b){
     b.addEventListener("click",function(){
       var r=b.getAttribute("data-tambah-peran");
       if(r==="belanja"){
         user.roles.belanja=true;
+        simpanAkunDemo();
         renderAkun(); subProfil();
         toast("🛍️ Peran Belanja aktif ✓");
       } else if(r==="jualan"){
@@ -4305,7 +4862,8 @@ function terbitkanLapakSaya(){
     WILAYAH[s.kec].push(s.desa); WILAYAH[s.kec].sort();
   }
   var catObj=CATEGORIES.filter(function(c){return c.id===s.cat;})[0];
-  var data={id:101,pb:"PB-LPK-00137",cat:s.cat,art:catObj?catObj.art:"nasi",name:s.name,
+  var data={id:101,pb:"PB-LPK-00137",cat:s.cat,jenisUsaha:s.jenisUsaha||"",
+    art:catObj?catObj.art:artJenisUsaha(s.jenisUsaha),name:s.name,
     user:(user?user.nama:"penjual").toLowerCase().replace(/[^a-z0-9]+/g,"."),
     menu:s.menu,price:s.price,old:0,promo:"",loc:s.lokasi,patokan:s.patokan,
     desa:s.desa,kec:s.kec,distM:null,
@@ -4321,50 +4879,90 @@ function terbitkanLapakSaya(){
     Object.keys(simpan).forEach(function(k){ if(simpan[k]!==undefined && simpan[k]!=="") ada[k]=simpan[k]; });
   }
   else LAPAK.push(data);
+  if(s.items && s.items.length) LAPAK_PRODUCTS[101]=s.items;
   renderAreaFilter(); renderJualan(); renderLapak();
 }
 
-/* Jenis jualan ditulis bebas; kategorinya ditebak dari kata-katanya. */
-var HARGA_AWAL={makanan:10000,minuman:5000,"pasar-ikan":35000,sayur:10000,sembako:15000,peralatan:20000,"toko-jasa":10000,ojek:5000};
-function tebakKategori(jenis){
-  var q=" "+normTeks(jenis)+" ";
-  if(/cendol|kopi|es |jus|minuman|teh|susu/.test(q)) return "minuman";
-  if(/ikan|udang|cumi|kepiting|hasil laut/.test(q)) return "pasar-ikan";
-  if(/sayur|cabai|lombok|buah|pisang|kangkung|tomat/.test(q)) return "sayur";
-  if(/beras|gula|minyak|telur|tepung|sembako/.test(q)) return "sembako";
-  if(/lampu|paku|kabel|semen|cat |pipa|alat|baut/.test(q)) return "peralatan";
-  if(/nasi|gorengan|lauk|kue|roti|bakso|makanan|pisang goreng/.test(q)) return "makanan";
-  return "toko-jasa";
+/* Jenis usaha dipilih penjual sendiri. Kalau usahanya belum ada di menu
+   kategori beranda, ia memilih Lainnya lalu mengetik jenis usahanya sendiri
+   (Bengkel Motor, Salon, Laundry Kiloan, Tukang Jahit, dan sebagainya).
+   Usaha itu tetap tampil dan ketemu lewat pencarian; kategori barunya
+   dibuatkan admin di beranda kalau sudah banyak usaha sejenis. */
+function artJenisUsaha(jenis){
+  var q=normTeks(jenis);
+  if(/salon|potong rambut|barber|pangkas/.test(q)) return "salon";
+  if(/laundry|cuci|setrika/.test(q)) return "laundry";
+  if(/jahit|permak|baju/.test(q)) return "jahit";
+  if(/bengkel|tambal|oli|motor/.test(q)) return "alat";
+  return "dapur";
+}
+/* Satu kotak barang/jasa di pendaftaran: nama, harga, foto, keterangan. */
+function usahaItemRowHTML(){
+  return '<div class="usaha-item"><div class="ui-head"><b data-item-judul>Barang/Jasa 1</b>'
+    +'<button class="ui-del" type="button" data-item-hapus>Hapus</button></div>'
+    +'<label class="f">Nama barang / jasa<input type="text" data-item-nama placeholder="Mis. Tambal ban / Potong rambut / Cuci kiloan"></label>'
+    +'<label class="f">Harga (Rp)<input type="number" data-item-harga min="0" step="500" inputmode="numeric" placeholder="Mis. 15000"></label>'
+    +'<label class="f">Keterangan singkat<input type="text" data-item-ket maxlength="120" placeholder="Mis. Selesai sekitar 15 menit / anak &amp; dewasa / cuci + setrika 2 hari"></label>'
+    +'<label class="f">Foto barang / jasa (kalau ada)<input type="file" data-item-foto accept="image/*" aria-label="Foto barang atau jasa ini"></label>'
+    +'<div class="item-foto-preview" data-item-preview></div></div>';
 }
 /* ---------- lapak saya ---------- */
 function subLapakSaya(){
+  if(user&&user.id==="cj"){ openProfil(15); return; } /* lapak CJ Kreasi sudah ada */
   if(!myStall){
     var paketPilihan="gratis"; /* gratis terpilih sejak awal, promosi hanya tambahan */
     var desaPilih=null; /* {desa,kec,custom} dari pencarian desa satu kolom */
-    setSub("Daftar Jualan — Gratis","Cukup 6 isian. Setelah dikirim, admin memeriksa paling lama 1×24 jam. Gratis tetap bisa jualan — promosi bukan syarat.",
+    var jenisPilihan=""; /* id kategori beranda, atau "lainnya" */
+    var JENIS_OPTS=[
+      ["makanan","🍽️ Makanan","Nasi, gorengan, lauk"],
+      ["minuman","🥤 Minuman","Es, kopi, jus"],
+      ["pasar-ikan","🐟 Pasar Ikan","Ikan & hasil laut"],
+      ["sayur","🥬 Sayur & Buah","Sayur, cabai, buah"],
+      ["sembako","🍚 Sembako","Beras, minyak, telur"],
+      ["peralatan","🔧 Peralatan","Lampu, paku, alat tukang"],
+      ["toko-jasa","🏪 Toko & Jasa","Toko dan jasa umum"]
+    ];
+    var jenisGrid=JENIS_OPTS.map(function(o){
+        return '<button type="button" class="jenis-card" data-jenis-pilih="'+o[0]+'" aria-pressed="false">'+o[1]
+          +'<small>'+o[2]+'</small></button>';
+      }).join("")
+      +'<button type="button" class="jenis-card jenis-lainnya" data-jenis-pilih="lainnya" aria-pressed="false">➕ Lainnya — usaha saya belum ada di menu'
+      +'<small>Bengkel, salon, laundry, tukang jahit, dan usaha lain: ketik sendiri jenis usahamu di bawah ini.</small></button>';
+    setSub("Daftar Jualan — Gratis","Cukup 6 langkah. Setelah dikirim, admin memeriksa paling lama 1×24 jam. Gratis tetap bisa jualan — promosi bukan syarat.",
       '<div class="panel">'
       +'<div class="langkah"><b><span class="no">1</span> Nama penjual</b>'
       +'<label class="f">Nama penjual<input id="sNama" type="text" placeholder="Mis. Ibu Sari" value="'+(user?esc(user.nama):"")+'" autocomplete="name"></label></div>'
       +'<div class="langkah"><b><span class="no">2</span> Nomor WhatsApp</b>'
       +'<label class="f">Nomor WhatsApp<input id="sWa" type="tel" placeholder="08xxxxxxxxxx" value="'+(user?esc(user.wa):"")+'" autocomplete="tel"></label>'
       +'<p class="hint">Pembeli memesan lewat nomor ini. Tulis seperti 0812xxxxxxx.</p></div>'
-      +'<div class="langkah"><b><span class="no">3</span> Jenis jualan</b>'
-      +'<label class="f">Jenis jualan<input id="sMenu" type="text" placeholder="Mis. Es cendol &amp; gorengan / Sayur &amp; cabai / Bola lampu &amp; paku"></label>'
-      +'<p class="hint">Tulis jualan utamamu saja. Barang lain bisa ditambah nanti dari menu Lapak Saya — tidak perlu foto satu-satu, cukup nama dan harga.</p></div>'
-      +'<div class="langkah"><b><span class="no">4</span> Lokasi dan patokan</b>'
+      +'<div class="langkah"><b><span class="no">3</span> Jenis usaha</b>'
+      +'<p class="hint">Tekan jenis usahamu. <b>Usahamu tidak ada di pilihan?</b> Tekan <b>Lainnya</b> lalu ketik sendiri — tetap boleh daftar dan tetap ketemu lewat pencarian.</p>'
+      +'<div class="jenis-grid" role="group" aria-label="Pilih jenis usaha">'+jenisGrid+'</div>'
+      +'<div class="jenis-lainnya-box" id="sJenisLainnyaBox" hidden>'
+      +'<p><b>Usaha lain tetap masuk Pasar Butur.</b> Tulis jenis usahamu sendiri, misalnya <b>Bengkel Motor</b>, <b>Salon</b>, <b>Laundry Kiloan</b>, atau <b>Tukang Jahit</b>. Kategorinya memang belum ada di beranda, tapi pembeli tetap menemukan usahamu lewat kolom pencarian — mereka ketik <b>laundry</b>, <b>salon</b>, <b>tambal ban</b>, atau <b>potong rambut</b>, usahamu muncul. Kalau nanti banyak usaha sejenis yang daftar, admin membuatkan kategori barunya di beranda — menu tumbuh mengikuti usaha warga.</p>'
+      +'<label class="f">Tulis jenis usahamu sendiri<input id="sJenisLainnya" type="text" maxlength="40" placeholder="Mis. Bengkel Motor / Salon / Laundry Kiloan / Tukang Jahit"></label>'
+      +'<div class="contoh-chips" aria-label="Contoh jenis usaha lain">'
+      +["Bengkel Motor","Salon","Laundry Kiloan","Tukang Jahit"].map(function(c){
+          return '<button type="button" data-contoh-jenis="'+c+'">'+c+'</button>'; }).join("")
+      +'</div></div></div>'
+      +'<div class="langkah"><b><span class="no">4</span> Barang / jasa yang kamu jual</b>'
+      +'<p class="hint">Masukkan barang atau jasamu: <b>nama, harga, keterangan singkat</b>, dan <b>foto kalau ada</b>. Contoh jasa: <b>tambal ban Rp15.000</b>, <b>potong rambut Rp20.000</b>, <b>cuci kiloan Rp7.000 per kg</b>. Nama dan keterangan ini yang dibaca kolom pencarian, jadi tulis seperti kata yang dipakai warga.</p>'
+      +'<div id="sItems">'+usahaItemRowHTML()+'</div>'
+      +'<button class="btn btn-lembut btn-penuh" type="button" id="sTambahItem" style="margin-top:12px">➕ Tambah Barang / Jasa Lain</button>'
+      +'<p class="hint">Belum semua tertulis tidak apa-apa — sesudah disetujui, daftar ini bisa ditambah dan diubah dari Edit Profil Lapak.</p></div>'
+      +'<div class="langkah"><b><span class="no">5</span> Lokasi dan patokan</b>'
       +'<label class="f">Lokasi jualan — ketik nama desa<input id="sLokasiCari" type="search" placeholder="Mis. bangkudu, loji, kampung baru, lasora…" autocomplete="off"></label>'
       +'<div class="desa-hasil" id="sLokasiHasil" aria-live="polite"></div>'
       +'<div class="desa-ringkas" id="sLokasiRingkas" aria-live="polite"></div>'
       +'<label class="f">Patokan yang orang paham<input id="sPatokan" type="text" placeholder="Mis. Depan masjid, samping pasar, dekat jembatan kayu"></label></div>'
-      +'<div class="langkah"><b><span class="no">5</span> Jam jualan</b>'
+      +'<div class="langkah"><b><span class="no">6</span> Jam jualan &amp; foto lapak</b>'
       +'<label class="f">Jam jualan<select id="sJam">'
       +'<option value="05.00–12.00">Pagi · 05.00–12.00</option>'
       +'<option value="09.00–17.00" selected>Siang · 09.00–17.00</option>'
       +'<option value="15.00–21.00">Sore–malam · 15.00–21.00</option>'
       +'<option value="Tidak tentu — kabar BUKA tiap hari">Tidak tentu — saya beri kabar BUKA tiap hari</option>'
-      +'</select></label></div>'
-      +'<div class="langkah"><b><span class="no">6</span> Foto lapak / barang</b>'
-      +'<label class="f">Foto lapak atau barang unggulan<input id="sFoto" type="file" accept="image/*" aria-label="Foto lapak atau barang unggulan"></label>'
+      +'</select></label>'
+      +'<label class="f">Foto lapak atau tempat usahamu<input id="sFoto" type="file" accept="image/*" aria-label="Foto lapak atau tempat usaha"></label>'
       +'<p class="hint">Satu foto asli saja cukup — lapakmu atau barang andalanmu, bukan foto dari internet. Admin memeriksanya supaya pembeli percaya.</p>'
       +'<div class="foto-preview" id="sFotoPreview"></div></div>'
       +'<div class="langkah"><b><span class="no">✓</span> Pilih paket</b>'
@@ -4400,6 +4998,53 @@ function subLapakSaya(){
     $("subBody").querySelectorAll("[data-paket-pilih]").forEach(function(b){
       b.addEventListener("click",function(){ paketPilihan=b.getAttribute("data-paket-pilih"); gambarPaketPilihan(); });
     });
+    function gambarJenisPilihan(){
+      $("subBody").querySelectorAll("[data-jenis-pilih]").forEach(function(b){
+        var aktif=b.getAttribute("data-jenis-pilih")===jenisPilihan;
+        b.classList.toggle("picked",aktif);
+        b.setAttribute("aria-pressed",aktif?"true":"false");
+      });
+      $("sJenisLainnyaBox").hidden=jenisPilihan!=="lainnya";
+    }
+    $("subBody").querySelectorAll("[data-jenis-pilih]").forEach(function(b){
+      b.addEventListener("click",function(){
+        jenisPilihan=b.getAttribute("data-jenis-pilih");
+        gambarJenisPilihan();
+        if(jenisPilihan==="lainnya") $("sJenisLainnya").focus();
+      });
+    });
+    $("subBody").querySelectorAll("[data-contoh-jenis]").forEach(function(b){
+      b.addEventListener("click",function(){
+        $("sJenisLainnya").value=b.getAttribute("data-contoh-jenis");
+        $("sJenisLainnya").focus();
+      });
+    });
+    function nomorItem(){
+      $("sItems").querySelectorAll(".usaha-item").forEach(function(row,i){
+        row.querySelector("[data-item-judul]").textContent="Barang/Jasa "+(i+1);
+      });
+    }
+    $("sTambahItem").addEventListener("click",function(){
+      if($("sItems").querySelectorAll(".usaha-item").length>=10){ toast("Maksimal 10 barang/jasa saat daftar — sisanya tambah nanti dari Edit Profil Lapak"); return; }
+      $("sItems").insertAdjacentHTML("beforeend",usahaItemRowHTML());
+      nomorItem();
+      var rows=$("sItems").querySelectorAll("[data-item-nama]");
+      rows[rows.length-1].focus();
+    });
+    $("sItems").addEventListener("click",function(e){
+      var del=e.target.closest("[data-item-hapus]"); if(!del) return;
+      if($("sItems").querySelectorAll(".usaha-item").length<=1){ toast("Minimal satu barang/jasa tetap diisi"); return; }
+      del.closest(".usaha-item").remove(); nomorItem();
+    });
+    $("sItems").addEventListener("change",function(e){
+      var inp=e.target.closest("[data-item-foto]"); if(!inp||!inp.files[0]) return;
+      var row=inp.closest(".usaha-item");
+      bacaGambarProfil(inp.files[0],900,function(src){
+        row.dataset.foto=src;
+        row.querySelector("[data-item-preview]").innerHTML='<img src="'+src+'" alt="Foto barang atau jasa yang kamu pilih">';
+        toast("Foto barang/jasa terpasang ✓");
+      });
+    });
     $("sLokasiCari").addEventListener("input",function(){
       var q=this.value.trim(), box=$("sLokasiHasil");
       desaPilih=null; $("sLokasiRingkas").className="desa-ringkas"; $("sLokasiRingkas").textContent="";
@@ -4426,13 +5071,31 @@ function subLapakSaya(){
     });
     $("sSubmit").addEventListener("click",function(){
       var nama=$("sNama").value.trim(), wa=$("sWa").value.replace(/[\s-]/g,""),
-          jenis=$("sMenu").value.trim(), patokan=$("sPatokan").value.trim(),
+          patokan=$("sPatokan").value.trim(),
           foto=$("sFoto").files[0], err=$("sErr");
       function gagal(m,el){ err.textContent=m; err.classList.add("show");
         err.scrollIntoView({behavior:"smooth",block:"center"}); if(el) el.focus(); }
       if(nama.length<2) return gagal("Nama penjual belum diisi.",$("sNama"));
       if(!/^(\+?62|0)8\d{7,12}$/.test(wa)) return gagal("Nomor WhatsApp belum benar. Contoh: 081234567890.",$("sWa"));
-      if(jenis.length<3) return gagal("Jenis jualan belum diisi. Mis. Es cendol & gorengan.",$("sMenu"));
+      if(!jenisPilihan) return gagal("Pilih dulu jenis usahamu. Kalau tidak ada di pilihan, tekan Lainnya lalu ketik sendiri jenis usahamu.",$("subBody").querySelector("[data-jenis-pilih]"));
+      var jenisUsaha=jenisPilihan==="lainnya"
+        ? $("sJenisLainnya").value.trim()
+        : (CATEGORIES.filter(function(c){return c.id===jenisPilihan;})[0]||{}).name||"";
+      if(jenisPilihan==="lainnya" && jenisUsaha.length<3)
+        return gagal("Tulis jenis usahamu sendiri, mis. Bengkel Motor, Salon, Laundry Kiloan, atau Tukang Jahit.",$("sJenisLainnya"));
+      var items=[], itemSalah=null;
+      $("sItems").querySelectorAll(".usaha-item").forEach(function(row){
+        var n=row.querySelector("[data-item-nama]"), h=row.querySelector("[data-item-harga]"),
+            k=row.querySelector("[data-item-ket]");
+        var nm=n.value.trim(), hg=parseInt(h.value,10), ket=k.value.trim();
+        if(!nm && !h.value && !ket) return; /* kotak tambahan yang kosong dilewati */
+        if(!nm){ itemSalah=itemSalah||["Nama barang/jasa di kotak ini belum diisi. Mis. Tambal ban.",n]; return; }
+        if(!(hg>0)){ itemSalah=itemSalah||["Harga “"+nm+"” belum diisi. Tulis angka saja, mis. 15000.",h]; return; }
+        if(ket.length<3){ itemSalah=itemSalah||["Keterangan “"+nm+"” belum diisi. Tulis singkat saja, mis. selesai sekitar 15 menit.",k]; return; }
+        items.push([nm,hg,true,jenisUsaha,Math.max(50,95-items.length*6),items.length===0,ket,row.dataset.foto||""]);
+      });
+      if(itemSalah) return gagal(itemSalah[0],itemSalah[1]);
+      if(!items.length) return gagal("Isi minimal satu barang/jasa: nama, harga, dan keterangan singkatnya.",$("sItems").querySelector("[data-item-nama]"));
       var lokasiTeks=$("sLokasiCari").value.trim();
       if(!desaPilih){
         var cocok=lokasiTeks.length>=3?cariDesa(lokasiTeks,1):[];
@@ -4443,18 +5106,21 @@ function subLapakSaya(){
       }
       if(!desaPilih) return gagal("Lokasi jualan belum diisi. Ketik nama desamu, lalu tekan hasil yang muncul.",$("sLokasiCari"));
       if(!patokan) return gagal("Patokan belum diisi — tulis patokan yang orang paham, mis. depan masjid.",$("sPatokan"));
-      if(!foto) return gagal("Foto lapak atau barang belum dipilih. Satu foto asli saja cukup.",$("sFoto"));
-      var cat=tebakKategori(jenis);
-      myStall={name:nama,penjual:nama,cat:cat,menu:jenis,
-        price:HARGA_AWAL[cat]||5000,desa:desaPilih.desa,kec:desaPilih.kec,desaSendiri:desaPilih.custom,
+      if(!foto) return gagal("Foto lapak atau tempat usaha belum dipilih. Satu foto asli saja cukup.",$("sFoto"));
+      var cat=jenisPilihan; /* "lainnya" = kategorinya belum ada di beranda */
+      myStall={name:nama,penjual:nama,cat:cat,jenisUsaha:jenisUsaha,menu:items[0][0],
+        price:items[0][1],items:items,desa:desaPilih.desa,kec:desaPilih.kec,desaSendiri:desaPilih.custom,
         lokasi:desaPilih.desa,patokan:patokan,jam:$("sJam").value,paketPilihan:paketPilihan,
         wa:wa,fotoNama:foto.name,status:"menunggu",kabar:"belum"};
       pendingRoles.jualan=true;
       if(user) user.roles.jualan=false; /* belum aktif sampai disetujui */
+      simpanAkunDemo();
       renderAkun(); subLapakSaya();
-      toast(paketPilihan==="gratis"
-        ? "📝 Pendaftaran Jualan terkirim (Paket Gratis). Status: Menunggu Pemeriksaan admin."
-        : "📝 Pendaftaran Jualan terkirim. Promosi Rp30.000/bulan dibayar setelah disetujui — gratis tetap bisa jualan.");
+      toast(cat==="lainnya"
+        ? "📝 Pendaftaran terkirim. Jenis usaha “"+jenisUsaha+"” belum ada kategorinya di beranda, tapi sesudah disetujui tetap ketemu lewat pencarian."
+        : (paketPilihan==="gratis"
+          ? "📝 Pendaftaran Jualan terkirim (Paket Gratis). Status: Menunggu Pemeriksaan admin."
+          : "📝 Pendaftaran Jualan terkirim. Promosi Rp30.000/bulan dibayar setelah disetujui — gratis tetap bisa jualan."));
     });
     return;
   }
@@ -4467,6 +5133,18 @@ function subLapakSaya(){
   setSub("Lapak Saya",s.name+" · "+s.desa+", Kec. "+(s.kec||""),
     '<div class="panel"><h3 style="font-size:19px">'+esc(s.name)+'</h3>'
     +'<p class="hint">'+esc(s.menu)+' · mulai '+rp(s.price)+' · '+(s.lokasi?esc(s.lokasi)+", ":"")+esc(s.desa)+', Kec. '+esc(s.kec||"")+' · patokan: '+esc(s.patokan)+'</p>'
+    +(s.jenisUsaha?'<p class="hint">🏷️ Jenis usaha: <b>'+esc(s.jenisUsaha)+'</b></p>':"")
+    +(s.cat==="lainnya"
+      ? '<div class="jenis-lainnya-box" style="margin-top:11px"><p>Kategori <b>'+esc(s.jenisUsaha)+'</b> belum ada di menu beranda — tidak apa-apa. Sesudah disetujui, usahamu tetap <b>ketemu lewat kolom pencarian</b>: pembeli ketik jenis usahamu atau nama barang/jasamu, lapakmu muncul. Kalau nanti banyak usaha sejenis yang daftar, <b>admin membuatkan kategori barunya di beranda</b>.</p></div>'
+      : "")
+    +(s.items&&s.items.length
+      ? '<h3 style="font-size:17px;margin-top:16px">Barang/Jasa yang kamu daftarkan</h3><ul class="item-summary">'
+        +s.items.map(function(it){
+            return '<li>'+(it[7]?'<img src="'+it[7]+'" alt="Foto '+esc(it[0])+'">':"")
+              +'<span class="grow"><b>'+esc(it[0])+'</b><small>'+esc(it[6]||"")+'</small></span>'
+              +'<span class="harga-item">'+rp(it[1])+'</span></li>';
+          }).join("")+'</ul>'
+      : "")
     +(s.desaSendiri?'<p class="hint">Desa ditulis sendiri — admin memeriksa dan menambahkannya ke daftar desa saat menyetujui.</p>':"")
     +'<div class="stat-rows" style="margin-top:10px">'
     +'<div class="row"><span>Status pemeriksaan</span><b>'+statusLabel+'</b></div>'
@@ -4506,6 +5184,7 @@ function subLapakSaya(){
   if(sim) sim.addEventListener("click",function(){
     s.status="disetujui"; pendingRoles.jualan=false;
     if(user) user.roles.jualan=true;
+    simpanAkunDemo();
     terbitkanLapakSaya();
     renderAkun(); subLapakSaya();
     toast("✅ Lapak disetujui! Lokasimu sekarang tampil di kartu, profil, saringan desa, dan pencarian.");
@@ -4592,6 +5271,7 @@ function subOjekSaya(){
       myOjek={nama:nama,pangkalan:pangkalan,wilayah:wilayah,merek:merek,warna:warna,plat:plat,wa:wa,fotoNama:foto.name,status:"menunggu",siap:false};
       pendingRoles.ojek=true;
       if(user) user.roles.ojek=false; /* belum aktif sampai disetujui */
+      simpanAkunDemo();
       renderAkun(); subOjekSaya();
       toast("📝 Pendaftaran Ojek terkirim. Status: Menunggu Pemeriksaan admin.");
     });
@@ -4608,6 +5288,7 @@ function subOjekSaya(){
     $("oSimSetujui").addEventListener("click",function(){
       myOjek.status="disetujui"; myOjek.siap=true; pendingRoles.ojek=false;
       if(user) user.roles.ojek=true;
+      simpanAkunDemo();
       if(!OJEK_DRIVERS.some(function(d){return d.plat===myOjek.plat;})){
         OJEK_DRIVERS.push({nama:myOjek.nama,pb:"PB-OJK-"+pbPad(45+OJEK_DRIVERS.length),pangkalan:myOjek.pangkalan,wilayah:myOjek.wilayah,
           status:"Siap",cls:"st-buka",merek:myOjek.merek,warna:myOjek.warna,plat:myOjek.plat,
@@ -5019,6 +5700,7 @@ function subPeraturan(){
     +'<li><b>Status buka diperbarui</b> tiap hari: BUKA HARI INI, SEGERA BUKA, TUTUP HARI INI, atau HABIS. Status lama kedaluwarsa sendiri.</li>'
     +'<li>Status dagangan ditulis apa adanya: masih tersedia, hampir habis, atau sudah habis.</li>'
     +'<li>Patokan lokasi ditulis jelas supaya pembeli dan ojek mudah menemukan lapakmu.</li>'
+    +'<li><b>Jenis usaha ditulis apa adanya.</b> Kalau usahamu belum ada di menu kategori beranda (mis. bengkel motor, salon, laundry kiloan, tukang jahit), pilih <b>Lainnya</b> saat daftar lalu ketik sendiri jenis usahamu. Usaha itu tetap tampil dan ketemu lewat pencarian; kategori barunya dibuatkan admin di beranda kalau sudah banyak usaha sejenis. Barang/jasa ditulis dengan <b>nama, harga, dan keterangan singkat</b> yang jujur, foto kalau ada harus foto sendiri.</li>'
     +'<li>Dilarang menjual barang terlarang dan barang yang tidak ada wujudnya.</li></ul>'
     +'<h3>3. Ketentuan pembeli</h3>'
     +'<ul><li>Periksa foto, harga, patokan, dan status buka sebelum memesan.</li>'
@@ -5301,7 +5983,7 @@ function panduanHTML(){
     +'<h2>Cara belanja, 4 langkah 👇</h2>'
     +'<p>Tidak perlu daftar untuk melihat-lihat.</p>'
     +'<div class="panduan-grid">'
-    +'<button type="button" data-panduan="cari"><span class="ic">🔍</span><b>1. Cari barang</b><small>Ketik lombok, bolam, beras, atau ikan — kata sehari-hari saja.</small></button>'
+    +'<button type="button" data-panduan="cari"><span class="ic">🔍</span><b>1. Cari barang/jasa</b><small>Ketik lombok, bolam, laundry, atau tambal ban — kata sehari-hari saja.</small></button>'
     +'<button type="button" data-panduan="keranjang"><span class="ic">🧺</span><b>2. Masukkan keranjang</b><small>Tekan + Keranjang. Jumlah bisa diubah, total terhitung sendiri.</small></button>'
     +'<button type="button" data-panduan="wa"><span class="ic">💬</span><b>3. Pesan lewat WA</b><small>Pilih Ambil Sendiri atau Diantar Ojek, isi nama & patokan, tekan Pesan Lewat WA.</small></button>'
     +'<button type="button" data-panduan="ojek"><span class="ic">🛵</span><b>4. Minta ojek</b><small>Antar pesanan atau antar kamu. Ongkos perkiraan, dikonfirmasi dulu.</small></button>'
@@ -5316,10 +5998,11 @@ function subBantuan(){
     +'<div class="big3">'
     +'<button type="button" data-bantu="pesanan"><span class="ic">🧾</span><span><b>Ada Masalah Pesanan</b><small>Barang tidak sesuai, ojek tidak datang, penjual tidak membalas</small></span></button>'
     +'<button type="button" data-bantu="laporkan"><span class="ic">🚩</span><span><b>Laporkan Lapak</b><small>Foto menipu, harga berubah, BUKA tapi barang tidak ada</small></span></button>'
-    +'<button type="button" data-bantu="admin"><span class="ic">💬</span><span><b>Tanya Admin</b><small>Bingung daftar, bayar promosi, lupa PIN / kode voucher</small></span></button>'
+    +'<button type="button" data-bantu="admin"><span class="ic">💬</span><span><b>Tanya Admin</b><small>Bingung daftar, bayar promosi, kode masuk WA / kode voucher</small></span></button>'
     +'</div>'
     +'<div class="sec-head"><div><h2>Cara Kerja Pasar Butur</h2></div></div>'
-    +'<details><summary>Cari barang tertentu bagaimana?</summary><p>Ketik nama barangnya di kolom cari beranda, mis. <b>lombok</b>, <b>bolam</b>, <b>beras</b>, atau <b>ikan</b> — kata sehari-hari dan singkatan seperti <b>brs</b> atau <b>ikn</b> juga paham. Kalau belum ketemu, ada saran kata dan kategori, bukan jalan buntu. Barang dari semua lapak langsung muncul lengkap dengan harga, jarak, dan tanda Ada/Habis — tidak perlu membuka lapak satu-satu. Di dalam lapak toko juga ada kolom <b>Cari barang di lapak ini</b> dan kelompok barang yang bisa ditekan.</p></details>'
+    +'<details><summary>Cari barang atau jasa tertentu bagaimana?</summary><p>Ketik nama barang atau jasanya di kolom cari beranda, mis. <b>lombok</b>, <b>bolam</b>, <b>beras</b>, <b>laundry</b>, <b>tambal ban</b>, atau <b>potong rambut</b> — kata sehari-hari dan singkatan seperti <b>brs</b> atau <b>ikn</b> juga paham. Kalau belum ketemu, ada saran kata dan kategori, bukan jalan buntu. Barang dan jasa dari semua lapak langsung muncul lengkap dengan harga, keterangan, jarak, dan tanda Ada/Habis — tidak perlu membuka lapak satu-satu. Di dalam lapak juga ada kolom cari dan kelompok barang/jasa yang bisa ditekan.</p></details>'
+    +'<details><summary>Usaha saya tidak ada di menu kategori, bisa daftar?</summary><p>Bisa. Saat <b>Daftar Jualan</b>, pada langkah <b>Jenis usaha</b> tekan <b>Lainnya — usaha saya belum ada di menu</b>, lalu ketik sendiri jenis usahamu, misalnya <b>Bengkel Motor</b>, <b>Salon</b>, <b>Laundry Kiloan</b>, atau <b>Tukang Jahit</b>. Sesudah itu masukkan barang atau jasamu — <b>nama, harga, keterangan singkat, dan foto kalau ada</b> — misalnya tambal ban Rp15.000, potong rambut Rp20.000, cuci kiloan Rp7.000 per kg. Kategorinya memang belum ada di beranda, tetapi pembeli tetap menemukan usahamu lewat <b>kolom pencarian</b>: mereka ketik jenis usahamu atau nama jasamu, lapakmu muncul. Kalau nanti banyak usaha sejenis yang daftar, <b>admin membuatkan kategori barunya di beranda</b> — menu tumbuh mengikuti usaha warga, bukan warga dipaksa mengikuti menu.</p></details>'
     +'<details><summary>Belanja itu bagaimana caranya?</summary><p>1) Cari barangnya atau pilih jualan yang <b>BUKA HARI INI</b>. 2) Tekan <b>Pesan Ambil Sendiri</b> atau <b>Pesan Diantar Ojek</b> (atau <b>Tanya Dulu</b> kalau mau bertanya). 3) Cek keranjang, lalu <b>Pesan Lewat WA</b> — pesan sudah terisi nama barangnya. Bayar saat barang diterima.</p></details>'
     +'<details><summary>Website buka 24 jam, lapaknya buka terus?</summary><p>Tidak. Websitenya bisa dibuka 24 jam untuk lihat-lihat, tetapi lapak pinggir jalan jamnya tidak tetap. Karena itu ada kabar hari ini: <b>BUKA</b> (hijau), <b>SEGERA BUKA</b> (kuning), <b>TUTUP HARI INI</b> (merah, ada alasannya), <b>HABIS</b> (abu), atau <b>BELUM ADA KABAR</b>. Status yang lupa diperbarui kedaluwarsa sendiri, jadi titik hijaunya tidak bohong.</p></details>'
     +'<details><summary>Apa beda 🛡️ Sudah Diperiksa dengan centang biru PROMOSI?</summary><p><b>Sudah Diperiksa</b> = lapaknya terbukti ada: nomor WA aktif, foto lapak asli, titik lokasi jelas. Wajib dan tidak bisa dibeli. <b>PROMOSI centang biru</b> = lapak itu membayar iklan. Promosi bukan jaminan laris dan bukan tanda terpercaya.</p></details>'
@@ -5328,7 +6011,7 @@ function subBantuan(){
     +'<details><summary>Status ojeknya bagaimana? Saya tahu ojeknya di mana?</summary><p>Status orderan ojek <b>bertahap dan terlihat di web</b>, jadi kamu tidak menunggu tanpa kabar: <b>1) Mencari ojek</b> — orderan ditawarkan ke ojek Siap terdekat; <b>2) Ojek menerima, dalam penjemputan</b> — nama, foto, motor, plat, dan perkiraan sampai titik jemput tampil, kamu tap Setuju lalu ojek berangkat menjemput; <b>3) Ojek sampai di titik jemput</b> — ojek menekan Sudah Sampai, kamu siap-siap keluar; <b>4) Mengantar ke tujuan</b> — perkiraan sampai tujuan tampil; <b>5) Selesai</b> — ojek menekan Selesai Pengantaran dan kamu menekan Selesai, lalu tercatat dan kamu bisa memberi bintang. Di tiap tahap ada <b>perkiraan waktu</b> dan tombol <b>Hubungi Ojek lewat WA</b>. Kalau ojek terlalu lama di satu tahap, bot mengingatkan ojek dan memberi tahu kamu.</p></details>'
     +'<details><summary>Selesai pengantaran itu bagaimana?</summary><p>Ojek yang mengantar statusnya <b>Sedang Antar</b> dan <b>tidak bisa menerima orderan baru</b> — dia harus menyelesaikan pengantarannya dulu. Sampai tujuan dan bayar tunai, ojek menekan <b>Selesai Pengantaran</b> dan pelanggan menekan <b>Selesai</b>. Kalau baru satu pihak yang menekan, tampil <b>menunggu konfirmasi</b> dan ada tombol pengingat. Setelah keduanya, pengantaran <b>tercatat di web</b>: orderan selesai ojek bertambah, statusnya kembali <b>Siap</b> dan bisa dipesan pelanggan lain, lalu pelanggan bisa memberi <b>bintang dan komentar</b>. Berlaku juga pesanan lapak yang diantar ojek — tombolnya di Akun → Riwayat Pesanan.</p></details>'
     +'<details><summary>Bintang ojek itu dari mana?</summary><p>Dari <b>orderan yang benar-benar selesai berdua</b> saja: ojek menekan Selesai Pengantaran, pelanggan menekan Selesai, pengantaran tercatat, baru pelanggan memberi bintang dan komentar — <b>satu orderan satu nilai</b>, dan ojek <b>tidak bisa menilai dirinya sendiri</b>. Di kartu, profil, dan layar persetujuan juga tampil <b>jumlah orderan selesai</b> dan <b>jumlah orderan yang dibatalkan ojek</b> setelah menerima, supaya pelanggan bisa menilai sebelum tap Setuju.</p></details>'
-    +'<details><summary>Ada yang meminta kode OTP atas nama Pasar Butur?</summary><p>Itu penipuan. <b>Pasar Butur tidak pernah meminta kode OTP</b> dari SMS/WhatsApp. Jangan berikan kode itu kepada siapa pun, lalu laporkan ke admin.</p></details>'
+    +'<details><summary>Ada yang meminta kode masuk WA atas nama Pasar Butur?</summary><p>Itu penipuan. Kode masuk hanya diketik sendiri di halaman Masuk Pasar Butur. <b>Admin tidak pernah meminta kodemu</b> lewat chat, telepon, atau WhatsApp. Jangan berikan kode itu kepada siapa pun, lalu laporkan ke admin.</p></details>'
     +'<div class="sec-head"><div><h2>🤖 Bot Penjaga Pasar</h2><p>Admin cuma satu orang, jadi ada bot yang menjaga 24 jam.</p></div></div>'
     +botAlertHTML()
     +'<div class="bot-grid">'
@@ -5351,7 +6034,7 @@ var BANTU = {
   pesanan:{judul:"Ada Masalah Pesanan",pilihan:["Barang tidak sesuai foto/keterangan","Ojek tidak datang","Penjual tidak membalas","Harga berubah saat pesan","Lainnya"]},
   laporkan:{judul:"Laporkan Lapak",pilihan:["Foto menipu — barang beda jauh dari foto","Harga berubah tidak sesuai tulisan","Status BUKA tapi barang tidak ada","Lapak sepertinya palsu","Lainnya"]},
   laporkanOjek:{judul:"Laporkan Akun Ojek",pilihan:["Ojek tidak datang / membatalkan sepihak","Harga berubah tidak sesuai tarif zona","Motor atau plat beda dari profil","Berkendara tidak aman / kasar","Lainnya"]},
-  admin:{judul:"Tanya Admin",pilihan:["Bingung cara daftar","Bingung bayar promosi","Lupa PIN","Kode voucher tidak bisa dipakai","Lainnya"]}
+  admin:{judul:"Tanya Admin",pilihan:["Bingung cara daftar","Bingung bayar promosi","Kode masuk WA tidak sampai","Kode voucher tidak bisa dipakai","Lainnya"]}
 };
 function openBantuanForm(jenis,lapak){
   var cfg=BANTU[jenis]||BANTU.admin;
@@ -5407,7 +6090,7 @@ function openBantuanForm(jenis,lapak){
 
 /* ================= mulai ================= */
 $("heroDaftar").addEventListener("click",function(){
-  openSub("daftar-jualan"); /* sudah masuk: langsung formulir 6 isian */
+  openSub("daftar-jualan"); /* sudah masuk: langsung formulir 6 langkah */
 });
 $("heroLapak").addEventListener("click",function(){
   openOnly=true;
